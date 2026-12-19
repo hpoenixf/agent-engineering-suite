@@ -18,18 +18,21 @@ test('the preview installs from the tarball into a fresh offline consumer, handl
     const cwd = path.join(trial, 'project');
     mkdirSync(cwd);
     writeFileSync(path.join(cwd, 'package.json'), '{"private":true}\n');
-    const tar = path.join(output, pkg.name + '-' + pkg.version + '-preview.0.tgz');
-    execFileSync(process.execPath, [npm, 'install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', '--no-save',
+    const tar = path.join(output, pkg.name + '-' + pkg.version + '-preview.1.tgz');
+    execFileSync(process.execPath, [npm, 'install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', '--no-save', '--engine-strict',
       '--cache', path.join(trial, 'empty-cache'), tar], {cwd});
     const installed = path.join(cwd, 'node_modules', pkg.name);
     const manifest = JSON.parse(readFileSync(path.join(installed, 'package.json')));
     assert.equal(manifest.private, true);
     assert.equal(manifest.name, pkg.name);
-    assert.equal(manifest.engines.node, pkg.engines.node);
+    assert.equal(manifest.engines.node, '>=22 <23 || >=24 <25 || >=26.11.1 <27');
     assert.deepEqual(Object.keys(manifest.dependencies ?? {}), []);
     assert.deepEqual(Object.keys(manifest.scripts ?? {}), []);
-    const cli = path.join(installed, manifest.bin[pkg.name]);
-    const run = args => spawnSync(process.execPath, [cli, ...args], {cwd, encoding:'utf8'});
+    // Exercise npm's linked executable and its shebang, not the .mjs file through node.
+    const bin = path.join(cwd, 'node_modules', '.bin', pkg.name);
+    const run = args => spawnSync(bin, args, {cwd, encoding:'utf8',
+      env: {...process.env, PATH: path.dirname(process.execPath) + path.delimiter + process.env.PATH}});
+
     const positive = run(['demo']);
     assert.equal(positive.status, 0);
     assert.deepEqual(JSON.parse(positive.stdout), {

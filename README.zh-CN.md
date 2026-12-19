@@ -8,7 +8,7 @@
 
 ## 不用 Key，先验一条任务
 
-在仓库根目录，使用 Node **>=26.11.1 <27**，不需要 `npm install`：
+在仓库根目录，使用 Node **22.x、24.x 或 26.11.1–26.x**，不需要 `npm install`：
 
 ```sh
 node bin/agent-engineering-suite.mjs demo
@@ -16,7 +16,7 @@ node bin/agent-engineering-suite.mjs demo
 
 这是原有的 `spec-flow` 检查器。它读取一条虚构的已完成任务、对应的观察记录和本地证据文件。输出 `"issues": []`、`"structuralOnly": true`，说明三者对得上；`"semanticQuality": "unverified"` 意味着它没有评判结果好不好。示例不改文件、不调用模型、不连数据库，也不安装插件。
 
-**想用 npm？** `npm run pack:preview` 把这一个模块打成**本地预览包**。按[空目录安装说明](docs/npm-preview.md)试用，无须 npm 账号；这一步不会发布到公共 npm。原有独立 Skill、Codex 插件的单模块／整套安装方式不变。[人和 AI 都可以从一次有正反例的小贡献开始](CONTRIBUTING.md)。
+**想用 npm？** `npm run pack:preview` 把这一个模块打成**本地预览包**。按[空目录安装说明](docs/npm-preview.md)试用，无须 npm 账号；这一步不会发布到公共 npm。放宽的版本范围只适用于这个 npm 预览入口；全套构建、独立 Skill 和 Codex 插件的原有工具链不变。[人和 AI 都可以从一次有正反例的小贡献开始](CONTRIBUTING.md)。
 
 **三个项目怎么选：** 想体验应用，去 [Fundlix](https://github.com/hpoenixf/fundlix)；想把一次需求、改动和验收证据串起来，用这个工具箱；想评价 Agent 保存下来的回答，去 [Fundlix Eval](https://github.com/hpoenixf/fundlix-eval)。三者不要求一起安装。
 

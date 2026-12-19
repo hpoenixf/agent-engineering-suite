@@ -8,7 +8,7 @@ A task is marked done. Does the cited evidence file exist? **Agent Engineering S
 
 ## Try one check without a key or an account
 
-From a checkout, using Node **>=26.11.1 <27** (no install step):
+From a checkout, using Node **22.x, 24.x or 26.11.1–26.x** (no install step):
 
 ```sh
 node bin/agent-engineering-suite.mjs demo
@@ -16,7 +16,7 @@ node bin/agent-engineering-suite.mjs demo
 
 This runs the actual `spec-flow` linter against a fictional checked-off task, an observation and its local artifact. Look for `"issues": []` and `"structuralOnly": true`. `"semanticQuality": "unverified"` is intentional: a file exists, but the check does not establish that the work is good. No model call, database, file change or plugin installation.
 
-**Prefer npm?** `npm run pack:preview` builds a **local**, single-module tarball. [Install it into an empty project](docs/npm-preview.md); nothing is published to the npm registry by this project as part of the preview. The full suite and individual modules remain available as standalone Skills or Codex plugins. [Contribute one small, testable change](CONTRIBUTING.md).
+**Prefer npm?** `npm run pack:preview` builds a **local**, single-module tarball. [Install it into an empty project](docs/npm-preview.md); nothing is published to the npm registry by this project as part of the preview. The wider Node range applies to this preview only. Full suite builds and the standalone Skill/plugin routes keep their existing toolchain baseline. [Contribute one small, testable change](CONTRIBUTING.md).
 
 [Fundlix](https://github.com/hpoenixf/fundlix) is the application; use this suite to plan and review engineering changes. Use [Fundlix Eval](https://github.com/hpoenixf/fundlix-eval) to evaluate saved agent answers. The three projects are complementary, not installation dependencies.
 

@@ -1,7 +1,7 @@
 # Agent Engineering Suite · Agent 工程工具箱
 
 This private local npm preview packages **one** module: the structural evidence CLI.
-It does not install Skills or Codex plugins. Node >=26.11.1 <27; no runtime dependencies, network access, accounts or API keys needed for the demo.
+It does not install Skills or Codex plugins. Node 22.x, 24.x or 26.11.1–26.x; no runtime dependencies, network access, accounts or API keys needed for the demo.
 
 本地安装后运行 `./node_modules/.bin/agent-engineering-suite demo`，核对已勾选任务、观察记录及引用的本地文件。示例为虚构数据，读入但不修改文件。成功输出中 `issues` 为空、`structuralOnly` 为 true、`semanticQuality` 为 `unverified`。这不评价答案好坏。
 

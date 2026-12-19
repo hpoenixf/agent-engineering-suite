@@ -6,6 +6,8 @@ import {fileURLToPath} from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const kit = 'skills/aes-spec-flow/toolkit';
+// Compatibility of the standalone npm preview only; the full toolchain still has its own baseline.
+const previewNode = '>=22 <23 || >=24 <25 || >=26.11.1 <27';
 const inputs = {
   'LICENSE': 'LICENSE',
   'README.md': 'packaging/npm/README.md',
@@ -32,9 +34,9 @@ try {
   }
   chmodSync(join(stage,'bin/agent-engineering-suite.mjs'), 0o755);
   const manifest = {
-    name: pkg.name, version: pkg.version + '-preview.0', private: true,
+    name: pkg.name, version: pkg.version + '-preview.1', private: true,
     description: 'Local structural evidence CLI preview from Agent Engineering Suite', type: 'module',
-    license: pkg.license, engines: pkg.engines, bin: {[pkg.name]: 'bin/agent-engineering-suite.mjs'},
+    license: pkg.license, engines: {node: previewNode}, bin: {[pkg.name]: 'bin/agent-engineering-suite.mjs'},
     files: Object.keys(inputs), repository: 'github:hpoenixf/agent-engineering-suite',
   };
   writeFileSync(join(stage, 'package.json'), JSON.stringify(manifest, null, 2) + '\n');
