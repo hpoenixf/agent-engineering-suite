@@ -1,4 +1,13 @@
-# Try the npm package · 本地 npm 试用
+# @fundlix/suite · npm 安装与试用
+
+```sh
+npx @fundlix/suite demo
+npx @fundlix/suite init
+```
+
+Run from the project that will use the Skills. To pin the CLI, run `npm install -D --save-exact @fundlix/suite` and use `npx agent-engineering-suite init` with the locally installed command.
+
+在项目目录运行。包名是 `@fundlix/suite`，安装后提供的命令名是 `agent-engineering-suite`。
 
 Use Node **22.x, 24.x or 26.11.1–26.x** and its bundled npm. The CLI has no runtime dependencies or install hooks. The full repository build still uses Node 26.11.1–26.x. Only the optional maturity calculators need Python 3.
 
@@ -10,7 +19,7 @@ Run these POSIX shell commands from the checkout. They create an empty project a
 
 ```sh
 npm run pack:preview
-artifact="$PWD/.npm-preview/agent-engineering-suite-0.1.0-preview.2.tgz"
+artifact="$PWD/.npm-preview/fundlix-suite-0.1.0-preview.2.tgz"
 trial=$(mktemp -d "$PWD/.npm-preview/try.XXXXXX")
 cd "$trial"
 printf '%s\n' '{"private":true}' > package.json
@@ -48,6 +57,6 @@ One offline package includes the CLI and one copy of the nine Skill templates. D
 ## Maintainer checks / 维护者验证
 
 - `npm run test:preview` packs the private preview. `npm run test:release` exercises the separately staged release tarball. Both use a fresh directory, empty cache, offline installation and the npm-created command. The tests check the demo, a missing artifact, the four JSON commands, all three modes and the original bytes of every installed Skill.
-- `npm run pack:release` creates `.npm-release/agent-engineering-suite-0.1.0.tgz` locally. Neither packaging command publishes anything. The repository and preview stay private. The release manifest omits `private` only in the isolated staging directory.
+- `npm run pack:release` creates `.npm-release/fundlix-suite-0.1.0.tgz` locally. Neither packaging command publishes anything. The repository and preview stay private. The release manifest omits `private` only in the isolated staging directory.
 - Packaging checks the canonical Skill files against the standalone inventory in `dist/build-receipt.json` and the final tarball against the explicit file list. Move old tarballs aside before repacking changed inputs under the same version.
 - The 0.1.0 candidate was installed locally on macOS arm64 with Node 22.12.0, 24.24.0 and 26.11.1 and in an offline Linux arm64 container with Node 22.23.5. The interactive flow was exercised on macOS. The CI matrix is a test plan until a run is observed. Local checks do not establish registry publication, model behavior or Codex plugin installation.

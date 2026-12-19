@@ -4,15 +4,15 @@ Published source includes generated packages. Rebuild after source changes with 
 
 ## Choose project Skills / 按需安装
 
-From the project that will use the Skills, run `agent-engineering-suite init` with the [npm CLI](npm-preview.md), or run the checkout's `bin/agent-engineering-suite.mjs` with Node. The current directory determines the project. Selecting **starter** installs `spec-flow` alone. For **custom**, enter numbers or names from the menu, separated by commas. **Full** selects the entire [catalog](../catalog.json). Review the directory and list before confirming. Enter cancels at the confirmation prompt.
+From the project that will use the Skills, run `npx @fundlix/suite init` with the [npm CLI](npm-preview.md), or run the checkout's `bin/agent-engineering-suite.mjs` with Node. The current directory determines the project. Selecting **starter** installs `spec-flow` alone. For **custom**, enter numbers or names from the menu, separated by commas. **Full** selects the entire [catalog](../catalog.json). Review the directory and list before confirming. Enter cancels at the confirmation prompt.
 
-在目标项目中运行 `init`。第一步直接回车选入门，最后一步直接回车取消。自选时可输入 `2,5` 或 `history,code-review`。下面的命令可以分次执行，已安装的模块会保留，选少了也不会删除其他模块。
+在目标项目中运行 `npx @fundlix/suite init`。第一步直接回车选入门，最后一步直接回车取消。自选时可输入 `2,5` 或 `history,code-review`。下面的命令可以分次执行，已安装的模块会保留，选少了也不会删除其他模块。
 
 ```sh
-agent-engineering-suite init --help
-agent-engineering-suite init starter --apply
-agent-engineering-suite init custom history,code-review --apply
-agent-engineering-suite init full --apply
+npx @fundlix/suite init --help
+npx @fundlix/suite init starter --apply
+npx @fundlix/suite init custom history,code-review --apply
+npx @fundlix/suite init full --apply
 ```
 
 The destination defaults to `.agents/skills`. Use `--target <skill-directory>` to choose a different directory. If standard input or the prompt stream is not a terminal, bare `init` previews starter. Explicit selections preview unless you add `--apply`. Use `--dry-run` to suppress prompts. In JSON, `modules` lists the work to do or just completed, `unchanged` lists selected Skills already present, and `dryRun` distinguishes plans from applied changes.
@@ -20,8 +20,8 @@ The destination defaults to `.agents/skills`. Use `--target <skill-directory>` t
 To update or remove managed Skills, name the exact module IDs. Both commands preview by default. Add `--apply` after checking the plan. The installer checks the whole selection before writing. Unmanaged directories, local edits or known plugin collisions stop installation. If a previous version is present, review an explicit update before expanding. Preserve the local `.agent-engineering-suite.json` receipt.
 
 ```sh
-agent-engineering-suite update history
-agent-engineering-suite remove history,code-review
+npx @fundlix/suite update history
+npx @fundlix/suite remove history,code-review
 ```
 
 如需更新或卸载，先看预览，再追加 `--apply`。请保留安装回执。遇到自行修改的 Skill、同名目录或插件冲突时，先核对现有内容。npm 卸载 CLI 不会删除项目里已复制的 Skill。

@@ -10,7 +10,9 @@ const release = values.release === true;
 const pkg = json(join(root, 'package.json'));
 const catalog = json(join(root, 'catalog.json'));
 const buildReceipt = json(join(root, 'dist/build-receipt.json'));
-if (catalog.name !== pkg.name || pkg.version !== catalog.version || buildReceipt.version !== pkg.version) {
+// The registry scope must not change the existing CLI or plugin identity.
+if (pkg.name !== '@fundlix/suite' || catalog.name !== 'agent-engineering-suite' ||
+    pkg.version !== catalog.version || buildReceipt.version !== pkg.version) {
   throw Error('Package, catalog and standalone build must agree.');
 }
 const engines = {node: '>=22 <23 || >=24 <25 || >=26.11.1 <27'};
@@ -49,9 +51,9 @@ try {
   chmodSync(join(stage,'bin/agent-engineering-suite.mjs'), 0o755);
   const manifest = {
     name: pkg.name, version: release ? pkg.version : pkg.version + '-preview.2',
-    ...(release ? {} : {private: true}),
+    ...(release ? {publishConfig: {access: 'public'}} : {private: true}),
     description: 'Check engineering evidence and install only the project Skills you choose.', type: 'module',
-    license: pkg.license, engines, bin: {[pkg.name]: 'bin/agent-engineering-suite.mjs'},
+    license: pkg.license, engines, bin: {[catalog.name]: 'bin/agent-engineering-suite.mjs'},
     files: Object.keys(inputs),
     repository: {type: 'git', url: 'git+https://github.com/hpoenixf/agent-engineering-suite.git'},
     homepage: 'https://github.com/hpoenixf/agent-engineering-suite#readme',
@@ -64,7 +66,7 @@ try {
   const [receipt] = JSON.parse(run.stdout);
   const expected = ['package.json', ...Object.keys(inputs)].sort();
   if (JSON.stringify(receipt.files.map(f => f.path).sort()) !== JSON.stringify(expected)) throw Error('Unexpected packaged file list.');
-  const filename = manifest.name + '-' + manifest.version + '.tgz';
+  const filename = manifest.name.slice(1).replace('/', '-') + '-' + manifest.version + '.tgz';
   if (receipt.filename !== filename) throw Error('Unexpected tarball name');
   const packed = join(stage, filename), dest = join(out, filename);
   if (existsSync(dest)) {

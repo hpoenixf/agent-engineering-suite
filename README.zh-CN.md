@@ -20,13 +20,19 @@ node bin/agent-engineering-suite.mjs demo
 
 ## 按需安装到项目
 
-在要接入的项目里运行 `agent-engineering-suite init`。用 [本地 npm 包](docs/npm-preview.md) 可以离线试用。已有源码也可以直接运行 `node /路径/agent-engineering-suite/bin/agent-engineering-suite.mjs init`。
+在项目根目录用 [@fundlix/suite](https://www.npmjs.com/package/@fundlix/suite) 打开交互菜单，无需全局安装。
+
+```sh
+npx @fundlix/suite init
+```
+
+只想试一下，运行 `npx @fundlix/suite demo`。团队可用 `npm install -D --save-exact @fundlix/suite` 固定版本，也可以用[离线安装包](docs/npm-preview.md)。
 
 | 模式 | 适合的场景 | 直接安装命令（三选一） |
 |---|---|---|
-| 入门（默认） | 先用 `spec-flow` 检查任务证据 | `agent-engineering-suite init starter --apply` |
-| 自选 | 只要决策记录和代码审查，模块可以自由组合 | `agent-engineering-suite init custom history,code-review --apply` |
-| 完整 | 一次启用全部九个模块 | `agent-engineering-suite init full --apply` |
+| 入门（默认） | 先用 `spec-flow` 检查任务证据 | `npx @fundlix/suite init starter --apply` |
+| 自选 | 只要决策记录和代码审查，模块可以自由组合 | `npx @fundlix/suite init custom history,code-review --apply` |
+| 完整 | 一次启用全部九个模块 | `npx @fundlix/suite init full --apply` |
 
 安装 npm 包本身不会启用任何 Skill。交互菜单会列出目录和待装模块，最后按回车可以取消。表中的命令去掉 `--apply` 即可预览。只写当前项目的 `.agents/skills`，下次补装会保留已有模块。已通过 Codex 插件安装的同名模块请勿重复选择。
 

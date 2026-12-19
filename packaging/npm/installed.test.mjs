@@ -29,7 +29,10 @@ test('install the ' + mode + ' tarball in a fresh offline consumer', async t => 
   const installed = path.join(cwd, 'node_modules', pkg.name);
   const manifest = json(path.join(installed, 'package.json'));
   assert.equal(manifest.private, release ? undefined : true);
-  assert.equal(manifest.name, pkg.name);
+  assert.equal(manifest.name, '@fundlix/suite');
+  assert.deepEqual(manifest.bin, {'agent-engineering-suite': 'bin/agent-engineering-suite.mjs'});
+  assert.equal(manifest.publishConfig?.access, release ? 'public' : undefined);
+  assert.equal(path.basename(tar), 'fundlix-suite-' + manifest.version + '.tgz');
   assert.equal(manifest.version, release ? pkg.version : pkg.version + '-preview.2');
   assert.equal(manifest.engines.node, '>=22 <23 || >=24 <25 || >=26.11.1 <27');
   assert.deepEqual(Object.keys(manifest.dependencies ?? {}), []);
@@ -38,11 +41,12 @@ test('install the ' + mode + ' tarball in a fresh offline consumer', async t => 
   assert.equal(existsSync(path.join(installed, 'dist')), false);
 
   // Exercise npm's generated shim, including the Windows cmd launcher.
-  const bin = path.join(cwd, 'node_modules', '.bin', pkg.name);
+  const command = 'agent-engineering-suite';
+  const bin = path.join(cwd, 'node_modules', '.bin', command);
   const env = {...process.env, HOME: home, USERPROFILE: home,
     PATH: path.dirname(node) + path.delimiter + process.env.PATH};
   const run = (...args) => process.platform === 'win32'
-    ? spawnSync('cmd.exe', ['/d', '/c', 'node_modules\\.bin\\' + pkg.name + '.cmd', ...args], {cwd, encoding: 'utf8', env})
+    ? spawnSync('cmd.exe', ['/d', '/c', 'node_modules\\.bin\\' + command + '.cmd', ...args], {cwd, encoding: 'utf8', env})
     : spawnSync(bin, args, {cwd, encoding: 'utf8', env});
   function ok(...args) {
     const result = run(...args);

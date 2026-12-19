@@ -20,13 +20,19 @@ This runs the actual `spec-flow` linter against a fictional checked-off task, an
 
 ## Install Skills in one project
 
-Use the [local npm package](docs/npm-preview.md) or run `node /path/to/agent-engineering-suite/bin/agent-engineering-suite.mjs init` from your own project. The interactive menu shows the target and requested additions. Press Enter at the final prompt to cancel.
+From your project directory, open the [@fundlix/suite](https://www.npmjs.com/package/@fundlix/suite) menu. Check the target and selected Skills, then confirm with **y** or press Enter to cancel.
+
+```sh
+npx @fundlix/suite init
+```
+
+Try a read-only check with `npx @fundlix/suite demo`. To pin the version for a team, use `npm install -D --save-exact @fundlix/suite`. An [offline package](docs/npm-preview.md) also works.
 
 | Mode | What the project gets | Choose one command |
 |---|---|---|
-| Starter (default) | Just `spec-flow` for task evidence | `agent-engineering-suite init starter --apply` |
-| Custom | Any selection, such as decision history and code review | `agent-engineering-suite init custom history,code-review --apply` |
-| Full | All nine Skills | `agent-engineering-suite init full --apply` |
+| Starter (default) | Just `spec-flow` for task evidence | `npx @fundlix/suite init starter --apply` |
+| Custom | Any selection, such as decision history and code review | `npx @fundlix/suite init custom history,code-review --apply` |
+| Full | All nine Skills | `npx @fundlix/suite init full --apply` |
 
 Installing the npm package activates zero Skills. Omit `--apply` above to preview. Only selected Skills are copied to this project's `.agents/skills`. You can add more later without overwriting existing Skills. Avoid installing the same Skill as both a standalone and a Codex plugin.
 
