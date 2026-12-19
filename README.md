@@ -10,11 +10,13 @@ A task is marked done. Does the cited evidence file exist? **Agent Engineering S
 
 ## Try one check without a key or an account
 
-From a checkout, using Node **22.x, 24.x or 26.11.1–26.x** (no install step):
+With Node **22.x, 24.x or 26.11.1–26.x**, run the published demo without cloning the repository:
 
 ```sh
-node bin/agent-engineering-suite.mjs demo
+npx --yes @fundlix/suite@0.2.0 demo
 ```
+
+The first download needs npm registry access. From a checkout, `node bin/agent-engineering-suite.mjs demo` runs the same check without installing the package.
 
 This runs the actual `spec-flow` linter against a fictional checked-off task, an observation and its local artifact. Look for `"issues": []` and `"structuralOnly": true`. `"semanticQuality": "unverified"` is intentional: a file exists, but the check does not establish that the work is good. No model call, database, file change or plugin installation.
 
@@ -38,7 +40,7 @@ Installing the npm package activates zero Skills. Omit `--apply` above to previe
 
 [Update or remove Skills](docs/installation.md) · [Contribute one small, testable change](CONTRIBUTING.md)
 
-[Fundlix](https://github.com/hpoenixf/fundlix) is the application; use this suite to plan and review engineering changes. Use [Fundlix Eval](https://github.com/hpoenixf/fundlix-eval) to evaluate saved agent answers. The three projects are complementary, not installation dependencies.
+[Fundlix](https://github.com/hpoenixf/fundlix) runs research; [Fundlix Data](https://github.com/hpoenixf/fundlix-data) retrieves dated observations; [Fundlix Eval](https://github.com/hpoenixf/fundlix-eval) grades saved answers. Use this suite to check the evidence attached to the engineering change. Installing one does not require installing the other three yourself.
 
 [Try the checkout commands and community examples](ROADMAP.md#checkout-examples)
 

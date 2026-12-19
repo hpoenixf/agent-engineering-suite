@@ -10,11 +10,13 @@
 
 ## 不用 Key，先验一条任务
 
-在仓库根目录，使用 Node **22.x、24.x 或 26.11.1–26.x**，不需要 `npm install`：
+使用 Node **22.x、24.x 或 26.11.1–26.x**，不必克隆仓库：
 
 ```sh
-node bin/agent-engineering-suite.mjs demo
+npx --yes @fundlix/suite@0.2.0 demo
 ```
+
+首次下载需要连接 npm。已有源码时，在仓库根目录运行 `node bin/agent-engineering-suite.mjs demo`，无需安装包。
 
 这是原有的 `spec-flow` 检查器。它读取一条虚构的已完成任务、对应的观察记录和本地证据文件。输出 `"issues": []`、`"structuralOnly": true`，说明三者对得上；`"semanticQuality": "unverified"` 意味着它没有评判结果好不好。示例不改文件、不调用模型、不连数据库，也不安装插件。
 
@@ -38,7 +40,7 @@ npx @fundlix/suite init
 
 [安装、更新与移除](docs/installation.md) · [人和 AI 都可以从一次有正反例的小贡献开始](CONTRIBUTING.md)
 
-**三个项目怎么选：** 想体验应用，去 [Fundlix](https://github.com/hpoenixf/fundlix)；想把一次需求、改动和验收证据串起来，用这个工具箱；想评价 Agent 保存下来的回答，去 [Fundlix Eval](https://github.com/hpoenixf/fundlix-eval)。三者不要求一起安装。
+[Fundlix](https://github.com/hpoenixf/fundlix/blob/main/README.zh-CN.md) 用来做研究，[Fundlix Data](https://github.com/hpoenixf/fundlix-data/blob/main/README.zh-CN.md) 查有来源和日期的数据，[Fundlix Eval](https://github.com/hpoenixf/fundlix-eval/blob/main/README.zh-CN.md) 评已保存的回答。工具箱只检查这次研发改动有没有对应的验收文件，不要求手动装齐另外三个包。
 
 [试用源码版命令与社区示例](ROADMAP.md#checkout-examples)
 
