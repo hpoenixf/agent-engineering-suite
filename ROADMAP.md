@@ -48,7 +48,7 @@ These are planning targets. BL-104 through BL-108 have offline examples on main.
 
 ## Try the merged examples / 试用主分支示例
 
-Run from a checkout on Node 26.11.1–26.x. The local npm preview includes Spec Flow only. 在源码目录运行，无需联网。独立 npm 预览包只包含 Spec Flow。
+Run these sample paths from a checkout on Node 26.11.1–26.x. The [npm CLI](docs/npm-preview.md) accepts the same commands with your own input files. 在源码目录运行下列示例。npm 版可读取自己的本地文件，按需安装 Skill。
 
 ```sh
 node bin/agent-engineering-suite.mjs --help

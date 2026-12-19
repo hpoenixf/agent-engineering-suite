@@ -2,7 +2,7 @@
 
 Run from a Suite checkout with Node 26.11.1–26.x. Both commands read one sanitized local JSON file. They never query a host, open the references in the JSON, close a ticket or trigger delivery.
 
-在源码目录运行。样例为虚构数据，未接入生产环境。独立 npm 预览包仍仅含 Spec Flow。
+在源码目录运行。样例为虚构数据，未接入生产环境。也可以用 [npm 版](../../docs/npm-preview.md) 的 `agent-engineering-suite` 代替 `node bin/agent-engineering-suite.mjs`，传入同样的本地文件路径。
 
 ```sh
 node bin/agent-engineering-suite.mjs incident examples/ops/window.json

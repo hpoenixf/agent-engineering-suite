@@ -1,27 +1,65 @@
-# Try the local npm package · 本地 npm 试用
-
-The root project and this preview both keep `private: true`. The preview is a local tarball of the **spec-flow evidence CLI**, not a registry release, marketplace installer or aggregate of all nine modules. Use Node **22.x, 24.x or 26.11.1–26.x** with the npm bundled in your Node distribution. Use the latest maintained patch in your chosen branch; minimum versions are tested for compatibility, not recommended for day-to-day use. No runtime dependencies or install hooks.
-
-在克隆仓库后，运行下面的命令。它会新建试用目录，离线安装**本地包**，不会使用 `npx` 去公共仓库查找同名软件。下面是 POSIX shell 写法；实测平台为 Linux。
+# @fundlix/suite · npm 安装与试用
 
 ```sh
-# From the repository root:
+npx @fundlix/suite demo
+npx @fundlix/suite init
+```
+
+Run from the project that will use the Skills. To pin the CLI, run `npm install -D --save-exact @fundlix/suite` and use `npx agent-engineering-suite init` with the locally installed command.
+
+在项目目录运行。包名是 `@fundlix/suite`，安装后提供的命令名是 `agent-engineering-suite`。
+
+Use Node **22.x, 24.x or 26.11.1–26.x** and its bundled npm. The CLI has no runtime dependencies or install hooks. The full repository build still uses Node 26.11.1–26.x. Only the optional maturity calculators need Python 3.
+
+## Try without a registry / 离线试用
+
+Run these POSIX shell commands from the checkout. They create an empty project and use only the local tarball. A registry account is unnecessary.
+
+在仓库中打包，切换到空项目，再打开选择菜单。安装 npm 包不会改动全局配置或启用 Skill。以下命令只使用本地文件。
+
+```sh
 npm run pack:preview
-artifact="$PWD/.npm-preview/agent-engineering-suite-0.1.0-preview.1.tgz"
+artifact="$PWD/.npm-preview/fundlix-suite-0.1.0-preview.2.tgz"
 trial=$(mktemp -d "$PWD/.npm-preview/try.XXXXXX")
 cd "$trial"
 printf '%s\n' '{"private":true}' > package.json
 npm install --offline --no-audit --no-fund --ignore-scripts --no-save --engine-strict "$artifact"
 ./node_modules/.bin/agent-engineering-suite demo
-./node_modules/.bin/agent-engineering-suite evidence --help
+./node_modules/.bin/agent-engineering-suite init
 ```
 
-Look for `"issues": []`, `"structuralOnly": true`, and `"semanticQuality": "unverified"`. For your own local change, run `evidence lint --change <name> --stage apply` from your project root. Use [the evidence format](../skills/aes-spec-flow/toolkit/docs/evidence-format.md) to connect a task, its observation and its artifact. The demo and lint are read-only; `evidence verify` without `--check` is an explicit write command.
+To open the menu directly from any existing project without adding a dependency, set `artifact` to an absolute path to the local tarball and run the following command.
 
-**What is inside?** The packer stages exact file names: a CLI entry, the original spec-evidence CLI and engine, fictional task files, MIT licenses, upstream notice, a short README, and a private manifest. It compares the actual [npm pack](https://docs.npmjs.com/cli/v11/commands/npm-pack/) file list against its allowlist. It excludes the other eight modules, Git metadata, plugin outputs, CI, local configs, credentials and the historical bundles, and does not run install/publish hooks. See npm's [manifest file, bin, and private semantics](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/).
+在已有项目中，也可以直接用本地包打开菜单。把 `artifact` 设为包的绝对路径即可，项目无需添加 npm 依赖。
 
-**Linux x64 compatibility.** The same tarball was installed with strict engine checks under Node 22.0.0/22.23.2, 24.0.0/24.24.0 and 26.11.1/26.15.1. The npm-created executable passed the demo and returned exit 1 for a missing artifact on each version. This does not cover macOS, Windows or the full Suite build.
+```sh
+npx --offline --yes --package="$artifact" agent-engineering-suite init
+```
 
-**Repeat the checks.** Back in the original checkout, run `npm run test:preview`. It creates a fresh consumer and an empty npm cache, installs only the tarball offline, runs the example, then removes the example's artifact from a *temporary copy*. The same linter must now exit 1 and report the task missing its CHECK evidence. Repacking unchanged inputs is safe; if a different tarball already exists at the same name, move the previous one before rerunning.
+## Choose one / 三种安装方式
 
-**边界：** 安装成功只证明这个本地 npm 入口可用，不代表所有 Skills 都已打包，也不代表公共 npm 已上架、真实模型验收通过或正式发布。主仓库和预览包都保留防误发标记。Node 22/24 的验证只覆盖这个入口，原有全套构建及插件工具链不变，见[安装指南](installation.md)。
+| Mode / 模式 | In the terminal / 交互选择 | Script / 命令参数 |
+|---|---|---|
+| Starter / 入门 | 1 or Enter · 只装任务证据检查 | `init starter --apply` |
+| Custom / 自选 | 2, then `history,code-review` or `2,5` · 只装所选模块 | `init custom history,code-review --apply` |
+| Full / 完整 | 3 · 全部九个模块 | `init full --apply` |
+
+Only selected Skills are written to the project's `.agents/skills`. Confirm the interactive plan with **y**. With explicit selections, omit `--apply` for a preview. Without a terminal, bare `init` previews starter. See [installation](installation.md) for adding, updating and removing Skills, other target directories and collision checks.
+
+菜单最后按 **y** 写入，直接回车会取消。只想试一下可以先运行 `demo`。示例读到任务、观察记录和证据文件时输出 `"issues": []` 和 `"structuralOnly": true`，语义质量仍为 `"unverified"`。在自己的项目中可以运行 `evidence lint --change <name> --stage apply` 检查[证据格式](../skills/aes-spec-flow/toolkit/docs/evidence-format.md)。`evidence verify` 不带 `--check` 时会写入生成文件。
+
+## What is downloaded / 包含内容
+
+One offline package includes the CLI and one copy of the nine Skill templates. Download size is shared across modes. The selection controls the files installed into the project and visible to the host. The CLI also supports `work`, `release`, `incident` and `recovery` with your own local JSON files. The [example data](../ROADMAP.md#checkout-examples) lives in the checkout.
+
+三种模式下载同一个小包，所选模块决定实际写入项目的内容。只保留一套离线模板，不携带重复的插件包、构建目录、主机配置或凭据。已安装同名 Codex 插件时请避免重复安装。
+
+## Maintainer checks / 维护者验证
+
+- `npm run test:preview` packs the private preview. `npm run test:release` exercises the separately staged release tarball. Both use a fresh directory, empty cache, offline installation and the npm-created command. The tests check the demo, a missing artifact, the four JSON commands, all three modes and the original bytes of every installed Skill.
+- `npm run pack:release` creates `.npm-release/fundlix-suite-0.1.0.tgz` locally. Neither packaging command publishes anything. The repository and preview stay private. The release manifest omits `private` only in the isolated staging directory.
+- Packaging checks the canonical Skill files against the standalone inventory in `dist/build-receipt.json` and the final tarball against the explicit file list. Move old tarballs aside before repacking changed inputs under the same version.
+- [Eight GitHub Actions jobs](https://github.com/hpoenixf/agent-engineering-suite/actions/runs/50494500156) at [f9820c3](https://github.com/hpoenixf/agent-engineering-suite/commit/f9820c3342d2fcdef8f940198d198c26ac766d49) passed the profile, preview and release-package tests. Linux covered Node 22.0.0, 22.23.2, 24.0.0, 24.24.0, 26.11.1 and 26.15.1. macOS and Windows covered Node 26.11.1. These tests install a locally packed archive on each runner. Public registry delivery and plugin host behavior require separate checks.
+- The original Git tag `v0.1.0` predates the scoped npm distribution. The first npm build uses its own tag `npm-v0.1.0`.
+
+[跨平台验证](https://github.com/hpoenixf/agent-engineering-suite/actions/runs/50494500156)的 8 个任务全部通过。每个环境都会从源代码打包，离线安装并执行三种模式的测试。npm 版源码请查看 `npm-v0.1.0` 标签。

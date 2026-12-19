@@ -1,1 +1,19 @@
-{"name":"agent-engineering-suite","version":"0.1.0","private":true,"type":"module","license":"MIT","engines":{"node":">=26.11.1 <27"},"scripts":{"build":"node scripts/build.mjs","validate":"node scripts/validate.mjs","test":"node --test tests/*.test.mjs","pack:preview":"node scripts/pack-preview.mjs","test:preview":"node --test packaging/npm/installed.test.mjs"}}
+{
+  "name": "@fundlix/suite",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=26.11.1 <27"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "pack:preview": "node scripts/pack-preview.mjs",
+    "test:preview": "node --test packaging/npm/installed.test.mjs",
+    "pack:release": "node scripts/pack-preview.mjs --release",
+    "test:release": "node --test packaging/npm/installed.test.mjs"
+  }
+}

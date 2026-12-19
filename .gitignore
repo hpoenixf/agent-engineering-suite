@@ -6,3 +6,4 @@ build-local.json
 __pycache__/
 
 .npm-preview/
+.npm-release/

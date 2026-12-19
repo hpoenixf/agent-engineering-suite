@@ -1,0 +1,5 @@
+# Keep canonical Skill and bundle hashes stable on Windows checkouts.
+skills/** text eol=lf
+dist/** text eol=lf
+.agents/plugins/marketplace.json text eol=lf
+*.mjs text eol=lf

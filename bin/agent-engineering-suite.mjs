@@ -3,7 +3,6 @@ import {existsSync, readFileSync} from 'node:fs';
 import {triage, recovery} from '../lib/operations.mjs';
 
 // Only load a companion example when the matching checkout contains it.
-// The standalone npm preview continues to package bin/spec-flow.mjs alone.
 const commands = new Map([
   ['incident', {run: triage, summary: 'Group production failures and identify outstanding checks.'}],
   ['recovery', {run: recovery, summary: 'Review a saved job without retrying or sending anything.'}]
@@ -23,9 +22,21 @@ if (existsSync(release)) commands.set('release', {
 });
 
 const [command, ...args] = process.argv.slice(2);
-if (!commands.has(command)) {
+if (command === '--version' && !args.length) {
+  const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  console.log(manifest.version);
+} else if (['init', 'update', 'remove'].includes(command)) {
+  try {
+    const {runSkills} = await import('./skills.mjs');
+    await runSkills(command, args);
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+} else if (!commands.has(command)) {
   await import('./spec-flow.mjs');
   if (!command || ['--help', '-h'].includes(command)) {
+    console.log('agent-engineering-suite init [starter | custom <id>... | full] [--apply]\n  Choose project Skills. See init --help for modules, update and remove.');
     for (const [name, entry] of commands) {
       console.log('agent-engineering-suite ' + name + ' <local.json>\n  ' + entry.summary);
     }

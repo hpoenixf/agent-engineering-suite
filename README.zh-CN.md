@@ -18,7 +18,25 @@ node bin/agent-engineering-suite.mjs demo
 
 这是原有的 `spec-flow` 检查器。它读取一条虚构的已完成任务、对应的观察记录和本地证据文件。输出 `"issues": []`、`"structuralOnly": true`，说明三者对得上；`"semanticQuality": "unverified"` 意味着它没有评判结果好不好。示例不改文件、不调用模型、不连数据库，也不安装插件。
 
-**想用 npm？** `npm run pack:preview` 把这一个模块打成**本地预览包**。按[空目录安装说明](docs/npm-preview.md)试用，无须 npm 账号；这一步不会发布到公共 npm。放宽的版本范围只适用于这个 npm 预览入口；全套构建、独立 Skill 和 Codex 插件的原有工具链不变。[人和 AI 都可以从一次有正反例的小贡献开始](CONTRIBUTING.md)。
+## 按需安装到项目
+
+在项目根目录用 [@fundlix/suite](https://www.npmjs.com/package/@fundlix/suite) 打开交互菜单，无需全局安装。
+
+```sh
+npx @fundlix/suite init
+```
+
+只想试一下，运行 `npx @fundlix/suite demo`。团队可用 `npm install -D --save-exact @fundlix/suite` 固定版本，也可以用[离线安装包](docs/npm-preview.md)。
+
+| 模式 | 适合的场景 | 直接安装命令（三选一） |
+|---|---|---|
+| 入门（默认） | 先用 `spec-flow` 检查任务证据 | `npx @fundlix/suite init starter --apply` |
+| 自选 | 只要决策记录和代码审查，模块可以自由组合 | `npx @fundlix/suite init custom history,code-review --apply` |
+| 完整 | 一次启用全部九个模块 | `npx @fundlix/suite init full --apply` |
+
+安装 npm 包本身不会启用任何 Skill。交互菜单会列出目录和待装模块，最后按回车可以取消。表中的命令去掉 `--apply` 即可预览。只写当前项目的 `.agents/skills`，下次补装会保留已有模块。已通过 Codex 插件安装的同名模块请勿重复选择。
+
+[安装、更新与移除](docs/installation.md) · [人和 AI 都可以从一次有正反例的小贡献开始](CONTRIBUTING.md)
 
 **三个项目怎么选：** 想体验应用，去 [Fundlix](https://github.com/hpoenixf/fundlix)；想把一次需求、改动和验收证据串起来，用这个工具箱；想评价 Agent 保存下来的回答，去 [Fundlix Eval](https://github.com/hpoenixf/fundlix-eval)。三者不要求一起安装。
 
