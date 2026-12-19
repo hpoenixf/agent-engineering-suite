@@ -104,3 +104,31 @@ test('a required index replaced by a directory is an invalid history tree', () =
     assert.equal(cli(f.root, 'validate').status, 1);
   } finally { f.close(); }
 });
+
+test('search returns literal, ordered Markdown hits with line numbers and never matches candidates', () => {
+  const f = fixture();
+  try {
+    const base = join(f.root, 'notes');
+    mkdirSync(base);
+    writeFileSync(join(base, 'b.md'), 'line one\r\nBETA. 记录\r\n');
+    writeFileSync(join(base, 'a.md'), 'BetaX 记录\nbeta. 记录\n');
+    writeFileSync(join(base, 'draft.jsonl'), 'beta. 记录');
+    const find = query => cli(f.root, 'search', '--history-dir', 'notes', '--query', query);
+    const found = find('Beta. 记录');
+    assert.equal(found.status, 0, found.stderr);
+    const report = JSON.parse(found.stdout);
+    assert.equal(report.total, 2);
+    assert.deepEqual(report.matches.map(r => [r.path, r.line]), [['notes/a.md', 2], ['notes/b.md', 2]]);
+    assert.match(report.matches[0].text, /beta\. 记录/);
+    assert.equal(JSON.parse(find('zero').stdout).total, 0);
+    assert.equal(find(' ').status, 1);
+    assert.equal(cli(f.root, 'search', '--history-dir', '../', '--query', 'user').status, 1);
+    writeFileSync(join(base, 'many.md'), 'hit\n'.repeat(25));
+    const many = JSON.parse(find('hit').stdout);
+    assert.equal(many.total, 25);
+    assert.equal(many.matches.length, 20);
+    assert.equal(many.truncated, true);
+    symlinkSync(base, join(base, 'link'), process.platform === 'win32' ? 'junction' : 'dir');
+    assert.equal(find('beta').status, 1);
+  } finally { f.close(); }
+});

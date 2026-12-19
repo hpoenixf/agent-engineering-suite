@@ -26,6 +26,8 @@ npx @fundlix/suite remove history,code-review
 
 如需更新或卸载，先看预览，再追加 `--apply`。请保留安装回执。遇到自行修改的 Skill、同名目录或插件冲突时，先核对现有内容。npm 卸载 CLI 不会删除项目里已复制的 Skill。
 
+Use [doctor and History](project-checks.md) to inspect an existing project, upgrade a selected Skill or check a pull request in CI. 用 `doctor` 检查已安装模块，用 `history search` 定位历史决定。
+
 ## Standalone from source
 
 Choose an explicit module and target Skill directory. Omitting `--module` is rejected to avoid an accidental full installation. The command below is a dry run and makes no changes:

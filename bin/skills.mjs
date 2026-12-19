@@ -1,7 +1,7 @@
 import {createInterface} from 'node:readline/promises';
 import {parseArgs} from 'node:util';
 import {selected} from '../scripts/core.mjs';
-import {manage} from '../scripts/install-skills.mjs';
+import {diagnose, manage} from '../scripts/install-skills.mjs';
 
 const {modules} = selected('all');
 const labels = {
@@ -54,8 +54,7 @@ function plan(command, args, options) {
   }
   return {
     action: installing ? 'install' : command, selection, keepExisting: installing,
-    target: options.target ?? '.agents/skills', pluginCache: options['plugin-cache'],
-    otherSkillRoots: options['other-skill-root'],
+    ...locations(options),
   };
 }
 
@@ -93,11 +92,59 @@ async function choose(args, options) {
   }
 }
 
+const locationOptions = {
+  help: {type: 'boolean', short: 'h'}, target: {type: 'string'},
+  'plugin-cache': {type: 'string'}, 'other-skill-root': {type: 'string', multiple: true},
+};
+
+function locations(values) {
+  return {
+    target: values.target ?? '.agents/skills', pluginCache: values['plugin-cache'],
+    otherSkillRoots: values['other-skill-root'],
+  };
+}
+
+function doctor(args) {
+  const {values} = parseArgs({args, options: {
+    ...locationOptions, json: {type: 'boolean'}, require: {type: 'string', multiple: true},
+  }});
+  if (values.help) {
+    console.log(`agent-engineering-suite doctor [--require spec-flow,history] [--json]
+  Inspect project Skills without writing. Unselected Skills can be absent.
+  --require <ids>            Comma-separated IDs (repeatable). Exit 1 on missing or unsafe Skills.
+  --json                     Machine-readable report for CI
+  --target <dir>             Project Skill directory (default: .agents/skills)
+  --plugin-cache <dir>       Use a custom plugin cache
+  --other-skill-root <dir>   Include another discovery directory (repeatable)`);
+    return;
+  }
+  const required = (values.require ?? []).flatMap(v => v.split(',')).map(id => id.trim());
+  const report = diagnose(locations(values), required);
+  if (!report.ok) process.exitCode = 1;
+  if (values.json) return console.log(JSON.stringify(report, null, 2));
+  console.log('@fundlix/suite ' + report.version + '  ·  Node ' + report.node + '\n' + report.target);
+  if (report.error) return console.log(report.error);
+  const visible = report.modules.filter(m => m.status !== 'not-installed');
+  const customPaths = values.target || values['plugin-cache'] || values['other-skill-root'];
+  if (!visible.length) console.log('No project Skills / 尚未安装项目模块');
+  for (const m of visible) {
+    console.log('  ' + m.id.padEnd(18) + m.status + (m.reason ? '    ' + m.reason : ''));
+  }
+  if (customPaths) {
+    console.log('Keep the same directory options for init or update / 安装或更新时请沿用本次目录参数');
+    return;
+  }
+  if (!visible.length) console.log('Preview / 预览入门安装    npx @fundlix/suite init starter');
+  const ids = status => visible.filter(m => m.status === status).map(m => m.id).join(',');
+  if (ids('missing')) console.log('Preview / 预览补装    npx @fundlix/suite init custom ' + ids('missing'));
+  if (ids('outdated')) console.log('Preview / 预览更新    npx @fundlix/suite update ' + ids('outdated'));
+  if (!report.ok) console.log('Review before changing files / 请先核对异常项，未修改文件');
+}
+
 export async function runSkills(command, args) {
+  if (command === 'doctor') return doctor(args);
   const {values, positionals} = parseArgs({args, allowPositionals: true, options: {
-    help: {type: 'boolean', short: 'h'}, target: {type: 'string'},
-    apply: {type: 'boolean'}, 'dry-run': {type: 'boolean'},
-    'plugin-cache': {type: 'string'}, 'other-skill-root': {type: 'string', multiple: true},
+    ...locationOptions, apply: {type: 'boolean'}, 'dry-run': {type: 'boolean'},
   }});
   if (values.help) return console.log(help);
   if (values.apply && values['dry-run']) throw Error('Choose --apply or --dry-run, not both.');

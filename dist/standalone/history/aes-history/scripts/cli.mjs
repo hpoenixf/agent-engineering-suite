@@ -1,10 +1,12 @@
 #!/usr/bin/env node
-import { candidate, initialize, previousDay, snapshot, validate, verifyProtection } from './history.mjs';
+import { candidate, initialize, previousDay, search, snapshot, validate, verifyProtection } from './history.mjs';
 
-const help = `engineering-history <init|candidate|validate|snapshot|verify|previous-day> [options]
+const help = `npx @fundlix/suite history <init|candidate|search|validate|snapshot|verify|previous-day> [options]
+Standalone: node <skill-directory>/scripts/cli.mjs <command> [options]
 
   --root <directory>       Selected project root (default: current directory)
   --history-dir <relative> History tree (default: docs/history)
+  --query <text>           Find literal text in history Markdown (first 20 matching lines)
   --task <text> --summary <text>  Candidate material
   --source-id <identity>   Stable event identity for deduplication
   --event-date <date|unknown>    Original event date
@@ -23,12 +25,12 @@ try {
   if (!args.length || args.includes('--help')) console.log(help);
   else {
     const command = args.shift();
-    const commands = { init: initialize, candidate, validate, snapshot, verify: verifyProtection, 'previous-day': previousDay };
+    const commands = { init: initialize, candidate, search, validate, snapshot, verify: verifyProtection, 'previous-day': previousDay };
     if (!Object.hasOwn(commands, command)) throw new Error('unknown command');
-    const names = { '--root': 'root', '--history-dir': 'historyDir', '--task': 'task', '--summary': 'summary', '--source-id': 'sourceId',
+    const names = { '--root': 'root', '--history-dir': 'historyDir', '--query': 'query', '--task': 'task', '--summary': 'summary', '--source-id': 'sourceId',
       '--event-date': 'eventDate', '--timestamp': 'timestamp', '--timezone': 'timezone', '--material-value': 'materialValue', '--out': 'out', '--snapshot': 'snapshot' };
     const common = ['root', 'historyDir'];
-    const allowed = { init: common, validate: common, snapshot: [...common, 'out'], verify: [...common, 'snapshot'],
+    const allowed = { init: common, search: [...common, 'query'], validate: common, snapshot: [...common, 'out'], verify: [...common, 'snapshot'],
       candidate: [...common, 'task', 'summary', 'sourceId', 'eventDate', 'timestamp', 'timezone', 'materialValue'],
       'previous-day': ['root', 'timestamp', 'timezone'] };
     const options = {};
