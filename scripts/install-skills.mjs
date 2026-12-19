@@ -37,6 +37,10 @@ function discoveryRoots(target, otherSkillRoots) {
   return roots;
 }
 
+function localEdits(message) {
+  return Object.assign(Error(message), {code: 'LOCAL_EDITS'});
+}
+
 function checkManaged(dest, old) {
   const expectedDirs = new Set();
   for (const f of Object.keys(old.files)) {
@@ -50,21 +54,17 @@ function checkManaged(dest, old) {
     for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
       if (!entry.isDirectory()) continue;
       const p = path.join(dir, entry.name);
-      if (!expectedDirs.has(rel(dest, p))) throw Error('Unknown directory protected: ' + rel(dest, p));
+      if (!expectedDirs.has(rel(dest, p))) throw localEdits('Unknown directory protected: ' + rel(dest, p));
       checkDirs(p);
     }
   }
   checkDirs(dest);
   for (const file of files(dest)) rejectHardlink(file);
-  if (!isDeepStrictEqual(inventory(dest), old.files)) throw Error('User edits protected: ' + old.skill);
+  if (!isDeepStrictEqual(inventory(dest), old.files)) throw localEdits('User edits protected: ' + old.skill);
 }
 
-export function manage({
-  target, selection = 'all', action = 'install', apply = false, keepExisting = false,
-  pluginCache = path.join(os.homedir(), '.codex/plugins/cache'), otherSkillRoots = [],
-}) {
+function installation({target, selection = 'all', pluginCache = path.join(os.homedir(), '.codex/plugins/cache'), otherSkillRoots = []}) {
   if (!target) throw Error('An explicit --target skill directory is required');
-  if (!['install', 'update', 'remove'].includes(action)) throw Error('Unknown action');
   target = path.resolve(target);
   const sourceRoot = path.join(root, 'skills');
   if (target === root || root.startsWith(target + path.sep) ||
@@ -74,29 +74,89 @@ export function manage({
   const receiptPath = path.join(target, '.agent-engineering-suite.json');
   noSymlink(receiptPath);
   rejectHardlink(receiptPath);
-  const prior = fs.existsSync(receiptPath) ? json(receiptPath) : {format: 1, modules: {}};
+  let prior;
+  try {
+    prior = fs.existsSync(receiptPath) ? json(receiptPath) : {format: 1, modules: {}};
+  } catch (error) {
+    if (error instanceof SyntaxError) throw Error('Invalid install receipt JSON');
+    throw error;
+  }
   if (prior?.format !== 1 || !prior.modules || typeof prior.modules !== 'object' ||
       Array.isArray(prior.modules)) throw Error('Invalid install receipt');
+  for (const [id, record] of Object.entries(prior.modules)) {
+    const known = catalog.modules.find(module => module.id === id);
+    if (!known || record?.skill !== known.skill || typeof record.version !== 'string' ||
+        !record.files || typeof record.files !== 'object' || Array.isArray(record.files) ||
+        !Object.hasOwn(record.files, 'SKILL.md')) throw Error('Invalid module receipt: ' + id);
+    for (const [name, digest] of Object.entries(record.files)) {
+      inside(path.join(target, known.skill), name);
+      if (typeof digest !== 'string' || !/^[a-f0-9]{64}$/.test(digest)) throw Error('Invalid module receipt: ' + id);
+    }
+  }
+  return {target, catalog, modules, receiptPath, prior, sourceRoot,
+    cached: cacheSkills(pluginCache), roots: discoveryRoots(target, otherSkillRoots)};
+}
+
+function collision({roots, cached}, skill) {
+  for (const scope of roots) {
+    const candidate = path.join(scope, skill);
+    if (fs.lstatSync(candidate, {throwIfNoEntry: false})) return 'Other standalone discovery scope collision: ' + candidate;
+  }
+  if (cached.includes(skill)) return 'Plugin/standalone collision (cached; active state unknown): ' + skill;
+}
+
+function inspectModule(context, {id, skill}, required) {
+  const {target, prior, sourceRoot} = context;
+  const dest = path.join(target, skill);
+  const old = prior.modules[id];
+  try {
+    noSymlink(dest);
+    const exists = fs.existsSync(dest);
+    if (!exists && !old && !required) return {status: 'not-installed'};
+    const conflict = collision(context, skill);
+    if (conflict) return {status: 'conflict', reason: conflict};
+    if (!exists) return {status: 'missing', reason: old ? 'Missing from disk' : 'Required by this check'};
+    if (!old) return {status: 'unmanaged', reason: 'No matching install receipt'};
+    checkManaged(dest, old);
+    const current = isDeepStrictEqual(inventory(path.join(sourceRoot, skill)), old.files);
+    return {status: current ? 'installed' : 'outdated', version: old.version};
+  } catch (error) {
+    return {status: error.code === 'LOCAL_EDITS' ? 'modified' : 'unsafe', reason: error.message};
+  }
+}
+
+export function diagnose(options, required = []) {
+  const report = {ok: false, version: json(path.join(root, 'package.json')).version,
+    node: process.version, target: path.resolve(options.target), modules: []};
+  try {
+    if (required.length) selected(required);
+    const context = installation(options);
+    report.modules = context.modules.map(module => {
+      const needed = required.includes(module.id);
+      return {id: module.id, required: needed, ...inspectModule(context, module, needed)};
+    });
+    report.ok = report.modules.every(m => ['installed', 'not-installed'].includes(m.status));
+  } catch (error) {
+    report.error = error.message;
+  }
+  return report;
+}
+
+export function manage(options) {
+  const {selection = 'all', action = 'install', apply = false, keepExisting = false} = options;
+  if (!['install', 'update', 'remove'].includes(action)) throw Error('Unknown action');
+  const context = installation(options);
+  const {target, catalog, modules, receiptPath, prior, sourceRoot} = context;
 
   // Check every selected module before writing any of them, including when expanding a starter install.
-  const cached = cacheSkills(pluginCache);
-  const roots = discoveryRoots(target, otherSkillRoots);
   const plans = [], unchanged = [];
   for (const {id, skill} of modules) {
     const dest = path.join(target, skill);
     noSymlink(dest);
     const old = prior.modules[id];
-    if (old) {
-      if (old.skill !== skill || !old.files || typeof old.files !== 'object' ||
-          Array.isArray(old.files)) throw Error('Invalid module receipt');
-      for (const name of Object.keys(old.files)) inside(dest, name);
-    }
     if (action !== 'remove') {
-      for (const scope of roots) {
-        const candidate = path.join(scope, skill);
-        if (fs.lstatSync(candidate, {throwIfNoEntry: false})) throw Error('Other standalone discovery scope collision: ' + candidate);
-      }
-      if (cached.includes(skill)) throw Error('Plugin/standalone collision (cached; active state unknown): ' + skill);
+      const conflict = collision(context, skill);
+      if (conflict) throw Error(conflict);
     }
     const exists = fs.existsSync(dest);
     if (action === 'install' && exists && !(keepExisting && old)) {

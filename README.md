@@ -42,6 +42,15 @@ Installing the npm package activates zero Skills. Omit `--apply` above to previe
 
 [Try the checkout commands and community examples](ROADMAP.md#checkout-examples)
 
+## Check a project and find a decision
+
+```sh
+npx @fundlix/suite doctor
+npx @fundlix/suite history search --query "retry"
+```
+
+The read-only doctor accepts a CLI-only project. Add `--require spec-flow,history --json` in CI to require those two Skills. Search returns Markdown paths and line numbers. Start an empty history with `history init`. See [upgrade and CI examples](docs/project-checks.md).
+
 ## Modules
 
 | Module | Actual delivery |

@@ -33,7 +33,7 @@ test('install the ' + mode + ' tarball in a fresh offline consumer', async t => 
   assert.deepEqual(manifest.bin, {'agent-engineering-suite': 'bin/agent-engineering-suite.mjs'});
   assert.equal(manifest.publishConfig?.access, release ? 'public' : undefined);
   assert.equal(path.basename(tar), 'fundlix-suite-' + manifest.version + '.tgz');
-  assert.equal(manifest.version, release ? pkg.version : pkg.version + '-preview.2');
+  assert.equal(manifest.version, release ? pkg.version : pkg.version + '-preview.1');
   assert.equal(manifest.engines.node, '>=22 <23 || >=24 <25 || >=26.11.1 <27');
   assert.deepEqual(Object.keys(manifest.dependencies ?? {}), []);
   assert.deepEqual(Object.keys(manifest.scripts ?? {}), []);
@@ -77,6 +77,19 @@ test('install the ' + mode + ' tarball in a fresh offline consumer', async t => 
     assert.equal(existsSync(path.join(cwd, '.agents')), false);
   });
 
+  await t.test('doctor and history work before installing optional Skills', () => {
+    assert.equal(ok('doctor', '--json').ok, true);
+    const missing = run('doctor', '--json', '--require', 'history');
+    assert.equal(missing.status, 1);
+    assert.equal(JSON.parse(missing.stdout).modules.find(m => m.id === 'history').status, 'missing');
+    assert.equal(ok('history', 'init').written.length, 5);
+    assert.deepEqual(ok('history', 'init').written, []);
+    assert.equal(ok('history', 'validate').status, 'valid');
+    const found = ok('history', 'search', '--query', 'canonical decisions');
+    assert.equal(found.matches[0].path, 'docs/history/time/README.md');
+    assert.equal(existsSync(path.join(cwd, '.agents')), false);
+  });
+
   await t.test('starter, custom, and full install only the selected original bytes', () => {
     const target = path.join(cwd, '.agents/skills');
     assert.deepEqual(ok('init').modules, ['spec-flow']);
@@ -97,6 +110,11 @@ test('install the ' + mode + ' tarball in a fresh offline consumer', async t => 
       assert.deepEqual(inventory(path.join(target, skill)), inventory(path.join(root, 'skills', skill)));
     }
     assert.deepEqual(ok('init', 'full', '--apply').modules, []);
+    assert.equal(ok('doctor', '--require', 'spec-flow,history', '--json').ok, true);
+    writeFileSync(path.join(target, 'aes-history/SKILL.md'), 'local edit');
+    const drift = run('doctor', '--json');
+    assert.equal(drift.status, 1);
+    assert.equal(JSON.parse(drift.stdout).modules.find(m => m.id === 'history').status, 'modified');
     assert.equal(existsSync(path.join(home, '.agents')), false);
   });
 });

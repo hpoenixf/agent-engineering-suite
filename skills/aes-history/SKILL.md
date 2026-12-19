@@ -8,6 +8,10 @@ license: MIT
 
 Preserve meaningful engineering decisions or maintain an engineering-history tree. Current specifications, implementation and tests define present behavior; history explains earlier decisions and their evidence.
 
+## Find an earlier decision
+
+Run `node <skill-directory>/scripts/cli.mjs search --root <project> --query "retry"` to find matching Markdown lines under `docs/history`. Use `--history-dir` for another in-project tree. The query is a case-insensitive literal. Read the original page at the returned line before relying on the excerpt. Pending JSONL candidates are separate.
+
 ## Choose useful material
 
 Identify the problem, non-obvious choice, actual outcome and reusable lesson. Link supporting evidence. Routine formatting or repeated checks with no new finding usually need no candidate. Judge from task context; the CLI does not infer meaning from task words.

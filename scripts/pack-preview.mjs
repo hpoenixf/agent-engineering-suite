@@ -50,7 +50,7 @@ try {
   }
   chmodSync(join(stage,'bin/agent-engineering-suite.mjs'), 0o755);
   const manifest = {
-    name: pkg.name, version: release ? pkg.version : pkg.version + '-preview.2',
+    name: pkg.name, version: release ? pkg.version : pkg.version + '-preview.1',
     ...(release ? {publishConfig: {access: 'public'}} : {private: true}),
     description: 'Check engineering evidence and install only the project Skills you choose.', type: 'module',
     license: pkg.license, engines, bin: {[catalog.name]: 'bin/agent-engineering-suite.mjs'},

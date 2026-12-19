@@ -34,3 +34,19 @@ npx @fundlix/suite evidence lint --change my-change --stage apply
 Update and remove also preview until you add `--apply`. The demo and linter check structural evidence only. A missing artifact causes exit 1. Use `--help` for the offline work, release, incident and recovery checks.
 
 [Source and installation](https://github.com/hpoenixf/agent-engineering-suite) · [Evidence format](https://github.com/hpoenixf/agent-engineering-suite/blob/main/skills/aes-spec-flow/toolkit/docs/evidence-format.md) · MIT with included notices.
+
+## Check a project · 检查现有项目
+
+```sh
+npx @fundlix/suite doctor
+npx @fundlix/suite doctor --require spec-flow,history --json
+npx @fundlix/suite history init
+npx @fundlix/suite history search --query "retry"
+npx @fundlix/suite history validate
+```
+
+`doctor` is read-only. Optional Skills may be absent. In CI, list only the Skills the project needs. Missing required modules, local edits, outdated copies and conflicts return exit 1. Use `update history` to preview upgrading an unchanged 0.1.0 History Skill, then add `--apply` to proceed.
+
+`history init` 在项目中补齐 `docs/history` 的初始页面，保留已有文件。搜索返回匹配行的路径、行号和摘录，不会把待审核的候选记录当成正式结论。History 命令可独立使用，无需启用任何 Skill。
+
+[First project and CI checks / 项目接入示例](https://github.com/hpoenixf/agent-engineering-suite/blob/main/docs/project-checks.md)

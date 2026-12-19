@@ -42,6 +42,15 @@ npx @fundlix/suite init
 
 [试用源码版命令与社区示例](ROADMAP.md#checkout-examples)
 
+## 装好后，怎么检查和接手项目？
+
+```sh
+npx @fundlix/suite doctor
+npx @fundlix/suite history search --query "重试"
+```
+
+`doctor` 只读检查已安装的模块。可选模块没装也能通过。CI 可以加 `--require spec-flow,history --json` 明确要求。已有研发历史时，搜索会给出文件和行号。新项目先运行 `history init` 建立初始页面。[升级已有模块和接入 CI](docs/project-checks.md)
+
 ## 按问题选模块
 
 | 你想弄清什么 | 从这里开始 |

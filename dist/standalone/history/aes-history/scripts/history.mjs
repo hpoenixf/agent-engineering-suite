@@ -106,6 +106,30 @@ function markdownFiles(root, directory) {
   });
 }
 
+// Search published history pages only. Candidate JSONL remains a separate review queue.
+export function search(options) {
+  const query = options.query?.trim().toLowerCase();
+  if (!query || /[\r\n]/.test(query)) throw new Error('a single-line --query is required');
+  const { root, history } = context(options);
+  const matches = [];
+  let total = 0;
+  for (const file of markdownFiles(root, history).sort()) {
+    const lines = readFileSync(file, 'utf8').split(/\r?\n/);
+    for (const [index, text] of lines.entries()) {
+      const at = text.toLowerCase().indexOf(query);
+      if (at < 0) continue;
+      total++;
+      if (matches.length === 20) continue;
+      const start = Math.max(0, at - 80);
+      matches.push({
+        path: relative(root, file).split(sep).join('/'), line: index + 1,
+        text: text.slice(start, start + 240),
+      });
+    }
+  }
+  return { total, matches, truncated: total > matches.length };
+}
+
 export function validate(options) {
   const { root, history } = context(options);
   const issues = [];
