@@ -1,4 +1,4 @@
-name: npm preview compatibility
+name: npm package compatibility
 
 on:
   pull_request:
@@ -6,8 +6,15 @@ on:
       - '.github/workflows/npm-preview.yml'
       - 'bin/**'
       - 'packaging/npm/**'
-      - 'scripts/pack-preview.mjs'
-      - 'skills/aes-spec-flow/toolkit/**'
+      - 'scripts/**'
+      - 'skills/**'
+      - 'tests/profiles.test.mjs'
+      - 'examples/**'
+      - 'lib/**'
+      - 'catalog.json'
+      - 'dist/build-receipt.json'
+      - 'THIRD_PARTY_NOTICES.md'
+      - '.gitattributes'
       - 'package.json'
       - 'LICENSE'
   push:
@@ -16,8 +23,15 @@ on:
       - '.github/workflows/npm-preview.yml'
       - 'bin/**'
       - 'packaging/npm/**'
-      - 'scripts/pack-preview.mjs'
-      - 'skills/aes-spec-flow/toolkit/**'
+      - 'scripts/**'
+      - 'skills/**'
+      - 'tests/profiles.test.mjs'
+      - 'examples/**'
+      - 'lib/**'
+      - 'catalog.json'
+      - 'dist/build-receipt.json'
+      - 'THIRD_PARTY_NOTICES.md'
+      - '.gitattributes'
       - 'package.json'
       - 'LICENSE'
 
@@ -26,13 +40,19 @@ permissions:
 
 jobs:
   install-preview:
-    name: Offline install (Node ${{ matrix.node }})
-    runs-on: ubuntu-latest
+    name: Offline install (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest]
         node: ['22.0.0', '22.23.2', '24.0.0', '24.24.0', '26.11.1', '26.15.1']
+        include:
+          - os: macos-latest
+            node: '26.11.1'
+          - os: windows-latest
+            node: '26.11.1'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -41,4 +61,6 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
+      - run: node --test tests/profiles.test.mjs
       - run: npm run test:preview
+      - run: npm run test:release

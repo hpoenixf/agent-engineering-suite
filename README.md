@@ -18,7 +18,19 @@ node bin/agent-engineering-suite.mjs demo
 
 This runs the actual `spec-flow` linter against a fictional checked-off task, an observation and its local artifact. Look for `"issues": []` and `"structuralOnly": true`. `"semanticQuality": "unverified"` is intentional: a file exists, but the check does not establish that the work is good. No model call, database, file change or plugin installation.
 
-**Prefer npm?** `npm run pack:preview` builds a **local**, single-module tarball. [Install it into an empty project](docs/npm-preview.md); nothing is published to the npm registry by this project as part of the preview. The wider Node range applies to this preview only. Full suite builds and the standalone Skill/plugin routes keep their existing toolchain baseline. [Contribute one small, testable change](CONTRIBUTING.md).
+## Install Skills in one project
+
+Use the [local npm package](docs/npm-preview.md) or run `node /path/to/agent-engineering-suite/bin/agent-engineering-suite.mjs init` from your own project. The interactive menu shows the target and requested additions. Press Enter at the final prompt to cancel.
+
+| Mode | What the project gets | Choose one command |
+|---|---|---|
+| Starter (default) | Just `spec-flow` for task evidence | `agent-engineering-suite init starter --apply` |
+| Custom | Any selection, such as decision history and code review | `agent-engineering-suite init custom history,code-review --apply` |
+| Full | All nine Skills | `agent-engineering-suite init full --apply` |
+
+Installing the npm package activates zero Skills. Omit `--apply` above to preview. Only selected Skills are copied to this project's `.agents/skills`. You can add more later without overwriting existing Skills. Avoid installing the same Skill as both a standalone and a Codex plugin.
+
+[Update or remove Skills](docs/installation.md) · [Contribute one small, testable change](CONTRIBUTING.md)
 
 [Fundlix](https://github.com/hpoenixf/fundlix) is the application; use this suite to plan and review engineering changes. Use [Fundlix Eval](https://github.com/hpoenixf/fundlix-eval) to evaluate saved agent answers. The three projects are complementary, not installation dependencies.
 

@@ -9,7 +9,19 @@ export function files(dir){let out=[];for(const e of fs.readdirSync(dir,{withFil
 export function rel(base,p){return path.relative(base,p).split(path.sep).join('/');}
 export function inside(base,p){const r=path.relative(base,path.resolve(base,p));if(path.isAbsolute(p)||r==='..'||r.startsWith('..'+path.sep))throw Error('Path outside package: '+p);return path.resolve(base,p);}
 export function write(p,s){fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,s);}
-export function selected(selection){const c=json(path.join(root,'catalog.json'));const m=selection==='all'?c.modules:c.modules.filter(m=>m.id===selection);if(!m.length)throw Error('Unknown module: '+selection);return {catalog:c,modules:m};}
+export function selected(selection) {
+  const catalog = json(path.join(root, 'catalog.json'));
+  if (selection === 'all') return {catalog, modules: catalog.modules};
+  const ids = Array.isArray(selection) ? selection : [selection];
+  if (!ids.length) throw Error('Select at least one module');
+  if (new Set(ids).size !== ids.length) throw Error('Duplicate module selection');
+  const modules = ids.map(id => {
+    const match = catalog.modules.find(m => m.id === id);
+    if (!match) throw Error('Unknown module: ' + id);
+    return match;
+  });
+  return {catalog, modules};
+}
 export function inventory(dir){return Object.fromEntries(files(dir).map(p=>[rel(dir,p),hash(fs.readFileSync(p))]));}
 export function skillMeta(s){const head=s.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);if(!head)throw Error('Missing YAML frontmatter');const result={};for(const line of head[1].split(/\r?\n/)){const m=line.match(/^(name|description):\s*(.+)$/);if(m){let v=m[2];if(v.startsWith('"'))v=JSON.parse(v);result[m[1]]=v;}}if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(result.name||'')||result.name.length>64||!result.description?.trim())throw Error('Invalid skill identity');return result;}
 

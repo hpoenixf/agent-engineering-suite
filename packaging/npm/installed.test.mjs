@@ -1,49 +1,98 @@
 import assert from 'node:assert/strict';
 import {execFileSync, spawnSync} from 'node:child_process';
-import {cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import {fileURLToPath} from 'node:url';
+import {inventory, json, root} from '../../scripts/core.mjs';
 
-const root = fileURLToPath(new URL('../../', import.meta.url));
 const npm = process.env.npm_execpath;
-const pkg = JSON.parse(readFileSync(path.join(root, 'package.json')));
-const output = path.join(root, '.npm-preview');
+// A parent node_modules/.bin/node can shadow the runtime that launched npm.
+const node = process.env.npm_node_execpath ?? process.execPath;
+const pkg = json(path.join(root, 'package.json'));
+const release = process.env.npm_lifecycle_event === 'test:release';
+const mode = release ? 'release' : 'preview';
 
-test('the preview installs from the tarball into a fresh offline consumer, handles a missing artifact and has no runtime dependencies', () => {
-  assert.ok(npm, 'Run npm run test:preview.');
-  execFileSync(process.execPath, [npm, 'run', 'pack:preview'], {cwd: root});
-  const trial = mkdtempSync(path.join(output, 'consumer-'));
-  try {
-    const cwd = path.join(trial, 'project');
-    mkdirSync(cwd);
-    writeFileSync(path.join(cwd, 'package.json'), '{"private":true}\n');
-    const tar = path.join(output, pkg.name + '-' + pkg.version + '-preview.1.tgz');
-    execFileSync(process.execPath, [npm, 'install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', '--no-save', '--engine-strict',
-      '--cache', path.join(trial, 'empty-cache'), tar], {cwd});
-    const installed = path.join(cwd, 'node_modules', pkg.name);
-    const manifest = JSON.parse(readFileSync(path.join(installed, 'package.json')));
-    assert.equal(manifest.private, true);
-    assert.equal(manifest.name, pkg.name);
-    assert.equal(manifest.engines.node, '>=22 <23 || >=24 <25 || >=26.11.1 <27');
-    assert.deepEqual(Object.keys(manifest.dependencies ?? {}), []);
-    assert.deepEqual(Object.keys(manifest.scripts ?? {}), []);
-    // Exercise npm's linked executable and its shebang, not the .mjs file through node.
-    const bin = path.join(cwd, 'node_modules', '.bin', pkg.name);
-    const run = args => spawnSync(bin, args, {cwd, encoding:'utf8',
-      env: {...process.env, PATH: path.dirname(process.execPath) + path.delimiter + process.env.PATH}});
+test('install the ' + mode + ' tarball in a fresh offline consumer', async t => {
+  assert.ok(npm, 'Run npm run test:preview or npm run test:release.');
+  const packed = JSON.parse(execFileSync(node, [npm, 'run', '--silent', 'pack:' + mode], {cwd: root}));
+  const tar = path.join(root, packed.artifact);
+  assert.equal(packed.published, false);
+  assert.ok(statSync(tar).size < 100 * 1024, 'Keep the offline package below 100 KiB');
+  const trial = mkdtempSync(path.join(path.dirname(tar), 'consumer-'));
+  t.after(() => rmSync(trial, {recursive: true, force: true}));
+  const cwd = path.join(trial, 'sample project');
+  const home = path.join(trial, 'fresh-home');
+  mkdirSync(cwd);
+  writeFileSync(path.join(cwd, 'package.json'), '{"private":true}\n');
+  execFileSync(node, [npm, 'install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund',
+    '--no-save', '--engine-strict', '--cache', path.join(trial, 'empty-cache'), tar], {cwd});
+  const installed = path.join(cwd, 'node_modules', pkg.name);
+  const manifest = json(path.join(installed, 'package.json'));
+  assert.equal(manifest.private, release ? undefined : true);
+  assert.equal(manifest.name, pkg.name);
+  assert.equal(manifest.version, release ? pkg.version : pkg.version + '-preview.2');
+  assert.equal(manifest.engines.node, '>=22 <23 || >=24 <25 || >=26.11.1 <27');
+  assert.deepEqual(Object.keys(manifest.dependencies ?? {}), []);
+  assert.deepEqual(Object.keys(manifest.scripts ?? {}), []);
+  assert.equal(existsSync(path.join(cwd, '.agents')), false);
+  assert.equal(existsSync(path.join(installed, 'dist')), false);
 
-    const positive = run(['demo']);
-    assert.equal(positive.status, 0);
-    assert.deepEqual(JSON.parse(positive.stdout), {
-      change:'example', stage:'apply', issues:[], structuralOnly:true, semanticQuality:'unverified',
+  // Exercise npm's generated shim, including the Windows cmd launcher.
+  const bin = path.join(cwd, 'node_modules', '.bin', pkg.name);
+  const env = {...process.env, HOME: home, USERPROFILE: home,
+    PATH: path.dirname(node) + path.delimiter + process.env.PATH};
+  const run = (...args) => process.platform === 'win32'
+    ? spawnSync('cmd.exe', ['/d', '/c', 'node_modules\\.bin\\' + pkg.name + '.cmd', ...args], {cwd, encoding: 'utf8', env})
+    : spawnSync(bin, args, {cwd, encoding: 'utf8', env});
+  function ok(...args) {
+    const result = run(...args);
+    assert.equal(result.status, 0, result.stderr);
+    return JSON.parse(result.stdout);
+  }
+
+  await t.test('read-only demo and real missing-artifact failure', () => {
+    assert.equal(run('--version').stdout.trim(), manifest.version);
+    assert.deepEqual(ok('demo'), {
+      change: 'example', stage: 'apply', issues: [], structuralOnly: true, semanticQuality: 'unverified',
     });
-    const demoFiles = 'skills/aes-spec-flow/toolkit/examples';
-    cpSync(path.join(installed, demoFiles), path.join(cwd, 'fictional project'), {recursive:true});
+    cpSync(path.join(installed, 'skills/aes-spec-flow/toolkit/examples'), path.join(cwd, 'fictional project'), {recursive:true});
     rmSync(path.join(cwd, 'fictional project', 'check.txt'));
-    const negative = run(['evidence', 'lint', '--root', 'fictional project', '--changes-dir', 'changes', '--change','example','--stage','apply']);
+    const negative = run('evidence', 'lint', '--root', 'fictional project', '--changes-dir', 'changes', '--change', 'example', '--stage', 'apply');
     assert.equal(negative.status, 1);
     assert.deepEqual(JSON.parse(negative.stdout).issues, ['task 1.1: missing ordered CHECK observation with a local artifact']);
-    assert.notEqual(run(['demo','--unexpected']).status, 0);
-  } finally { rmSync(trial, {recursive:true, force:true}); }
+    assert.notEqual(run('demo', '--unexpected').status, 0);
+  });
+
+  await t.test('checkout commands also work from the installed package without installing Skills', () => {
+    const example = name => path.join(root, 'examples', name);
+    assert.equal(ok('incident', example('ops/window.json')).affectedJobs, 2);
+    assert.equal(ok('recovery', example('ops/restart.json')).retryAuthorized, false);
+    assert.equal(ok('release', example('release-evidence/example.json')).stage[0].binding, 'different-revision');
+    writeFileSync(path.join(cwd, 'pair.json'), '[{},{}]');
+    assert.equal(ok('work', 'pair.json').status, 'unknown');
+    assert.equal(existsSync(path.join(cwd, '.agents')), false);
+  });
+
+  await t.test('starter, custom, and full install only the selected original bytes', () => {
+    const target = path.join(cwd, '.agents/skills');
+    assert.deepEqual(ok('init').modules, ['spec-flow']);
+    assert.equal(run('init', 'custom', 'history,typo', '--apply').status, 1);
+    assert.equal(existsSync(target), false);
+    assert.deepEqual(ok('init', 'starter', '--apply').modules, ['spec-flow']);
+    assert.deepEqual(readdirSync(target).sort(), ['.agent-engineering-suite.json', 'aes-spec-flow']);
+    const custom = ['--target', 'another project/skills'];
+    ok('init', 'custom', 'history,grilling', '--apply', ...custom);
+    assert.deepEqual(readdirSync(path.join(cwd, 'another project/skills')).sort(),
+      ['.agent-engineering-suite.json', 'aes-grilling', 'aes-history']);
+    ok('remove', 'grilling', '--apply', ...custom);
+    assert.deepEqual(readdirSync(path.join(cwd, 'another project/skills')).sort(), ['.agent-engineering-suite.json', 'aes-history']);
+    const full = ok('init', 'full', '--apply');
+    assert.deepEqual(full.unchanged, ['spec-flow']);
+    assert.equal(full.modules.length, 8);
+    for (const {skill} of json(path.join(root, 'catalog.json')).modules) {
+      assert.deepEqual(inventory(path.join(target, skill)), inventory(path.join(root, 'skills', skill)));
+    }
+    assert.deepEqual(ok('init', 'full', '--apply').modules, []);
+    assert.equal(existsSync(path.join(home, '.agents')), false);
+  });
 });

@@ -2,27 +2,41 @@
 import {chmodSync, copyFileSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync, linkSync, existsSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {fileURLToPath} from 'node:url';
+import {isDeepStrictEqual, parseArgs} from 'node:util';
+import {root, json, inventory} from './core.mjs';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
-const kit = 'skills/aes-spec-flow/toolkit';
-// Compatibility of the standalone npm preview only; the full toolchain still has its own baseline.
-const previewNode = '>=22 <23 || >=24 <25 || >=26.11.1 <27';
-const inputs = {
-  'LICENSE': 'LICENSE',
-  'README.md': 'packaging/npm/README.md',
-  'bin/agent-engineering-suite.mjs': 'bin/spec-flow.mjs',
-};
+const {values} = parseArgs({options: {release: {type: 'boolean'}}});
+const release = values.release === true;
+const pkg = json(join(root, 'package.json'));
+const catalog = json(join(root, 'catalog.json'));
+const buildReceipt = json(join(root, 'dist/build-receipt.json'));
+if (catalog.name !== pkg.name || pkg.version !== catalog.version || buildReceipt.version !== pkg.version) {
+  throw Error('Package, catalog and standalone build must agree.');
+}
+const engines = {node: '>=22 <23 || >=24 <25 || >=26.11.1 <27'};
+const inputs = {'README.md': 'packaging/npm/README.md'};
 for (const name of [
-  'LICENSE', 'NOTICE.md', 'bin/spec-evidence.mjs', 'src/evidence.mjs', 'examples/check.txt',
-  'examples/changes/example/tasks.md', 'examples/changes/example/evidence.md', 'examples/changes/example/completion.json',
-]) inputs[kit + '/' + name] = kit + '/' + name;
+  'LICENSE', 'THIRD_PARTY_NOTICES.md', 'catalog.json',
+  'bin/agent-engineering-suite.mjs', 'bin/spec-flow.mjs', 'bin/skills.mjs',
+  'scripts/core.mjs', 'scripts/install-skills.mjs', 'lib/operations.mjs',
+  'examples/work-overlap/compare.mjs', 'examples/release-evidence/review.mjs',
+]) inputs[name] = name;
 
-const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-if (!process.env.npm_execpath) throw Error('Run npm run pack:preview from the checkout.');
-const out = join(root, '.npm-preview');
+// Reuse the versioned standalone allowlist. Ship one copy of each canonical Skill, never dist/.
+const prefix = 'standalone/all/';
+const approved = Object.fromEntries(Object.entries(buildReceipt.files)
+  .filter(([name]) => name.startsWith(prefix))
+  .map(([name, hash]) => [name.slice(prefix.length), hash]));
+if (!isDeepStrictEqual(approved, inventory(join(root, 'skills')))) {
+  throw Error('Skill inventory differs from the standalone build receipt. Review changes and rebuild first.');
+}
+for (const name of Object.keys(approved)) inputs['skills/' + name] = 'skills/' + name;
+
+if (!process.env.npm_execpath) throw Error('Run npm run pack:preview or npm run pack:release.');
+const folder = release ? '.npm-release' : '.npm-preview';
+const out = join(root, folder);
 mkdirSync(out, {recursive: true});
-if (lstatSync(out).isSymbolicLink() || !lstatSync(out).isDirectory()) throw Error('Invalid preview output directory.');
+if (lstatSync(out).isSymbolicLink() || !lstatSync(out).isDirectory()) throw Error('Invalid package output directory.');
 const area = mkdtempSync(join(out, 'stage-'));
 const stage = join(area, 'package');
 try {
@@ -34,13 +48,17 @@ try {
   }
   chmodSync(join(stage,'bin/agent-engineering-suite.mjs'), 0o755);
   const manifest = {
-    name: pkg.name, version: pkg.version + '-preview.1', private: true,
-    description: 'Local structural evidence CLI preview from Agent Engineering Suite', type: 'module',
-    license: pkg.license, engines: {node: previewNode}, bin: {[pkg.name]: 'bin/agent-engineering-suite.mjs'},
-    files: Object.keys(inputs), repository: 'github:hpoenixf/agent-engineering-suite',
+    name: pkg.name, version: release ? pkg.version : pkg.version + '-preview.2',
+    ...(release ? {} : {private: true}),
+    description: 'Check engineering evidence and install only the project Skills you choose.', type: 'module',
+    license: pkg.license, engines, bin: {[pkg.name]: 'bin/agent-engineering-suite.mjs'},
+    files: Object.keys(inputs),
+    repository: {type: 'git', url: 'git+https://github.com/hpoenixf/agent-engineering-suite.git'},
+    homepage: 'https://github.com/hpoenixf/agent-engineering-suite#readme',
+    bugs: {url: 'https://github.com/hpoenixf/agent-engineering-suite/issues'},
   };
   writeFileSync(join(stage, 'package.json'), JSON.stringify(manifest, null, 2) + '\n');
-  const run = spawnSync(process.execPath, [process.env.npm_execpath,'pack','--offline','--ignore-scripts','--cache',join(area, 'cache'),'--json'], {cwd: stage, encoding: 'utf8'});
+  const run = spawnSync(process.env.npm_node_execpath ?? process.execPath, [process.env.npm_execpath,'pack','--offline','--ignore-scripts','--cache',join(area, 'cache'),'--json'], {cwd: stage, encoding: 'utf8'});
   if (run.error) throw run.error;
   if (run.status !== 0) throw Error(run.stderr || 'npm pack failed');
   const [receipt] = JSON.parse(run.stdout);
@@ -54,7 +72,7 @@ try {
       throw Error('Different artifact already exists: move the existing tarball before repacking.');
     }
   } else linkSync(packed, dest);
-  console.log(JSON.stringify({artifact: '.npm-preview/' + filename, files: expected.length, integrity: receipt.integrity, published: false}, null, 2));
+  console.log(JSON.stringify({artifact: folder + '/' + filename, files: expected.length, bytes: receipt.size, integrity: receipt.integrity, published: false}, null, 2));
 } finally {
   rmSync(area, {recursive:true, force:true});
 }
