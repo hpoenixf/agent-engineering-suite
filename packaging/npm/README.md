@@ -4,6 +4,8 @@ Run a check or add a few Skills to one project. Requires Node 22.x, 24.x or 26.1
 
 在项目根目录运行。只想体验用 `demo`，想选模块用 `init`。安装 npm 包本身不会启用 Skill。
 
+The demo checks engineering evidence, not an agent’s answers. 看研发证据路径是否存在，请用本包；要评已保存的回答，请用 [Fundlix Eval](https://github.com/hpoenixf/fundlix-eval)；要查带日期的观察值，请用 [Fundlix Data](https://github.com/hpoenixf/fundlix-data)；要从问题生成研究报告，请用 [Fundlix](https://github.com/hpoenixf/fundlix)。
+
 ```sh
 npx @fundlix/suite demo
 npx @fundlix/suite init
