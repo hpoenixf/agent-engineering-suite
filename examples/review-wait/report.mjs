@@ -3,7 +3,15 @@ import { pathToFileURL } from 'node:url';
 
 // Require a timezone so the same export gives the same result on every host.
 function timestamp(value) {
-  if (typeof value !== 'string' || !/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(value)) return NaN;
+  if (typeof value !== 'string') return NaN;
+  const match = /^((?:\d{4}|[+-]\d{6})-\d{2}-\d{2})T.*(?:Z|[+-]\d{2}:\d{2})$/.exec(value);
+  if (!match) return NaN;
+  // Check the calendar date before applying the offset. Date.parse can roll it forward.
+  const date = match[1];
+  const midnight = new Date(`${date}T00:00:00Z`);
+  if (!Number.isFinite(midnight.getTime()) || !midnight.toISOString().startsWith(`${date}T`)) {
+    return NaN;
+  }
   return Date.parse(value);
 }
 
@@ -17,7 +25,8 @@ export function summarize(pullRequests) {
     meanWaitMinutes: null,
   };
   let totalWait = 0;
-  for (const { openedAt, reviews } of pullRequests) {
+  for (const request of pullRequests) {
+    const { openedAt, reviews } = request ?? {};
     const start = timestamp(openedAt);
     if (!Number.isFinite(start) || !Array.isArray(reviews)) {
       summary.invalid++;
@@ -26,6 +35,10 @@ export function summarize(pullRequests) {
     let first = Infinity;
     let invalidReview = false;
     for (const review of reviews) {
+      if (!review || typeof review !== 'object' || Array.isArray(review)) {
+        invalidReview = true;
+        break;
+      }
       if (review.kind !== 'review' || review.actor !== 'human') continue;
       const end = timestamp(review.submittedAt);
       if (!Number.isFinite(end) || end < start) {
