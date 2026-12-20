@@ -1,0 +1,139 @@
+name: Publish protected npm tag
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+permissions:
+  contents: read
+concurrency:
+  group: npm-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'hpoenixf/agent-engineering-suite' && github.event_name == 'push' && github.ref_type == 'tag' && github.ref_protected && github.event.created && !github.event.deleted && !github.event.forced
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      eligible: ${{ steps.guard.outputs.eligible }}
+      sha256: ${{ steps.seal.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '26.15.1'
+          package-manager-cache: false
+      - id: guard
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse "$GITHUB_REF^{commit}")" = "$GITHUB_SHA"
+          git merge-base --is-ancestor HEAD origin/main
+          node scripts/npm-release.mjs check
+      - if: steps.guard.outputs.eligible == 'true'
+        id: seal
+        env:
+          FUNDLIX_VERIFIED_DIR: ${{ runner.temp }}/verified
+        run: |
+          npm run validate
+          npm test
+          npm run test:release
+          mkdir "$FUNDLIX_VERIFIED_DIR"
+          node scripts/npm-release.mjs retain
+          node scripts/npm-release.mjs seal
+          npm publish "$FUNDLIX_VERIFIED_DIR/package.tgz" --offline --ignore-scripts --dry-run --access public
+      - if: steps.guard.outputs.eligible == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verified-${{ github.sha }}
+          path: ${{ runner.temp }}/verified/
+          if-no-files-found: error
+          retention-days: 30
+  publish:
+    needs: verify
+    if: github.repository == 'hpoenixf/agent-engineering-suite' && github.event_name == 'push' && github.ref_type == 'tag' && github.ref_protected && needs.verify.outputs.eligible == 'true'
+    environment: npm-production
+    outputs:
+      sent: ${{ steps.publish.outputs.sent }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /scripts/npm-release.mjs
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '26.15.1'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: verified-${{ github.sha }}
+          path: ${{ runner.temp }}/verified
+      - id: guard
+        env:
+          FUNDLIX_VERIFIED_DIR: ${{ runner.temp }}/verified
+          EXPECTED_SHA256: ${{ needs.verify.outputs.sha256 }}
+        run: node scripts/npm-release.mjs recheck
+      - if: steps.guard.outputs.eligible == 'true'
+        id: publish
+        run: |
+          npm publish "$RUNNER_TEMP/verified/package.tgz" --registry=https://registry.npmjs.org/ --access public --ignore-scripts --provenance
+          echo 'sent=true' >> "$GITHUB_OUTPUT"
+
+  consumer:
+    needs: [verify, publish]
+    if: needs.publish.outputs.sent == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '26.15.1'
+          package-manager-cache: false
+      - name: Verify the public bytes and run the installed demo
+        env:
+          EXPECTED_SHA256: ${{ needs.verify.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          version=${GITHUB_REF_NAME#v}
+          [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          trial=$(mktemp -d "$RUNNER_TEMP/suite-npm-consumer.XXXXXX")
+          mkdir "$trial/home" "$trial/project"
+          cd "$trial"
+          export HOME="$trial/home"
+          unset NODE_AUTH_TOKEN NPM_TOKEN
+          for attempt in 1 2 3; do
+            if npm pack "@fundlix/suite@$version" --registry=https://registry.npmjs.org/ --cache "$trial/fetch-$attempt" --ignore-scripts --json > "$trial/download.json"; then
+              break
+            fi
+            test "$attempt" != 3
+            sleep 5
+          done
+          file="fundlix-suite-$version.tgz"
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$file" | sha256sum --strict --check
+          cd "$trial/project"
+          printf '{"private":true}\n' > package.json
+          npm install --offline --ignore-scripts --no-audit --no-fund --no-save --cache "$trial/install-cache" "../$file"
+          test "$(node_modules/.bin/agent-engineering-suite --version)" = "$version"
+          node_modules/.bin/agent-engineering-suite demo > "$trial/demo.json"
+          node --input-type=module - "$trial/demo.json" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const report = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+          assert.deepEqual(report.issues, []);
+          assert.equal(report.structuralOnly, true);
+          assert.equal(report.semanticQuality, 'unverified');
+          JS
+          printf 'Verified the public Suite package SHA-256: %s\n' "$EXPECTED_SHA256" >> "$GITHUB_STEP_SUMMARY"
