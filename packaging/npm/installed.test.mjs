@@ -68,6 +68,11 @@ test('install the ' + mode + ' tarball in a fresh offline consumer', async t => 
   });
 
   await t.test('checkout commands also work from the installed package without installing Skills', () => {
+    const events = path.join(installed, 'skills/aes-ops/example.json');
+    assert.equal(ok('ops', 'doctor', events).allSucceeded, true);
+    assert.equal(ok('ops', 'plan', 'rollback-check', 'production').submitted, false);
+    assert.equal(run('ops', 'plan', 'deploy', 'production', 'release/1.2.3').status, 2);
+    assert.deepEqual(ok('init', 'custom', 'ops').modules, ['ops']);
     const example = name => path.join(root, 'examples', name);
     assert.equal(ok('incident', example('ops/window.json')).affectedJobs, 2);
     assert.equal(ok('recovery', example('ops/restart.json')).retryAuthorized, false);
@@ -105,7 +110,7 @@ test('install the ' + mode + ' tarball in a fresh offline consumer', async t => 
     assert.deepEqual(readdirSync(path.join(cwd, 'another project/skills')).sort(), ['.agent-engineering-suite.json', 'aes-history']);
     const full = ok('init', 'full', '--apply');
     assert.deepEqual(full.unchanged, ['spec-flow']);
-    assert.equal(full.modules.length, 8);
+    assert.equal(full.modules.length, 9);
     for (const {skill} of json(path.join(root, 'catalog.json')).modules) {
       assert.deepEqual(inventory(path.join(target, skill)), inventory(path.join(root, 'skills', skill)));
     }

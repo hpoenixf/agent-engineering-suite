@@ -18,11 +18,11 @@ To pin the CLI for a team, run `npm install -D --save-exact @fundlix/suite`. The
 npx @fundlix/suite init starter --apply
 # 自选 · Only these two, no prerequisites
 npx @fundlix/suite init custom history,code-review --apply
-# 完整 · All nine
+# 完整 · All ten
 npx @fundlix/suite init full --apply
 ```
 
-The CLI includes offline templates for all nine Skills. Only selected Skills are copied to `.agents/skills` in the current project. Existing, unchanged Skills are kept. Start small and add more later. No changes to user settings or plugin caches.
+The CLI includes offline templates for all ten Skills. Only selected Skills are copied to `.agents/skills` in the current project. Existing, unchanged Skills are kept. Start small and add more later. No changes to user settings or plugin caches.
 
 自选支持 `spec-flow`、`history`、`architecture`、`grilling`、`code-review`、`docs-maintenance`、`maturity`、`roadmap`、`workflow`。可按编号选择，也可在命令中列出名称。重复运行会保留已安装项，遇到手工修改或同名插件会先停下。完整安装包含可选的 Python 3 计算脚本，不会安装 Python。
 
@@ -52,3 +52,9 @@ npx @fundlix/suite history validate
 `history init` 在项目中补齐 `docs/history` 的初始页面，保留已有文件。搜索返回匹配行的路径、行号和摘录，不会把待审核的候选记录当成正式结论。History 命令可独立使用，无需启用任何 Skill。
 
 [First project and CI checks / 项目接入示例](https://github.com/hpoenixf/agent-engineering-suite/blob/main/docs/project-checks.md)
+
+## Operations receipts · 运维回执
+
+Use `npx @fundlix/suite ops status job.log --issue 17` for compatible Actions logs.
+`npx @fundlix/suite ops plan rollback-check stage` drafts a title offline.
+仅在需要时运行 `npx @fundlix/suite init custom ops --apply` 安装运维 Skill。

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "agent-engineering-suite",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Evidence-driven engineering workflows, independently installable as skills or Codex plugins.",
   "modules": [
     {
@@ -56,6 +56,12 @@
       "id": "workflow",
       "skill": "aes-workflow",
       "description": "Choose a useful next engineering workflow from installed suite modules, preserving independent module use and explicit evidence handoffs.",
+      "dependencies": []
+    },
+    {
+      "id": "ops",
+      "skill": "aes-ops",
+      "description": "Review saved operations receipts, diagnose missing host acknowledgements and draft exact Issue titles for a compatible private deployment repository. Use for rollout, rollback, maintenance and service status.",
       "dependencies": []
     }
   ]

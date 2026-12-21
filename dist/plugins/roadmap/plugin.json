@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agent-engineering-suite-roadmap",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Track evidence-backed roadmap items, dependencies, ownership and next acceptance steps without converting maturity scores or unchecked tasks into completion.",
   "author": {
     "name": "hpoenixf"

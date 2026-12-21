@@ -34,7 +34,7 @@ npx @fundlix/suite init
 |---|---|---|
 | 入门（默认） | 先用 `spec-flow` 检查任务证据 | `npx @fundlix/suite init starter --apply` |
 | 自选 | 只要决策记录和代码审查，模块可以自由组合 | `npx @fundlix/suite init custom history,code-review --apply` |
-| 完整 | 一次启用全部九个模块 | `npx @fundlix/suite init full --apply` |
+| 完整 | 一次启用全部十个模块 | `npx @fundlix/suite init full --apply` |
 
 安装 npm 包本身不会启用任何 Skill。交互菜单会列出目录和待装模块，最后按回车可以取消。表中的命令去掉 `--apply` 即可预览。只写当前项目的 `.agents/skills`，下次补装会保留已有模块。已通过 Codex 插件安装的同名模块请勿重复选择。
 
@@ -66,6 +66,12 @@ npx @fundlix/suite history search --query "重试"
 | 哪些能力还缺少依据？ | [maturity](skills/aes-maturity/SKILL.md) |
 | 谁负责下一步，验收还缺什么？ | [roadmap](skills/aes-roadmap/SKILL.md) |
 | 换一个人接手，要留下什么？ | [workflow](skills/aes-workflow/SKILL.md) |
+| 主机领取了吗，操作完成了吗？ | [ops](skills/aes-ops/SKILL.md) |
+
+### 如何查主机领取和执行结果
+
+在源码目录运行 `node bin/agent-engineering-suite.mjs ops status skills/aes-ops/example.json`。将示例换成含有 `Ops event` 的 Actions 日志，加上 `--issue 17` 可查看指定请求。`ops doctor` 遇到未完成或失败的操作会返回非零退出码。`ops plan` 只生成 Issue 标题。用 `node bin/agent-engineering-suite.mjs init custom ops` 预览安装范围。
+
 
 ## 安装 Codex 插件
 

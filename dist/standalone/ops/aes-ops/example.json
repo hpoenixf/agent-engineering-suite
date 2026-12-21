@@ -1,0 +1,38 @@
+[
+  {
+    "schema": "ops-event@1",
+    "issue": 17,
+    "environment": "stage",
+    "operation": "preflight",
+    "requestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "status": "QUEUED",
+    "at": "2026-01-01T12:00:00Z"
+  },
+  {
+    "schema": "ops-event@1",
+    "issue": 17,
+    "environment": "stage",
+    "operation": "preflight",
+    "requestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "status": "CLAIMED",
+    "at": "2026-01-01T12:00:01Z"
+  },
+  {
+    "schema": "ops-event@1",
+    "issue": 17,
+    "environment": "stage",
+    "operation": "preflight",
+    "requestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "status": "RUNNING",
+    "at": "2026-01-01T12:00:02Z"
+  },
+  {
+    "schema": "ops-event@1",
+    "issue": 17,
+    "environment": "stage",
+    "operation": "preflight",
+    "requestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "status": "SUCCEEDED",
+    "at": "2026-01-01T12:00:03Z"
+  }
+]

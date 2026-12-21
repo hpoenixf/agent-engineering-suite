@@ -10,6 +10,7 @@ on:
       - 'skills/**'
       - 'tests/profiles.test.mjs'
       - 'tests/doctor.test.mjs'
+      - 'tests/ops.test.mjs'
       - 'examples/**'
       - 'lib/**'
       - 'catalog.json'
@@ -28,6 +29,7 @@ on:
       - 'skills/**'
       - 'tests/profiles.test.mjs'
       - 'tests/doctor.test.mjs'
+      - 'tests/ops.test.mjs'
       - 'examples/**'
       - 'lib/**'
       - 'catalog.json'
@@ -63,6 +65,6 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
-      - run: node --test tests/profiles.test.mjs tests/doctor.test.mjs
+      - run: node --test tests/profiles.test.mjs tests/doctor.test.mjs tests/ops.test.mjs
       - run: npm run test:preview
       - run: npm run test:release

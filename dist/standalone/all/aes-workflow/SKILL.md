@@ -14,6 +14,7 @@ Identify the user's current outcome and existing owner before routing. Discover 
 - Durable decisions and engineering evolution: aes-history.
 - Canonical document drift or safe cleanup: aes-docs-maintenance.
 - Evidence-calibrated assessment: aes-maturity.
+- Operations receipts, missing host acknowledgements and rollback checks → aes-ops.
 - Priorities, dependencies and delivery tracking: aes-roadmap.
 
 If a module is unavailable, describe the bounded manual next step rather than claiming it ran. Routing is optional, not a fixed ceremony. Do not load every module for a simple task.
