@@ -1,6 +1,6 @@
 {
   "name": "agent-engineering-suite-ops",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Review saved operations receipts, diagnose missing host acknowledgements and draft exact Issue titles for a compatible private deployment repository. Use for rollout, rollback, maintenance and service status.",
   "author": {
     "name": "hpoenixf"

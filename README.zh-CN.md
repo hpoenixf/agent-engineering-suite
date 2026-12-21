@@ -72,6 +72,9 @@ npx @fundlix/suite history search --query "重试"
 
 在源码目录运行 `node bin/agent-engineering-suite.mjs ops status skills/aes-ops/example.json`。将示例换成含有 `Ops event` 的 Actions 日志，加上 `--issue 17` 可查看指定请求。`ops doctor` 遇到未完成或失败的操作会返回非零退出码。`ops plan` 只生成 Issue 标题。用 `node bin/agent-engineering-suite.mjs init custom ops` 预览安装范围。
 
+支持单条 Issue 部署的仓库可用 `ops plan deploy production v1.2.3` 生成标题。所有者提交一次后，工作流自动预检和交接。用 `ops production job.log --issue 42` 核对同号的发布检查、生产预检和交接。缺少交接时，即使前两步都成功，命令仍返回非零退出码。最后核对主机回执中的实际版本、包摘要、双角色、单租约和入口。Suite 仅读取本地文件，不提交 Issue。
+
+
 
 ## 安装 Codex 插件
 

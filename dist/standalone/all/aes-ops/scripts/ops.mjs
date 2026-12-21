@@ -29,7 +29,7 @@ export function parse(text) {
   // Ignore other log lines. Never replay commands or print the original log.
   const rows = [];
   for (const line of text.split(/\r?\n/)) {
-    const match = /^(?:\d{4}-\d\d-\d\dT[\d:.]+Z\s+)?\s*Ops event (.*)$/.exec(line);
+    const match = /^(?:[^\t]+\t[^\t]+\t)?(?:\d{4}-\d\d-\d\dT[\d:.]+Z\s+)?\s*Ops event (.*)$/.exec(line);
     if (match) rows.push(JSON.parse(match[1]));
   }
   return rows;
@@ -87,4 +87,27 @@ export function plan(args) {
   }
   if (!title) throw Error('Unsupported operation or version for this environment');
   return {title, submitted: false, requiresPreviousReleaseCheck: action === 'rollback'};
+}
+
+// Check the single-Issue protocol in log order, without comparing clocks across hosts.
+export function production(rows, issue) {
+  if (!Number.isSafeInteger(issue) || issue <= 0) throw Error('Production requires --issue N');
+  const {requests} = status(rows, issue);
+  const phases = ['release-check', 'preflight', 'handoff'];
+  const selected = rows.filter(row => row.issue === issue);
+  let previousEnd = -1;
+  for (const [index, request] of requests.entries()) {
+    if (request.environment !== 'production' || request.operation !== phases[index]) {
+      throw Error('Expected one production release-check, preflight and handoff in order');
+    }
+    const first = selected.findIndex(row => row.requestId === request.requestId);
+    if (first <= previousEnd || (index && requests[index - 1].status !== 'SUCCEEDED')) {
+      throw Error('Previous production phase did not finish before the next request');
+    }
+    previousEnd = selected.findLastIndex(row => row.requestId === request.requestId);
+  }
+  const pending = phases.find((phase, index) => requests[index]?.status !== 'SUCCEEDED');
+  return {issue, source: 'saved-events', stages: requests.map(({operation, status, code}) =>
+    ({operation, status, ...(code && {code})})), complete: !pending, firstUnconfirmed: pending ?? null,
+    liveVerified: false, retryAuthorized: false};
 }

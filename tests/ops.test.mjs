@@ -83,3 +83,21 @@ test('doctor distinguishes a failed operation and invalid input, with no raw pay
   assert.equal(failed.status, 2);
   assert.doesNotMatch(failed.stderr + failed.stdout, /sample-private/);
 });
+
+test('production requires all three sequential requests under one Issue', async () => {
+  const {production} = await import('../skills/aes-ops/scripts/ops.mjs');
+  const rows = parse(readFileSync(new URL('../skills/aes-ops/production.json', import.meta.url), 'utf8'));
+  const log = rows.map(row => 'job\tstep\t2026-01-01T12:00:00Z Ops event ' + JSON.stringify(row)).join('\n');
+  const report = production(parse(log), 42);
+  assert.equal(report.complete, true);
+  assert.equal(report.liveVerified, false);
+  assert.equal(report.retryAuthorized, false);
+  assert.equal(production(rows.slice(0, 8), 42).firstUnconfirmed, 'handoff');
+  const interrupted = [...rows.slice(0, -1), {...rows.at(-1), status:'UNKNOWN', code:'HANDOFF_TIMEOUT'}];
+  assert.equal(production(interrupted, 42).complete, false);
+  assert.equal(production(rows.map((r,i) => i < 8 ? r : {...r,issue:43}), 42).complete, false);
+  assert.throws(() => production(rows));
+  assert.throws(() => production(rows.map(r => ({...r,environment:'stage'})), 42));
+  assert.throws(() => production([...rows.slice(0,3), rows[4], rows[3], ...rows.slice(5)],42));
+  assert.throws(() => production([...rows.slice(0,4), ...rows.slice(8)],42));
+});

@@ -56,5 +56,10 @@ npx @fundlix/suite history validate
 ## Operations receipts · 运维回执
 
 Use `npx @fundlix/suite ops status job.log --issue 17` for compatible Actions logs.
+
+For single-Issue deployments, `ops plan deploy production v1.2.3` drafts the title. One owner request starts automatic checks and handoff. Use `ops production job.log --issue 42` to check release-check, preflight and handoff in sequence. A missing handoff returns a nonzero exit even if both checks succeeded. Verify the live version, digest, roles, lease and ingress separately. Suite reads saved files offline and never submits an Issue.
+
+支持单条 Issue 部署的仓库可用 `ops plan deploy production v1.2.3` 生成标题。所有者提交一次后，工作流自动预检和交接。用 `ops production job.log --issue 42` 核对同号的发布检查、生产预检和交接。缺少交接时，即使前两步都成功，命令仍返回非零退出码。最后核对主机回执中的实际版本、包摘要、双角色、单租约和入口。Suite 仅读取本地文件，不提交 Issue。
+
 `npx @fundlix/suite ops plan rollback-check stage` drafts a title offline.
 仅在需要时运行 `npx @fundlix/suite init custom ops --apply` 安装运维 Skill。
