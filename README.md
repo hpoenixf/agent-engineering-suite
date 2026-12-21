@@ -34,7 +34,7 @@ Try a read-only check with `npx @fundlix/suite demo`. To pin the version for a t
 |---|---|---|
 | Starter (default) | Just `spec-flow` for task evidence | `npx @fundlix/suite init starter --apply` |
 | Custom | Any selection, such as decision history and code review | `npx @fundlix/suite init custom history,code-review --apply` |
-| Full | All nine Skills | `npx @fundlix/suite init full --apply` |
+| Full | All ten Skills | `npx @fundlix/suite init full --apply` |
 
 Installing the npm package activates zero Skills. Omit `--apply` above to preview. Only selected Skills are copied to this project's `.agents/skills`. You can add more later without overwriting existing Skills. Avoid installing the same Skill as both a standalone and a Codex plugin.
 
@@ -66,6 +66,12 @@ The read-only doctor accepts a CLI-only project. Add `--require spec-flow,histor
 | [maturity](skills/aes-maturity/SKILL.md) | Generic rubric plus optional generic 24/28/16 calculators; no private scores |
 | [roadmap](skills/aes-roadmap/SKILL.md) | Independent evidence-linked ownership, dependency and status tracking |
 | [workflow](skills/aes-workflow/SKILL.md) | Optional routing plus acceptance/release/handoff templates |
+| [ops](skills/aes-ops/SKILL.md) | Inspect host claims and outcomes, or draft an Issue title offline |
+
+### Did the host pick up the request?
+
+From this checkout, run `node bin/agent-engineering-suite.mjs ops status skills/aes-ops/example.json`. Replace the example with a saved compatible Actions log and add `--issue 17` to inspect one Issue. Use `ops doctor` for a nonzero exit on unresolved results. The CLI sends no requests. To preview installing the optional Skill, run `node bin/agent-engineering-suite.mjs init custom ops`.
+
 
 ## Install a Codex plugin
 

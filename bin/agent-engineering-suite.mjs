@@ -25,6 +25,9 @@ const [command, ...args] = process.argv.slice(2);
 if (command === '--version' && !args.length) {
   const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
   console.log(manifest.version);
+} else if (command === 'ops') {
+  process.argv.splice(2, 1);
+  await import('../skills/aes-ops/scripts/cli.mjs');
 } else if (command === 'history') {
   process.argv.splice(2, 1);
   await import('../skills/aes-history/scripts/cli.mjs');
@@ -41,6 +44,7 @@ if (command === '--version' && !args.length) {
   if (!command || ['--help', '-h'].includes(command)) {
     console.log('agent-engineering-suite init [starter | custom <id>... | full] [--apply]\n  Choose project Skills. See init --help for modules, update and remove.');
     console.log('agent-engineering-suite doctor [--require <ids>] [--json]\n  Inspect project Skills without writing. Optional Skills may be absent.');
+    console.log('agent-engineering-suite ops --help\n  Review saved operation events or draft an Issue title offline.');
     console.log('agent-engineering-suite history --help\n  Initialize, search, validate or protect engineering history.');
     for (const [name, entry] of commands) {
       console.log('agent-engineering-suite ' + name + ' <local.json>\n  ' + entry.summary);

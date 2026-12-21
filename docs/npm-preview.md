@@ -19,7 +19,7 @@ Run these POSIX shell commands from the checkout. They create an empty project a
 
 ```sh
 npm run pack:preview
-artifact="$PWD/.npm-preview/fundlix-suite-0.2.0-preview.1.tgz"
+artifact="$PWD/.npm-preview/fundlix-suite-0.3.0-preview.1.tgz"
 trial=$(mktemp -d "$PWD/.npm-preview/try.XXXXXX")
 cd "$trial"
 printf '%s\n' '{"private":true}' > package.json
@@ -42,7 +42,7 @@ npx --offline --yes --package="$artifact" agent-engineering-suite init
 |---|---|---|
 | Starter / 入门 | 1 or Enter · 只装任务证据检查 | `init starter --apply` |
 | Custom / 自选 | 2, then `history,code-review` or `2,5` · 只装所选模块 | `init custom history,code-review --apply` |
-| Full / 完整 | 3 · 全部九个模块 | `init full --apply` |
+| Full / 完整 | 3 · 全部十个模块 | `init full --apply` |
 
 Only selected Skills are written to the project's `.agents/skills`. Confirm the interactive plan with **y**. With explicit selections, omit `--apply` for a preview. Without a terminal, bare `init` previews starter. See [installation](installation.md) for adding, updating and removing Skills, other target directories and collision checks.
 
@@ -52,14 +52,14 @@ See [project checks](project-checks.md) for `doctor`, History commands and a CI 
 
 ## What is downloaded / 包含内容
 
-One offline package includes the CLI and one copy of the nine Skill templates. Download size is shared across modes. The selection controls the files installed into the project and visible to the host. The CLI also supports `work`, `release`, `incident` and `recovery` with your own local JSON files. The [example data](../ROADMAP.md#checkout-examples) lives in the checkout.
+One offline package includes the CLI and one copy of the ten Skill templates. Download size is shared across modes. The selection controls the files installed into the project and visible to the host. The CLI also supports `work`, `release`, `incident` and `recovery` with your own local JSON files. The [example data](../ROADMAP.md#checkout-examples) lives in the checkout.
 
 三种模式下载同一个小包，所选模块决定实际写入项目的内容。只保留一套离线模板，不携带重复的插件包、构建目录、主机配置或凭据。已安装同名 Codex 插件时请避免重复安装。
 
 ## Maintainer checks / 维护者验证
 
 - `npm run test:preview` packs the private preview. `npm run test:release` exercises the separately staged release tarball. Both use a fresh directory, empty cache, offline installation and the npm-created command. The tests check the demo, a missing artifact, the four JSON commands, all three modes and the original bytes of every installed Skill.
-- `npm run pack:release` creates `.npm-release/fundlix-suite-0.2.0.tgz` locally. Neither packaging command publishes anything. The root manifest and preview keep the npm private flag. The release manifest omits `private` only in the isolated staging directory.
+- `npm run pack:release` creates `.npm-release/fundlix-suite-0.3.0.tgz` locally. Neither packaging command publishes anything. The root manifest and preview keep the npm private flag. The release manifest omits `private` only in the isolated staging directory.
 - Packaging checks the canonical Skill files against the standalone inventory in `dist/build-receipt.json` and the final tarball against the explicit file list. Move old tarballs aside before repacking changed inputs under the same version.
 - [Eight GitHub Actions jobs](https://github.com/hpoenixf/agent-engineering-suite/actions/runs/50494500156) at [f9820c3](https://github.com/hpoenixf/agent-engineering-suite/commit/f9820c3342d2fcdef8f940198d198c26ac766d49) passed the profile, preview and release-package tests. Linux covered Node 22.0.0, 22.23.2, 24.0.0, 24.24.0, 26.11.1 and 26.15.1. macOS and Windows covered Node 26.11.1. These tests install a locally packed archive on each runner. Public registry delivery and plugin host behavior require separate checks.
 - The original Git tag `v0.1.0` predates the scoped npm distribution. The first npm build uses its own tag `npm-v0.1.0`.

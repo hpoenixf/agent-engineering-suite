@@ -52,7 +52,7 @@ test('a CLI-only project stays clean and only explicitly required Skills must be
   assert.equal(state(check(1, '--require', 'spec-flow,history'), 'history'), 'missing');
   ok('init', 'custom', 'history', '--apply');
   const report = check(0, '--require', 'spec-flow,history');
-  assert.equal(report.modules.length, 9);
+  assert.equal(report.modules.length, 10);
   assert.equal(state(report, 'history'), 'installed');
   assert.equal(state(report, 'workflow'), 'not-installed');
   assert.equal(report.version, json(join(root, 'package.json')).version);
