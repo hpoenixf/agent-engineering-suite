@@ -40,6 +40,17 @@ test('anonymous readback checks exact bytes, provenance and latest after propaga
   const info = response({...pkg,dist});
   const download = {status:200, arrayBuffer:async () => bytes};
   const noWait = async () => {};
+  let retryCount = 0;
+  let cancelled = 0;
+  const missingArchive = {status:404, body:{cancel:async () => { cancelled++; }}};
+  assert.deepEqual(await verifyPublic(receipt, replies(info,info,missingArchive,info,info,download),
+    async () => { retryCount++; }), bytes);
+  assert.equal(retryCount, 1);
+  assert.equal(cancelled, 1);
+  await assert.rejects(verifyPublic(receipt, async url => url === dist.tarball ? missingArchive : info, noWait),
+    /last tarball HTTP status: 404/);
+  await assert.rejects(verifyPublic(receipt, replies(info,info,{status:401}),
+    async () => { assert.fail('Unexpected response must fail immediately'); }), /Unexpected public tarball response/);
   assert.deepEqual(await verifyPublic(receipt, replies(absent,info,info,download), noWait),bytes);
   await assert.rejects(verifyPublic({...receipt,sha256:'changed'}, replies(info,info,download), noWait));
   await assert.rejects(verifyPublic(receipt, async () => response({...pkg,dist:{...dist,attestations:{}}}), noWait));
