@@ -1,0 +1,138 @@
+name: Publish Suite to npm
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/publish.yml'
+      - 'scripts/npm-release.mjs'
+      - 'tests/npm-release.test.mjs'
+      - 'package.json'
+  push:
+    tags: ['npm-v*.*.*']
+
+permissions:
+  contents: read
+concurrency:
+  group: suite-npm-${{ github.event_name == 'push' && 'publish' || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'hpoenixf/agent-engineering-suite' && github.repository_id == '1436819866' &&
+      (github.event_name == 'pull_request' ||
+      (github.ref_type == 'tag' && github.event.created && !github.event.deleted && !github.event.forced &&
+      github.actor_id == '14359427' && github.triggering_actor == 'hpoenixf'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      eligible: ${{ steps.seal.outputs.eligible }}
+      sha256: ${{ steps.seal.outputs.sha256 }}
+      version: ${{ steps.seal.outputs.version }}
+      archive: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - if: github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse "$GITHUB_REF^{commit}")" = "$GITHUB_SHA"
+          git merge-base --is-ancestor HEAD origin/main
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '26.11.1'
+          package-manager-cache: false
+      - run: npm run validate && npm test && npm run test:release
+      - id: seal
+        run: |
+          set -euo pipefail
+          node scripts/npm-release.mjs seal
+          npm publish "$RUNNER_TEMP/verified-suite/package.tgz" --offline --dry-run --access public --ignore-scripts
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: suite-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/verified-suite/
+          retention-days: 30
+          if-no-files-found: error
+
+  publish:
+    needs: verify
+    if: >-
+      github.event_name == 'push' && github.repository_id == '1436819866' &&
+      github.actor_id == '14359427' && github.triggering_actor == 'hpoenixf' &&
+      github.ref == format('refs/tags/npm-v{0}', needs.verify.outputs.version) &&
+      needs.verify.outputs.eligible == 'true'
+    runs-on: ubuntu-latest
+    environment: npm-production
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /scripts/npm-release.mjs
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '26.11.1'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.verify.outputs.archive }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/verified-suite
+      - id: recheck
+        env:
+          EXPECTED_SHA256: ${{ needs.verify.outputs.sha256 }}
+        run: node scripts/npm-release.mjs recheck
+      - if: steps.recheck.outputs.eligible == 'true'
+        working-directory: ${{ runner.temp }}/verified-suite
+        run: npm publish ./package.tgz --registry=https://registry.npmjs.org/ --tag latest --access public --provenance --ignore-scripts --fetch-retries=0
+
+  consumer:
+    needs: [verify, publish]
+    if: >-
+      always() && github.event_name == 'push' && needs.verify.result == 'success' &&
+      (needs.publish.result == 'success' || needs.verify.outputs.eligible == 'false')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '26.11.1'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.verify.outputs.archive }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/verified-suite
+      - name: Verify anonymous registry bytes and exercise the installed Ops CLI
+        env:
+          EXPECTED_SHA256: ${{ needs.verify.outputs.sha256 }}
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          set -euo pipefail
+          node scripts/npm-release.mjs consumer
+          cd "$(mktemp -d)"
+          export npm_config_userconfig=/dev/null npm_config_cache="$PWD/cache"
+          npm init -y >/dev/null
+          npm install "$RUNNER_TEMP/public.tgz" --ignore-scripts --no-audit --no-fund
+          cli=node_modules/.bin/agent-engineering-suite
+          test "$("$cli" --version)" = "$VERSION"
+          "$cli" ops doctor node_modules/@fundlix/suite/skills/aes-ops/example.json
+          "$cli" init custom ops --apply
+          "$cli" doctor --require ops --json
+          echo "Verified @fundlix/suite@$VERSION · SHA-256 $EXPECTED_SHA256" >> "$GITHUB_STEP_SUMMARY"
