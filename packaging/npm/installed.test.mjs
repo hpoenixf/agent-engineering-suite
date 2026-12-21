@@ -70,6 +70,9 @@ test('install the ' + mode + ' tarball in a fresh offline consumer', async t => 
   await t.test('checkout commands also work from the installed package without installing Skills', () => {
     const events = path.join(installed, 'skills/aes-ops/example.json');
     assert.equal(ok('ops', 'doctor', events).allSucceeded, true);
+    const deployment = path.join(installed, 'skills/aes-ops/production.json');
+    assert.equal(ok('ops', 'production', deployment, '--issue', '42').complete, true);
+    assert.equal(ok('ops', 'plan', 'deploy', 'production', 'v1.2.3').title, '/production v1.2.3');
     assert.equal(ok('ops', 'plan', 'rollback-check', 'production').submitted, false);
     assert.equal(run('ops', 'plan', 'deploy', 'production', 'release/1.2.3').status, 2);
     assert.deepEqual(ok('init', 'custom', 'ops').modules, ['ops']);

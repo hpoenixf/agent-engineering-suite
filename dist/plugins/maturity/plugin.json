@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agent-engineering-suite-maturity",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Assess project maturity with a versioned rubric and immutable evidence snapshots, separating implementation, verified mechanisms, and user outcomes. Does not manage roadmap state or authorize releases.",
   "author": {
     "name": "hpoenixf"

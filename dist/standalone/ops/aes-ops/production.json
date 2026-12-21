@@ -1,0 +1,110 @@
+[
+  {
+    "schema": "ops-event@1",
+    "issue": 42,
+    "environment": "production",
+    "operation": "release-check",
+    "requestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "status": "QUEUED",
+    "at": "2026-01-01T12:00:00Z"
+  },
+  {
+    "schema": "ops-event@1",
+    "issue": 42,
+    "environment": "production",
+    "operation": "release-check",
+    "requestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "status": "CLAIMED",
+    "at": "2026-01-01T12:00:01Z"
+  },
+  {
+    "schema": "ops-event@1",
+    "issue": 42,
+    "environment": "production",
+    "operation": "release-check",
+    "requestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "status": "RUNNING",
+    "at": "2026-01-01T12:00:02Z"
+  },
+  {
+    "schema": "ops-event@1",
+    "issue": 42,
+    "environment": "production",
+    "operation": "release-check",
+    "requestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "status": "SUCCEEDED",
+    "at": "2026-01-01T12:00:03Z"
+  },
+  {
+    "schema": "ops-event@1",
+    "issue": 42,
+    "environment": "production",
+    "operation": "preflight",
+    "requestId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "status": "QUEUED",
+    "at": "2026-01-01T12:01:00Z"
+  },
+  {
+    "schema": "ops-event@1",
+    "issue": 42,
+    "environment": "production",
+    "operation": "preflight",
+    "requestId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "status": "CLAIMED",
+    "at": "2026-01-01T12:01:01Z"
+  },
+  {
+    "schema": "ops-event@1",
+    "issue": 42,
+    "environment": "production",
+    "operation": "preflight",
+    "requestId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "status": "RUNNING",
+    "at": "2026-01-01T12:01:02Z"
+  },
+  {
+    "schema": "ops-event@1",
+    "issue": 42,
+    "environment": "production",
+    "operation": "preflight",
+    "requestId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "status": "SUCCEEDED",
+    "at": "2026-01-01T12:01:03Z"
+  },
+  {
+    "schema": "ops-event@1",
+    "issue": 42,
+    "environment": "production",
+    "operation": "handoff",
+    "requestId": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "status": "QUEUED",
+    "at": "2026-01-01T12:02:00Z"
+  },
+  {
+    "schema": "ops-event@1",
+    "issue": 42,
+    "environment": "production",
+    "operation": "handoff",
+    "requestId": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "status": "CLAIMED",
+    "at": "2026-01-01T12:02:01Z"
+  },
+  {
+    "schema": "ops-event@1",
+    "issue": 42,
+    "environment": "production",
+    "operation": "handoff",
+    "requestId": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "status": "RUNNING",
+    "at": "2026-01-01T12:02:02Z"
+  },
+  {
+    "schema": "ops-event@1",
+    "issue": 42,
+    "environment": "production",
+    "operation": "handoff",
+    "requestId": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "status": "SUCCEEDED",
+    "at": "2026-01-01T12:02:03Z"
+  }
+]

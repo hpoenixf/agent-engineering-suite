@@ -23,3 +23,11 @@ Use `ops plan preflight stage release/1.2.3` or `ops plan rollback-check product
 ## Event format
 
 Each `Ops event ` line contains one JSON object. See [the example](example.json). Copy only the allowlisted fields. Use a unique opaque 64-character lowercase hex request ID, UTC times to the second, and a fixed uppercase reason code on unsuccessful outcomes. QUEUED records the runner observation. CLAIMED and RUNNING carry host timestamps. SUCCEEDED, BLOCKED or FAILED require a verified terminal result. UNKNOWN preserves interrupted observations. EXPIRED requires explicit UNCLAIMED_CONFIRMED evidence from the issuer. Do not infer it from a clock. The parser checks structure and ordering, without authenticating a saved file.
+
+## Check a single-Issue production deployment
+
+For a repository using this protocol, draft one title with `ops plan deploy production v1.2.3`. The owner opens that Issue once after stable Stage acceptance. The workflow checks the release, runs its own production preflight, and hands off the same package automatically. A separate preflight Issue is optional diagnostics. Do not ask for another approval after an authorized trigger or submit another Issue when the outcome is unknown.
+
+Export the original job log and run `ops production job.log --issue 42`. The expected order is `release-check`, `preflight`, `handoff`, with distinct request IDs under the same production Issue. Exit 0 requires all three successful. Exit 1 identifies an unfinished or unsuccessful phase. Exit 2 indicates missing or inconsistent evidence. Use `ops status` for historical split workflows. Try the [synthetic example](production.json) offline.
+
+Even with `complete: true`, the file cannot establish live health. Compare the verified handoff with the stable tag, archive digest and both running roles. Check one Worker lease and open ingress. A read-only diagnostic cannot authorize deployment.

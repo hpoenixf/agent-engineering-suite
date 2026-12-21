@@ -72,6 +72,9 @@ The read-only doctor accepts a CLI-only project. Add `--require spec-flow,histor
 
 From this checkout, run `node bin/agent-engineering-suite.mjs ops status skills/aes-ops/example.json`. Replace the example with a saved compatible Actions log and add `--issue 17` to inspect one Issue. Use `ops doctor` for a nonzero exit on unresolved results. The CLI sends no requests. To preview installing the optional Skill, run `node bin/agent-engineering-suite.mjs init custom ops`.
 
+For single-Issue deployments, `ops plan deploy production v1.2.3` drafts the title. One owner request starts automatic checks and handoff. Use `ops production job.log --issue 42` to check release-check, preflight and handoff in sequence. A missing handoff returns a nonzero exit even if both checks succeeded. Verify the live version, digest, roles, lease and ingress separately. Suite reads saved files offline and never submits an Issue.
+
+
 
 ## Install a Codex plugin
 
