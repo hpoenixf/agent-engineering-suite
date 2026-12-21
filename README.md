@@ -4,7 +4,7 @@
 
 [Roadmap](ROADMAP.md) · [Two writers, one file](docs/handoff.md) · [First contributions](CONTRIBUTING.md)
 
-[Read the complete introduction](https://hpoenixf.com/eff-agent-article/en/articles/agent-engineering-suite) · [中文介绍](https://hpoenixf.com/eff-agent-article/articles/agent-engineering-suite)
+[Read the complete introduction](https://hpoenixf.com/fundlix-article/en/articles/agent-engineering-suite) · [中文介绍](https://hpoenixf.com/fundlix-article/articles/agent-engineering-suite)
 
 A task is marked done. Does the cited evidence file exist? **Agent Engineering Suite** gives people and coding agents standalone tools for questions like this. Start with one read-only check; add a Skill or plugin only if you need it.
 

@@ -4,7 +4,7 @@
 
 [研发路线图](ROADMAP.md) · [两张工单，同一个文件](docs/handoff.md) · [参与贡献](CONTRIBUTING.md)
 
-[阅读完整介绍](https://hpoenixf.com/eff-agent-article/articles/agent-engineering-suite) · [English introduction](https://hpoenixf.com/eff-agent-article/en/articles/agent-engineering-suite)
+[阅读完整介绍](https://hpoenixf.com/fundlix-article/articles/agent-engineering-suite) · [English introduction](https://hpoenixf.com/fundlix-article/en/articles/agent-engineering-suite)
 
 任务已经打勾，引用的证据文件真的在吗？**Agent 工程工具箱**给开发者和 AI 编程助手提供可以单独使用的工具。先跑一次检查，想用哪个模块再装哪个。
 
