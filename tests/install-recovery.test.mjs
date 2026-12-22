@@ -67,3 +67,43 @@ test('a failure after one skill became visible never removes a local edit', t =>
   assert.equal(diagnose({...options, selection: selections}, selections).modules[0].status, 'unmanaged');
   assert.throws(() => manage({...options, selection: selections}), /Refuse overwrite/i);
 });
+
+test('an existing writable target installs without write access to its parent', t => {
+  if (process.platform === 'win32' || process.getuid?.() === 0) {
+    t.skip('requires an unprivileged POSIX user for an actual permissions check');
+    return;
+  }
+  const {options, target} = project(t);
+  const parent = path.dirname(target);
+  fs.mkdirSync(target);
+  const mode = fs.statSync(parent).mode & 0o777;
+  try {
+    fs.chmodSync(parent, 0o555);
+    assert.throws(() => fs.mkdirSync(path.join(parent, 'permission-probe')), {code: 'EACCES'});
+    assert.deepEqual(manage({...options, selection: selections}).modules, selections);
+    assert.equal(diagnose({...options, selection: selections}, selections).ok, true);
+  } finally {
+    fs.chmodSync(parent, mode);
+  }
+});
+
+test('skill and receipt renames stay below an existing target treated as a mount point', t => {
+  const {options, target} = project(t);
+  fs.mkdirSync(target);
+  const rename = fs.renameSync;
+  const published = [];
+  // Simulate the device boundary, not a successful rename: crossing it must fail with EXDEV.
+  t.mock.method(fs, 'renameSync', (from, to) => {
+    if (path.dirname(to) === target) {
+      const stage = path.dirname(from);
+      if (path.dirname(stage) !== target) throw Object.assign(Error('cross-device rename'), {code: 'EXDEV'});
+      assert.match(path.basename(stage), /^\.aes-install-/);
+      published.push(path.basename(to));
+    }
+    return rename(from, to);
+  });
+  manage({...options, selection: selections});
+  assert.deepEqual(published, ['aes-grilling', 'aes-history', receiptName]);
+  assert.deepEqual(fs.readdirSync(target).sort(), published.slice().sort());
+  assert.equal(diagnose({...options, selection: selections}, selections).ok, true);
+});
