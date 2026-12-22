@@ -55,6 +55,8 @@ Expected: exit 1 with `task 1.1: missing ordered CHECK observation with a local 
 
 **Maintainer observation / 维护者复跑记录：** Linux x86-64, Node 24.24.0, npm 11.21.3, public package 0.4.0. A fresh project with an empty npm cache installed in 15 seconds on this run; the two checks returned exits 0 and 1 respectively. This is one machine's setup time, not a performance target, an independent rerun, or an adoption report.
 
+For a second test using actual public project files, [compare Fastify and Vite package layouts](portability-public-manifests.md). A real monorepo case shows why an existing proof file may still be for the wrong package. / 再看两种真实开源项目布局：同样有证据文件，也可能检查的是错包。
+
 ## If you record your trial / 怎样记录结果
 
 If you later choose to try the same check in a separate project, record only information you can share. The starter exercise above does not count as a project adopting Suite. / 如在独立项目里试用，可复制这份简表，并只保留获准分享的信息。上面的教程跑通，不等于新项目采用了 Suite。
