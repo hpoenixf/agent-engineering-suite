@@ -1,0 +1,91 @@
+{
+  "from": "2026-04-01T00:00:00Z",
+  "through": "2026-04-07T00:00:00Z",
+  "releases": [
+    {
+      "version": "example-a",
+      "publishedAt": "2026-04-02T12:00:00Z",
+      "items": [
+        {
+          "id": "A-1",
+          "openedAt": "2026-04-01T09:00:00Z",
+          "reviews": [
+            {
+              "kind": "review",
+              "actor": "bot",
+              "submittedAt": "2026-04-01T09:02:00Z"
+            },
+            {
+              "kind": "review",
+              "actor": "human",
+              "submittedAt": "2026-04-01T09:30:00Z"
+            }
+          ],
+          "acceptedAt": "2026-04-01T13:30:00Z",
+          "reopenedAt": "2026-04-03T12:00:00Z",
+          "note": "Fictional: the review was done, but the previously supplied check concerned an earlier package. The owner accepted only after seeing the new package evidence."
+        },
+        {
+          "id": "A-2",
+          "openedAt": "2026-04-01T10:00:00Z",
+          "reviews": [
+            {
+              "kind": "review",
+              "actor": "bot",
+              "submittedAt": "2026-04-01T10:05:00Z"
+            }
+          ],
+          "acceptedAt": null,
+          "reopenedAt": null
+        },
+        {
+          "id": "A-3",
+          "openedAt": "2026-04-01T11:00:00Z",
+          "reviews": [
+            {
+              "kind": "review",
+              "actor": "human"
+            }
+          ],
+          "acceptedAt": "2026-04-01T13:30:00Z",
+          "reopenedAt": null,
+          "reopenTrackingThrough": "2026-04-07T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "version": "example-b",
+      "publishedAt": "2026-04-05T15:00:00Z",
+      "items": [
+        {
+          "id": "B-1",
+          "openedAt": "2026-04-05T07:00:00Z",
+          "reviews": [
+            {
+              "kind": "review",
+              "actor": "human",
+              "submittedAt": "2026-04-05T08:00:00Z"
+            }
+          ],
+          "acceptedAt": "2026-04-05T09:00:00Z",
+          "reopenedAt": null,
+          "reopenTrackingThrough": "2026-04-07T00:00:00Z"
+        },
+        {
+          "id": "B-2",
+          "openedAt": "2026-04-05T09:30:00Z",
+          "reviews": [
+            {
+              "kind": "review",
+              "actor": "human",
+              "submittedAt": "2026-04-05T10:15:00Z"
+            }
+          ],
+          "acceptedAt": null,
+          "reopenedAt": null,
+          "reopenTrackingThrough": "2026-04-06T00:00:00Z"
+        }
+      ]
+    }
+  ]
+}
