@@ -6,6 +6,16 @@ Check the assignee, latest comments and related PRs. Comment with your base revi
 
 先看负责人、最新评论和相关 PR，再留言写明基线版本与计划修改的文件。遇到重叠，先协调共享文件，其他部分可以继续。退出时写明最后版本、待复核项和释放的范围。认领靠留言协调。
 
+## Open your PR from a fork / 从自己的 fork 提 PR
+
+Keep the manual claim and coordination process above. / 认领和协调仍沿用上面的人工流程。
+
+1. [Fork this repository](https://github.com/hpoenixf/agent-engineering-suite/fork) to your own GitHub account. Sync an existing fork instead of making a new one. / [Fork 本仓库](https://github.com/hpoenixf/agent-engineering-suite/fork) 到自己的账号；已有 fork 就同步，不必重建。
+2. Create a branch in your fork and run the checks requested by the issue or this guide. / 在自己的 fork 开分支，按题目或本指南完成自测。
+3. [Open a PR across forks](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork): base is `hpoenixf/agent-engineering-suite:main`; compare is your fork branch. Link the issue and include your test results. / base 选上游 `hpoenixf/agent-engineering-suite:main`，compare 选你自己的分支，并关联 Issue、贴上测试结果。
+
+External code contributions normally use a fork; write access to this repository is not required. Reporting or reviewing does not require a fork. After merge, decide whether to keep yours. / 外部代码贡献默认走 fork，不需要原仓写权限。反馈或评审无需 fork；合并后是否保留由作者决定。
+
 Choose **one** module in the [module table](README.md#modules). Read its `skills/aes-<module>/SKILL.md` and the linked source guide before editing. The source of truth is `skills/`; do not hand-edit `dist/`. The optional workflow router is not a prerequisite.
 
 **Example: improve a spec-flow diagnostic.** From the checkout, run `node bin/agent-engineering-suite.mjs demo` to see a passing fictional case. Copy the sample to your own scratch directory, then run the existing linter before and after omitting its referenced `check.txt`. The positive case must yield `issues: []`; the missing-artifact case must exit 1 and identify **task 1.1**. The command `npm run test:preview` exercises both from an installed tarball. Do not use real run logs or API keys.
