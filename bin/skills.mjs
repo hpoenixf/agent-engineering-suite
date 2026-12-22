@@ -111,7 +111,7 @@ function doctor(args) {
   if (values.help) {
     console.log(`agent-engineering-suite doctor [--require spec-flow,history] [--json]
   Inspect project Skills without writing. Unselected Skills can be absent.
-  --require <ids>            Comma-separated IDs (repeatable). Exit 1 on missing or unsafe Skills.
+  --require <ids>            Comma-separated IDs (repeatable). Exit 1 on missing/unsafe Skills or unresolved recovery directories.
   --json                     Machine-readable report for CI
   --target <dir>             Project Skill directory (default: .agents/skills)
   --plugin-cache <dir>       Use a custom plugin cache
@@ -123,6 +123,11 @@ function doctor(args) {
   if (!report.ok) process.exitCode = 1;
   if (values.json) return console.log(JSON.stringify(report, null, 2));
   console.log('@fundlix/suite ' + report.version + '  ·  Node ' + report.node + '\n' + report.target);
+  for (const recovery of report.recovery) {
+    console.log('  recovery: ' + recovery.directory + '    ' + recovery.state);
+  }
+  if (report.recovery.length)
+    console.log('Keep recovery directories; inspect receipts and backups before changing Skills.');
   if (report.error) return console.log(report.error);
   const visible = report.modules.filter(m => m.status !== 'not-installed');
   const customPaths = values.target || values['plugin-cache'] || values['other-skill-root'];
@@ -130,6 +135,7 @@ function doctor(args) {
   for (const m of visible) {
     console.log('  ' + m.id.padEnd(18) + m.status + (m.reason ? '    ' + m.reason : ''));
   }
+  if (report.recovery.length) return;
   if (customPaths) {
     console.log('Keep the same directory options for init or update / 安装或更新时请沿用本次目录参数');
     return;

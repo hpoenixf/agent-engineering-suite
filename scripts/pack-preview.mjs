@@ -20,7 +20,7 @@ const inputs = {'README.md': 'packaging/npm/README.md'};
 for (const name of [
   'LICENSE', 'THIRD_PARTY_NOTICES.md', 'catalog.json',
   'bin/agent-engineering-suite.mjs', 'bin/spec-flow.mjs', 'bin/skills.mjs',
-  'scripts/core.mjs', 'scripts/install-skills.mjs', 'lib/operations.mjs',
+  'scripts/core.mjs', 'scripts/install-skills.mjs', 'scripts/managed-skill-transaction.mjs', 'lib/operations.mjs',
   'examples/work-overlap/compare.mjs', 'examples/release-evidence/review.mjs',
 ]) inputs[name] = name;
 
