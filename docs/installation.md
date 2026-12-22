@@ -4,6 +4,8 @@ Published source includes generated packages. Rebuild after source changes with 
 
 ## Choose project Skills / 按需安装
 
+For a project-scoped trial in Claude Code or Cursor, see [install two Skills without changing accounts or global settings](project-skill-hosts.md). / 在 Claude Code 或 Cursor 项目中快速试两个 Skill，可先走这份仅本地验证的[接入指南](project-skill-hosts.md)。
+
 From the project that will use the Skills, run `npx @fundlix/suite init` with the [npm CLI](npm-preview.md), or run the checkout's `bin/agent-engineering-suite.mjs` with Node. The current directory determines the project. Selecting **starter** installs `spec-flow` alone. For **custom**, enter numbers or names from the menu, separated by commas. **Full** selects the entire [catalog](../catalog.json). Review the directory and list before confirming. Enter cancels at the confirmation prompt.
 
 在目标项目中运行 `npx @fundlix/suite init`。第一步直接回车选入门，最后一步直接回车取消。自选时可输入 `2,5` 或 `history,code-review`。下面的命令可以分次执行，已安装的模块会保留，选少了也不会删除其他模块。
