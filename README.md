@@ -38,7 +38,7 @@ Try a read-only check with `npx @fundlix/suite demo`. To pin the version for a t
 
 Installing the npm package activates zero Skills. Omit `--apply` above to preview. Only selected Skills are copied to this project's `.agents/skills`. You can add more later without overwriting existing Skills. Avoid installing the same Skill as both a standalone and a Codex plugin.
 
-[Update or remove Skills](docs/installation.md) · [Contribute one small, testable change](CONTRIBUTING.md)
+[Update or remove Skills](docs/installation.md) · [Contribute one small, testable change](CONTRIBUTING.md) · [Test Spec Flow in an empty project](docs/portability-check.md)
 
 [Fundlix](https://github.com/hpoenixf/fundlix) runs research; [Fundlix Data](https://github.com/hpoenixf/fundlix-data) retrieves dated observations; [Fundlix Eval](https://github.com/hpoenixf/fundlix-eval) grades saved answers. Use this suite to check the evidence attached to the engineering change. Installing one does not require installing the other three yourself.
 
