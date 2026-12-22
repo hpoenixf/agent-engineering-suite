@@ -2,9 +2,17 @@
 
 [Roadmap / 路线图](ROADMAP.md) · [First issues / 新人任务](https://github.com/hpoenixf/agent-engineering-suite/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Handoff / 交接单](docs/handoff.md)
 
-For an open, unassigned `good first issue`, reply with just `claim`. Start when Assignees shows your username; you can hold one open starter in this repository. Check the assignee, latest comments and related PRs. Comment with your base revision and intended paths. If a path overlaps, coordinate with the current writer before editing it. When handing back work, record the last revision, remaining checks and paths you are releasing. Other tasks still require coordination with maintainers.
+For an open, unassigned `good first issue`, reply with just `claim`. Start when Assignees shows your username; you can hold one open starter in this repository. The first eligible request processed wins; an old claim comment does not reserve the issue. Check the assignee, latest comments and related PRs. Comment with your base revision and intended paths. If a path overlaps, coordinate with the current writer before editing it. When handing back work, record the last revision, remaining checks and paths you are releasing. Other tasks still require coordination with maintainers.
 
-在未分配、开放的 `good first issue` 下单独回复 `claim`；Assignees 显示你的用户名后即可开始。每人在本仓同时只能认领一个新人任务。先看负责人、最新评论和相关 PR，再留言写明基线版本与计划修改的文件。遇到重叠，先协调共享文件，其他部分可以继续。退出时写明最后版本、待复核项和释放的范围。其他任务仍需与维护者协调。
+在未分配、开放的 `good first issue` 下单独回复 `claim`；Assignees 显示你的用户名后即可开始。每人在本仓同时只能认领一个新人任务。以最先处理成功的认领为准，旧留言不会占位。先看负责人、最新评论和相关 PR，再留言写明基线版本与计划修改的文件。遇到重叠，先协调共享文件，其他部分可以继续。退出时写明最后版本、待复核项和释放的范围。其他任务仍需与维护者协调。
+
+## Open your PR from a fork / 从自己的 fork 提 PR
+
+1. [Fork this repository](https://github.com/hpoenixf/agent-engineering-suite/fork) to your own GitHub account. Sync an existing fork instead of making a new one. / [Fork 本仓库](https://github.com/hpoenixf/agent-engineering-suite/fork) 到自己的账号；已有 fork 就同步，不必重建。
+2. Create a branch in your fork and run the checks requested by the issue or this guide. / 在自己的 fork 开分支，按题目或本指南完成自测。
+3. [Open a PR across forks](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork): base is `hpoenixf/agent-engineering-suite:main`; compare is your fork branch. Link the issue and include your test results. / base 选上游 `hpoenixf/agent-engineering-suite:main`，compare 选你自己的分支，并关联 Issue、贴上测试结果。
+
+External code contributions normally use a fork; write access to this repository is not required. Reporting or reviewing does not require a fork. After merge, decide whether to keep yours. / 外部代码贡献默认走 fork，不需要原仓写权限。反馈或评审无需 fork；合并后是否保留由作者决定。
 
 Choose **one** module in the [module table](README.md#modules). Read its `skills/aes-<module>/SKILL.md` and the linked source guide before editing. The source of truth is `skills/`; do not hand-edit `dist/`. The optional workflow router is not a prerequisite.
 
