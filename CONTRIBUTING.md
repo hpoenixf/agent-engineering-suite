@@ -8,8 +8,6 @@ Check the assignee, latest comments and related PRs. Comment with your base revi
 
 ## Open your PR from a fork / 从自己的 fork 提 PR
 
-Keep the manual claim and coordination process above. / 认领和协调仍沿用上面的人工流程。
-
 1. [Fork this repository](https://github.com/hpoenixf/agent-engineering-suite/fork) to your own GitHub account. Sync an existing fork instead of making a new one. / [Fork 本仓库](https://github.com/hpoenixf/agent-engineering-suite/fork) 到自己的账号；已有 fork 就同步，不必重建。
 2. Create a branch in your fork and run the checks requested by the issue or this guide. / 在自己的 fork 开分支，按题目或本指南完成自测。
 3. [Open a PR across forks](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork): base is `hpoenixf/agent-engineering-suite:main`; compare is your fork branch. Link the issue and include your test results. / base 选上游 `hpoenixf/agent-engineering-suite:main`，compare 选你自己的分支，并关联 Issue、贴上测试结果。
