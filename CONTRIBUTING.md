@@ -2,9 +2,9 @@
 
 [Roadmap / 路线图](ROADMAP.md) · [First issues / 新人任务](https://github.com/hpoenixf/agent-engineering-suite/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Handoff / 交接单](docs/handoff.md)
 
-Check the assignee, latest comments and related PRs. Comment with your base revision and intended paths. If a path overlaps, coordinate with the current writer before editing it. When handing back work, record the last revision, remaining checks and paths you are releasing. Claims are manual.
+For an open, unassigned `good first issue`, reply with just `claim`. Start when Assignees shows your username; you can hold one open starter in this repository. The first eligible request processed wins; an old claim comment does not reserve the issue. Check the assignee, latest comments and related PRs. Comment with your base revision and intended paths. If a path overlaps, coordinate with the current writer before editing it. When handing back work, record the last revision, remaining checks and paths you are releasing. Other tasks still require coordination with maintainers.
 
-先看负责人、最新评论和相关 PR，再留言写明基线版本与计划修改的文件。遇到重叠，先协调共享文件，其他部分可以继续。退出时写明最后版本、待复核项和释放的范围。认领靠留言协调。
+在未分配、开放的 `good first issue` 下单独回复 `claim`；Assignees 显示你的用户名后即可开始。每人在本仓同时只能认领一个新人任务。以最先处理成功的认领为准，旧留言不会占位。先看负责人、最新评论和相关 PR，再留言写明基线版本与计划修改的文件。遇到重叠，先协调共享文件，其他部分可以继续。退出时写明最后版本、待复核项和释放的范围。其他任务仍需与维护者协调。
 
 ## Open your PR from a fork / 从自己的 fork 提 PR
 
