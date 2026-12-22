@@ -62,6 +62,7 @@ export function inspect(file, tag, expected) {
 }
 
 export async function verifyPublic(receipt, request = fetch, delay = sleep) {
+  let archiveStatus;
   for (let attempt = 0; attempt < 30; attempt++) {
     if (attempt) await delay(10000);
     const current = await metadata(receipt.version, request);
@@ -71,14 +72,23 @@ export async function verifyPublic(receipt, request = fetch, delay = sleep) {
     if (latest.version !== receipt.version || !current.dist.attestations?.provenance) continue;
     assert.equal(latest.dist.integrity, receipt.integrity);
     assert.equal(current.dist.tarball, registry + name + '/-/suite-' + receipt.version + '.tgz');
-    const tar = await request(current.dist.tarball, {redirect: 'error', signal: AbortSignal.timeout(30000)});
-    assert.equal(tar.status, 200);
+    const tar = await request(current.dist.tarball, {
+      cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(30000),
+    });
+    archiveStatus = tar.status;
+    if (tar.status === 404) {
+      // The registry can expose version/latest/provenance before its tarball is downloadable.
+      await tar.body?.cancel();
+      continue;
+    }
+    assert.equal(tar.status, 200, 'Unexpected public tarball response');
     const bytes = Buffer.from(await tar.arrayBuffer());
     assert.equal(hash(bytes), receipt.sha256);
     assert.equal('sha512-' + hash(bytes, 'sha512', 'base64'), receipt.integrity);
     return bytes;
   }
-  throw Error('Registry archive, latest or provenance not visible within five minutes');
+  throw Error('Registry archive, latest or provenance not visible within the bounded retry window' +
+    (archiveStatus === undefined ? '' : '; last tarball HTTP status: ' + archiveStatus));
 }
 
 async function main() {
