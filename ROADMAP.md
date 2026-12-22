@@ -30,9 +30,9 @@ BL-102 and BL-103 can start independently of BL-101 and of each other. 两个案
 
 ## Delivery and operations / 交付与运维
 
-These are planning targets. BL-104 through BL-108 have offline examples on main. BL-109 and BL-110 remain candidates. Its linked issue carries the acceptance criteria, example and review owner. The first stops are local packaging (v0.1, BL-101), handoff (v0.2, BL-102) and evidence review (v0.3, BL-103). Public distribution requires a separate release decision.
+These are planning targets. BL-104 through BL-108 have offline examples on main. BL-109 through BL-111 remain candidates. Its linked issue carries the acceptance criteria, example and review owner. The first stops are local packaging (v0.1, BL-101), handoff (v0.2, BL-102) and evidence review (v0.3, BL-103). Public distribution requires a separate release decision.
 
-版本号用于讨论先后顺序。BL-104 至 BL-108 的离线示例已进入主分支，BL-109 与 BL-110 仍为候选，点开可查看验收标准、案例和负责角色。本地打包、协作和复核依次对应 v0.1、v0.2、v0.3。发版仍需单独确认。
+版本号用于讨论先后顺序。BL-104 至 BL-108 的离线示例已进入主分支，BL-109 至 BL-111 仍为候选，点开可查看验收标准、案例和负责角色。本地打包、协作和复核依次对应 v0.1、v0.2、v0.3。发版仍需单独确认。
 
 | Target / 目标 | Priority | Scope / 范围 | First observation / 从哪里开始 |
 |---|---|---|---|
@@ -43,6 +43,7 @@ These are planning targets. BL-104 through BL-108 have offline examples on main.
 | v0.5 | P1 | [BL-108 · Contributor coordination / 社区协作](https://github.com/hpoenixf/agent-engineering-suite/issues/14) | Reconcile claims and active PRs. 识别未分配但已有人接手的事项。 |
 | Later | P2 | [BL-109 · Engineering review / 研发复盘](https://github.com/hpoenixf/agent-engineering-suite/issues/15) | Explain one delay from recorded events. 用实际记录区分等待与返工。 |
 | v1.0 | P1 | [BL-110 · Portability / 可复用性](https://github.com/hpoenixf/agent-engineering-suite/issues/16) | Document adoption by two projects outside Fundlix. 记录两个外部项目的使用限制和改进。 |
+| Research / 研究 | P1 | [BL-111 · Experiment handoff / 实验交接](https://github.com/hpoenixf/agent-engineering-suite/issues/50) | Candidate. Check a synthetic paired experiment for reproducibility without running its commands. 先核对输入、环境和变量，缺少独立复核时保留待验证状态。 |
 
 <a id="checkout-examples"></a>
 
@@ -86,3 +87,4 @@ This file records status. Use [the backlog workflow](skills/aes-roadmap/referenc
 | 2026-12-19 | Operations maintainer / 运维维护者 | BL-106–107 candidate → evaluated → ready_for_proposal → spec_draft → implementing. [#27](https://github.com/hpoenixf/agent-engineering-suite/pull/27) at d09fef1 covers scoped incident snapshots and recovery checks. Review remains open. 离线演练通过，未连接生产。 |
 | 2026-12-19 | Community maintainer / 社区维护者 | BL-108 candidate → evaluated → ready_for_proposal → spec_draft → implementing. [#28](https://github.com/hpoenixf/agent-engineering-suite/pull/28) at 5064c42 covers explicit claims, PRs and handbacks. Seven offline checks passed. 仅核对人工标注的快照，不自动认领。 |
 | 2026-12-19 | Suite maintainers / 维护者 | BL-101–108 implementing → verified for the offline scope at [784b8bf](https://github.com/hpoenixf/agent-engineering-suite/commit/784b8bf113c28a371dec50f755662b22000b8360). 49 checks, 9-module validation and a local installation passed on Node 26.15.1. No live environment or external adoption verified. 离线范围已核对，保留正式验收与跨项目验证。 |
+| 2026-12-22 | Suite maintainers / 维护者 | BL-111 untracked → candidate. [#50](https://github.com/hpoenixf/agent-engineering-suite/issues/50) tracks missing independent reproduction evidence. Next, compare two offline packets with existing handoff checks. 基线文件 5360d1fb，先查现有交接流程能否发现输入漂移，尚无独立复核。 |
