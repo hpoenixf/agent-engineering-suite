@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "toolRevision": "ede0fc07d921c1132575475434d0dee93fc83b28",
+  "cases": {
+    "suite-fork-and-claim": {
+      "before": "2026-12-22T05:38:00Z",
+      "kind": "scope",
+      "input": [
+        {
+          "writer": "pr-43",
+          "repository": "hpoenixf/agent-engineering-suite",
+          "base": "dbc2d61a5ad6c88a13d055be46345b0590aef775",
+          "confirmed": true,
+          "files": [
+            "CONTRIBUTING.md"
+          ],
+          "source": "https://github.com/hpoenixf/agent-engineering-suite/compare/dbc2d61a5ad6c88a13d055be46345b0590aef775...31fd8ebda86571aa1df018bc47a8adcce993b79b"
+        },
+        {
+          "writer": "pr-44",
+          "repository": "hpoenixf/agent-engineering-suite",
+          "base": "dbc2d61a5ad6c88a13d055be46345b0590aef775",
+          "confirmed": true,
+          "files": [
+            ".github/workflows/starter-claims.yml",
+            "CONTRIBUTING.md",
+            "scripts/community/claim.mjs",
+            "tests/starter-claim.test.mjs"
+          ],
+          "source": "https://github.com/hpoenixf/agent-engineering-suite/compare/dbc2d61a5ad6c88a13d055be46345b0590aef775...45b720d271d6804d1c9bf98302e9dfe48ed53612"
+        }
+      ]
+    },
+    "data-same-file-separate-edits": {
+      "before": "2026-12-22T05:38:00Z",
+      "kind": "scope",
+      "input": [
+        {
+          "writer": "pr-52",
+          "repository": "hpoenixf/fundlix-data",
+          "base": "96d0afef29791b302d834816477af60423d019c4",
+          "confirmed": true,
+          "files": [
+            "CONTRIBUTING.md",
+            "README.md",
+            "README.zh-CN.md"
+          ],
+          "source": "https://github.com/hpoenixf/fundlix-data/compare/96d0afef29791b302d834816477af60423d019c4...6eeec3995e823f9f0b93d207baced9b3756fe116"
+        },
+        {
+          "writer": "pr-54",
+          "repository": "hpoenixf/fundlix-data",
+          "base": "96d0afef29791b302d834816477af60423d019c4",
+          "confirmed": true,
+          "files": [
+            ".github/workflows/starter-claims.yml",
+            "README.md",
+            "README.zh-CN.md",
+            "scripts/community/claim.mjs",
+            "test/starter-claim.test.mjs"
+          ],
+          "source": "https://github.com/hpoenixf/fundlix-data/compare/96d0afef29791b302d834816477af60423d019c4...a1df244d6a5f4364f9c3b77bcd4430ab82d73c52"
+        }
+      ]
+    },
+    "eval-separate-files": {
+      "before": "2026-12-22T05:24:00Z",
+      "kind": "scope",
+      "input": [
+        {
+          "writer": "pr-147",
+          "repository": "hpoenixf/fundlix-eval",
+          "base": "b9e2e7bf5bcfeab1369840a7434014cb83cdf443",
+          "confirmed": true,
+          "files": [
+            "CONTRIBUTING.md"
+          ],
+          "source": "https://github.com/hpoenixf/fundlix-eval/compare/b9e2e7bf5bcfeab1369840a7434014cb83cdf443...aa3e6244a5d20e10539d24dc64689708eeed0423"
+        },
+        {
+          "writer": "pr-148",
+          "repository": "hpoenixf/fundlix-eval",
+          "base": "b9e2e7bf5bcfeab1369840a7434014cb83cdf443",
+          "confirmed": true,
+          "files": [
+            "README.md",
+            "README.zh-CN.md",
+            "examples/independent-agents/README.md",
+            "examples/independent-agents/README.zh-CN.md"
+          ],
+          "source": "https://github.com/hpoenixf/fundlix-eval/compare/b9e2e7bf5bcfeab1369840a7434014cb83cdf443...75cd296d923dc8dadbd5e2931ce4ea3e314e4d78"
+        }
+      ]
+    },
+    "data-claim-without-assignee": {
+      "before": "2026-12-20T17:48:00Z",
+      "kind": "availability",
+      "sources": [
+        "https://github.com/hpoenixf/fundlix-data/issues/42#issuecomment-7891493749",
+        "https://github.com/hpoenixf/fundlix-data/pull/43"
+      ],
+      "input": {
+        "schemaVersion": 1,
+        "issues": [
+          {
+            "number": 42,
+            "complete": true,
+            "stale": false,
+            "assignees": [],
+            "events": [
+              {
+                "comment": 7891493749,
+                "author": "maintainer-lane",
+                "action": "claim"
+              }
+            ],
+            "openPRs": [
+              {
+                "number": 43,
+                "author": "maintainer-lane"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "data-available-starter": {
+      "before": "2026-12-22T05:18:00Z",
+      "kind": "availability",
+      "sources": [
+        "https://github.com/hpoenixf/fundlix-data/issues/53"
+      ],
+      "input": {
+        "schemaVersion": 1,
+        "issues": [
+          {
+            "number": 53,
+            "complete": true,
+            "stale": false,
+            "assignees": [],
+            "events": [],
+            "openPRs": []
+          }
+        ]
+      }
+    }
+  }
+}
