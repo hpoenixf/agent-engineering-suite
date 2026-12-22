@@ -148,8 +148,10 @@ function installNew(context, plans) {
   const existed = fs.existsSync(target);
   const receiptBefore = fs.existsSync(receiptPath) ? fs.readFileSync(receiptPath) : null;
   const next = {format: 1, modules: {...prior.modules}};
-  fs.mkdirSync(parent, {recursive: true});
-  const staging = fs.mkdtempSync(path.join(parent, '.aes-install-'));
+  // An existing target can be a mount point, or writable without write access to its parent.
+  // A new target still stages beside its eventual path, so a copy failure leaves it absent.
+  if (!existed) fs.mkdirSync(parent, {recursive: true});
+  const staging = fs.mkdtempSync(path.join(existed ? target : parent, '.aes-install-'));
   const placed = [];
   try {
     for (const plan of plans) {
