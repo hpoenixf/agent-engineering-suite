@@ -142,6 +142,69 @@ export function diagnose(options, required = []) {
   return report;
 }
 
+function installNew(context, plans) {
+  const {target, receiptPath, prior, catalog} = context;
+  const parent = path.dirname(target);
+  const existed = fs.existsSync(target);
+  const receiptBefore = fs.existsSync(receiptPath) ? fs.readFileSync(receiptPath) : null;
+  const next = {format: 1, modules: {...prior.modules}};
+  fs.mkdirSync(parent, {recursive: true});
+  const staging = fs.mkdtempSync(path.join(parent, '.aes-install-'));
+  const placed = [];
+  try {
+    for (const plan of plans) {
+      const prepared = path.join(staging, plan.skill);
+      for (const file of files(plan.source)) write(path.join(prepared, rel(plan.source, file)), fs.readFileSync(file));
+      checkManaged(prepared, plan);
+      next.modules[plan.id] = {skill: plan.skill, version: catalog.version, files: plan.files};
+    }
+    const nextReceipt = path.join(staging, path.basename(receiptPath));
+    write(nextReceipt, JSON.stringify(next, null, 2) + '\n');
+
+    noSymlink(target);
+    fs.mkdirSync(target, {recursive: true});
+    for (const plan of plans) {
+      const prepared = path.join(staging, plan.skill);
+      if (fs.lstatSync(plan.dest, {throwIfNoEntry: false})) throw localEdits('New destination protected: ' + plan.skill);
+      const identity = fs.lstatSync(prepared);
+      fs.renameSync(prepared, plan.dest);
+      placed.push({plan, identity});
+    }
+
+    noSymlink(receiptPath);
+    rejectHardlink(receiptPath);
+    const seen = fs.existsSync(receiptPath) ? fs.readFileSync(receiptPath) : null;
+    if (!isDeepStrictEqual(seen, receiptBefore)) throw localEdits('Install receipt changed');
+    fs.renameSync(nextReceipt, receiptPath);
+  } catch (error) {
+    const preserved = [];
+    for (const {plan, identity} of placed.reverse()) {
+      // Do not undo user edits, unknown files, or a replacement directory.
+      try {
+        const seen = fs.lstatSync(plan.dest, {throwIfNoEntry: false});
+        if (!seen) continue;
+        if (!seen.isDirectory() || seen.dev !== identity.dev || seen.ino !== identity.ino) {
+          preserved.push(plan.id);
+          continue;
+        }
+        checkManaged(plan.dest, plan);
+        fs.rmSync(plan.dest, {recursive: true});
+      } catch {
+        preserved.push(plan.id);
+      }
+    }
+    if (!existed) {
+      try { fs.rmdirSync(target); } catch { /* Preserve nonempty or unavailable user directories. */ }
+    }
+    if (preserved.length) {
+      throw Error(error.message + '; paths preserved: ' + preserved.join(', ') + '. Inspect with doctor before retrying.', {cause: error});
+    }
+    throw error;
+  } finally {
+    fs.rmSync(staging, {recursive: true, force: true});
+  }
+}
+
 export function manage(options) {
   const {selection = 'all', action = 'install', apply = false, keepExisting = false} = options;
   if (!['install', 'update', 'remove'].includes(action)) throw Error('Unknown action');
@@ -175,7 +238,9 @@ export function manage(options) {
     }
     plans.push({id, skill, source, dest, files: hashes});
   }
-  if (apply && plans.length) {
+  if (apply && plans.length && action === 'install') {
+    installNew(context, plans);
+  } else if (apply && plans.length) {
     fs.mkdirSync(target, {recursive: true});
     for (const plan of plans) {
       if (action === 'remove') {
