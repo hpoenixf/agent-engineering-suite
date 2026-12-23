@@ -6,6 +6,12 @@ For an open, unassigned `good first issue`, reply with just `claim`. Start when 
 
 在未分配、开放的 `good first issue` 下单独回复 `claim`；Assignees 显示你的用户名后即可开始。每人在本仓同时只能认领一个新人任务。以最先处理成功的认领为准，旧留言不会占位。先看负责人、最新评论和相关 PR，再留言写明基线版本与计划修改的文件。遇到重叠，先协调共享文件，其他部分可以继续。退出时写明最后版本、待复核项和释放的范围。其他任务仍需与维护者协调。
 
+## What belongs in the Suite? / 哪些工作适合进套件？
+
+Prefer an existing Skill or command for a recurring engineering task. If a worked example is enough to teach it, keep it an example. Specialist scoring profiles are opt-in: they are not setup steps or release criteria.
+
+先找一个反复出现的工程任务，再看已有 Skill 或命令能否解决。能用案例讲清楚的，不新增一级命令。专项评分按需选用，不作为安装步骤或发版条件。
+
 ## Open your PR from a fork / 从自己的 fork 提 PR
 
 1. [Fork this repository](https://github.com/hpoenixf/agent-engineering-suite/fork) to your own GitHub account. Sync an existing fork instead of making a new one. / [Fork 本仓库](https://github.com/hpoenixf/agent-engineering-suite/fork) 到自己的账号；已有 fork 就同步，不必重建。
