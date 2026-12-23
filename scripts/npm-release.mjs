@@ -91,6 +91,28 @@ export async function verifyPublic(receipt, request = fetch, delay = sleep) {
     (archiveStatus === undefined ? '' : '; last tarball HTTP status: ' + archiveStatus));
 }
 
+// These pairs are the source of truth. A contract test renders both static
+// pre-checkout workflow guards from this table; do not remove the early guards.
+export const issuers = Object.freeze({
+  '14359427': 'hpoenixf',
+  '372586567': 'fundlix-package-release-hpoenixf[bot]',
+});
+
+export function releaseEvent(env, mode, tag) {
+  assert.ok(['seal', 'recheck', 'consumer'].includes(mode));
+  if (env.GITHUB_EVENT_NAME === 'pull_request') {
+    assert.equal(mode, 'seal');
+    return true;
+  }
+  assert.equal(env.GITHUB_EVENT_NAME, 'push');
+  assert.equal(env.GITHUB_REF, 'refs/tags/' + tag);
+  assert.equal(env.GITHUB_REF_PROTECTED, 'true');
+  assert.ok(Object.hasOwn(issuers, env.GITHUB_ACTOR_ID));
+  assert.equal(env.GITHUB_ACTOR, issuers[env.GITHUB_ACTOR_ID]);
+  assert.equal(env.GITHUB_TRIGGERING_ACTOR, env.GITHUB_ACTOR);
+  return false;
+}
+
 async function main() {
   const env = process.env;
   const mode = process.argv[2];
@@ -100,14 +122,7 @@ async function main() {
   const version = JSON.parse(readFileSync('package.json')).version;
   versionParts(version);
   const tag = 'npm-v' + version;
-  const preview = env.GITHUB_EVENT_NAME === 'pull_request';
-  if (preview) assert.equal(mode, 'seal');
-  else {
-    assert.equal(env.GITHUB_EVENT_NAME, 'push');
-    assert.equal(env.GITHUB_REF, 'refs/tags/' + tag);
-    assert.equal(env.GITHUB_ACTOR_ID, '14359427');
-    assert.equal(env.GITHUB_TRIGGERING_ACTOR, 'hpoenixf');
-  }
+  const preview = releaseEvent(env, mode, tag);
   const dir = join(env.RUNNER_TEMP, 'verified-suite');
   const file = join(dir, 'package.tgz');
   const proof = join(dir, 'receipt.json');
