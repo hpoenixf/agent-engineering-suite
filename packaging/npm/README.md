@@ -39,6 +39,8 @@ Update and remove also preview until you add `--apply`. The demo and linter chec
 
 ## Four more offline examples · 四个无需密钥的案例
 
+These `--example` options are available starting with 0.5.0. Before the new version is published, use the [offline checkout tarball](https://github.com/hpoenixf/agent-engineering-suite/blob/main/docs/npm-preview.md). / 这四个参数自 0.5.0 起提供，新版本正式发布前可使用源码仓库的离线包。
+
 ```sh
 npx @fundlix/suite work --example
 npx @fundlix/suite release --example

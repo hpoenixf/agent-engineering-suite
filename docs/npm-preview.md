@@ -11,6 +11,10 @@ Run from the project that will use the Skills. To pin the CLI, run `npm install 
 
 Use Node **22.x, 24.x or 26.11.1–26.x** and its bundled npm. The CLI has no runtime dependencies or install hooks. The full repository build still uses Node 26.11.1–26.x. Only the optional maturity calculators need Python 3.
 
+The 0.5.0 source candidate adds bundled `--example` inputs to the four JSON commands. When this candidate was prepared, the public registry still served 0.4.0. To test candidate-only changes before publication, use the local tarball below. See [0.5.0 release notes](releases/0.5.0.md).
+
+0.5.0 候选源码新增四种随包示例，准备候选时 npm 公开版仍为 0.4.0。发版前可以通过下方本地 tarball 体验新版本，不将候选当作已公开版本。
+
 ## Try without a registry / 离线试用
 
 Run these POSIX shell commands from the checkout. They create an empty project and use only the local tarball. A registry account is unnecessary.
@@ -19,12 +23,14 @@ Run these POSIX shell commands from the checkout. They create an empty project a
 
 ```sh
 npm run pack:preview
-artifact="$PWD/.npm-preview/fundlix-suite-0.4.0-preview.1.tgz"
+version=$(node -p "require('./package.json').version")
+artifact="$PWD/.npm-preview/fundlix-suite-${version}-preview.1.tgz"
 trial=$(mktemp -d "$PWD/.npm-preview/try.XXXXXX")
 cd "$trial"
 printf '%s\n' '{"private":true}' > package.json
 npm install --offline --no-audit --no-fund --ignore-scripts --no-save --engine-strict "$artifact"
 ./node_modules/.bin/agent-engineering-suite demo
+./node_modules/.bin/agent-engineering-suite work --example
 ./node_modules/.bin/agent-engineering-suite init
 ```
 
@@ -59,7 +65,7 @@ One offline package includes the CLI and one copy of the ten Skill templates. Do
 ## Maintainer checks / 维护者验证
 
 - `npm run test:preview` packs the private preview. `npm run test:release` exercises the separately staged release tarball. Both use a fresh directory, empty cache, offline installation and the npm-created command. The tests check the demo, a missing artifact, the four JSON commands, all three modes and the original bytes of every installed Skill.
-- `npm run pack:release` creates `.npm-release/fundlix-suite-0.4.0.tgz` locally. Neither packaging command publishes anything. The root manifest and preview keep the npm private flag. The release manifest omits `private` only in the isolated staging directory.
+- `npm run pack:release` creates `.npm-release/fundlix-suite-<version>.tgz` locally. Neither packaging command publishes anything. The root manifest and preview keep the npm private flag. The release manifest omits `private` only in the isolated staging directory.
 - Packaging checks the canonical Skill files against the standalone inventory in `dist/build-receipt.json` and the final tarball against the explicit file list. Move old tarballs aside before repacking changed inputs under the same version.
 - [Eight GitHub Actions jobs](https://github.com/hpoenixf/agent-engineering-suite/actions/runs/50494500156) at [f9820c3](https://github.com/hpoenixf/agent-engineering-suite/commit/f9820c3342d2fcdef8f940198d198c26ac766d49) passed the profile, preview and release-package tests. Linux covered Node 22.0.0, 22.23.2, 24.0.0, 24.24.0, 26.11.1 and 26.15.1. macOS and Windows covered Node 26.11.1. These tests install a locally packed archive on each runner. Public registry delivery and plugin host behavior require separate checks.
 - The original Git tag `v0.1.0` predates the scoped npm distribution. The first npm build uses its own tag `npm-v0.1.0`.
