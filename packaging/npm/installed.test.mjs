@@ -76,10 +76,22 @@ test('install the ' + mode + ' tarball in a fresh offline consumer', async t => 
     assert.equal(ok('ops', 'plan', 'rollback-check', 'production').submitted, false);
     assert.equal(run('ops', 'plan', 'deploy', 'production', 'release/1.2.3').status, 2);
     assert.deepEqual(ok('init', 'custom', 'ops').modules, ['ops']);
-    const example = name => path.join(root, 'examples', name);
-    assert.equal(ok('incident', example('ops/window.json')).affectedJobs, 2);
-    assert.equal(ok('recovery', example('ops/restart.json')).retryAuthorized, false);
-    assert.equal(ok('release', example('release-evidence/example.json')).stage[0].binding, 'different-revision');
+    assert.equal(ok('incident', '--example').affectedJobs, 2);
+    assert.equal(ok('recovery', '--example').retryAuthorized, false);
+    assert.equal(ok('release', '--example').stage[0].binding, 'different-revision');
+    assert.deepEqual(ok('work', '--example').shared, ['src/store.mts']);
+    // These commands resolve fictional inputs inside the installed package, not the checkout or cwd.
+    for (const [command, fixture] of [['incident', 'ops/window.json'], ['recovery', 'ops/restart.json'],
+      ['release', 'release-evidence/example.json'], ['work', 'work-overlap/example.json']]) {
+      const supplied = path.join(installed, 'examples', fixture);
+      const fake = path.join(cwd, 'examples', fixture);
+      mkdirSync(path.dirname(fake), {recursive:true});
+      writeFileSync(fake, 'not JSON');
+      assert.deepEqual(json(supplied), json(path.join(root, 'examples', fixture)));
+      assert.deepEqual(ok(command, '--example'), ok(command, supplied));
+      assert.equal(run(command, '--example', supplied).status, 1);
+      assert.equal(run(command, fake).status, 1);
+    }
     writeFileSync(path.join(cwd, 'pair.json'), '[{},{}]');
     assert.equal(ok('work', 'pair.json').status, 'unknown');
     assert.equal(existsSync(path.join(cwd, '.agents')), false);

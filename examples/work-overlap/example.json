@@ -1,0 +1,22 @@
+[
+  {
+    "repository": "example/reports",
+    "base": "0123456789abcdef0123456789abcdef01234567",
+    "confirmed": true,
+    "writer": "A",
+    "files": [
+      "src/store.mts",
+      "tests/date.test.mts"
+    ]
+  },
+  {
+    "repository": "example/reports",
+    "base": "0123456789abcdef0123456789abcdef01234567",
+    "confirmed": true,
+    "writer": "B",
+    "files": [
+      "src/store.mts",
+      "docs/export.md"
+    ]
+  }
+]

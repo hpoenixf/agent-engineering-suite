@@ -24,7 +24,7 @@ npx @fundlix/suite init full --apply
 
 The CLI includes offline templates for all ten Skills. Only selected Skills are copied to `.agents/skills` in the current project. Existing, unchanged Skills are kept. Start small and add more later. No changes to user settings or plugin caches.
 
-自选支持 `spec-flow`、`history`、`architecture`、`grilling`、`code-review`、`docs-maintenance`、`maturity`、`roadmap`、`workflow`。可按编号选择，也可在命令中列出名称。重复运行会保留已安装项，遇到手工修改或同名插件会先停下。完整安装包含可选的 Python 3 计算脚本，不会安装 Python。
+自选支持 `spec-flow`、`history`、`architecture`、`grilling`、`code-review`、`docs-maintenance`、`maturity`、`roadmap`、`workflow`、`ops`。可按编号选择，也可在命令中列出名称。重复运行会保留已安装项，遇到手工修改或同名插件会先停下。完整安装包含可选的 Python 3 计算脚本，不会安装 Python。
 
 ```sh
 npx @fundlix/suite init --help
@@ -36,6 +36,19 @@ npx @fundlix/suite evidence lint --change my-change --stage apply
 Update and remove also preview until you add `--apply`. The demo and linter check structural evidence only. A missing artifact causes exit 1. Use `--help` for the offline work, release, incident and recovery checks.
 
 [Source and installation](https://github.com/hpoenixf/agent-engineering-suite) · [Evidence format](https://github.com/hpoenixf/agent-engineering-suite/blob/main/skills/aes-spec-flow/toolkit/docs/evidence-format.md) · MIT with included notices.
+
+## Four more offline examples · 四个无需密钥的案例
+
+```sh
+npx @fundlix/suite work --example
+npx @fundlix/suite release --example
+npx @fundlix/suite incident --example
+npx @fundlix/suite recovery --example
+```
+
+All four use fictional input bundled in the npm package. No source checkout, Skill installation, service connection or API key is required after installation. Try `work` to find a shared file, `release` to see an earlier revision fail binding, `incident` to distinguish verified and pending work, and `recovery` to see why an unknown delivery outcome does not authorize retry. Use your own sanitized local JSON file instead of `--example` when ready. The commands produce reports, not authorization to change anything.
+
+四个案例均来自随包附带的虚构材料，不需要下载源码、接入服务或安装 Skill。分别检查写入范围冲突、验收版本对应关系、仍需跟进的工单和恢复边界。运行成功不代表真实生产已验收或允许执行重试。
 
 ## Check a project · 检查现有项目
 
