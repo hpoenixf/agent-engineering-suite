@@ -22,6 +22,8 @@ for (const name of [
   'bin/agent-engineering-suite.mjs', 'bin/spec-flow.mjs', 'bin/skills.mjs',
   'scripts/core.mjs', 'scripts/install-skills.mjs', 'scripts/managed-skill-transaction.mjs', 'lib/operations.mjs',
   'examples/work-overlap/compare.mjs', 'examples/release-evidence/review.mjs',
+  'examples/work-overlap/example.json', 'examples/release-evidence/example.json',
+  'examples/ops/window.json', 'examples/ops/restart.json',
 ]) inputs[name] = name;
 
 // Reuse the versioned standalone allowlist. Ship one copy of each canonical Skill, never dist/.
