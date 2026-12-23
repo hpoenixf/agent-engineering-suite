@@ -7,7 +7,24 @@ import {setTimeout as sleep} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
 
 const name = '@fundlix/suite';
-const repository = 'hpoenixf/agent-engineering-suite';
+// The name may change, the reviewed repository identity may not. Local
+// archives use the intended canonical metadata; CI must identify its source
+// through both the exact observed name and immutable GitHub repository ID.
+export const repositoryId = '1436819866';
+export const repositoryNames = Object.freeze([
+  'hpoenixf/agent-engineering-suite',
+  'hpoenixf/fundlix-suite',
+]);
+export function publicationRepository(env = process.env, required = false) {
+  const named = repositoryNames.includes(env.GITHUB_REPOSITORY);
+  // Contributor forks may exercise the offline pack/consumer lane. A
+  // publishing invocation (or a half-match to upstream) must still prove both.
+  if (!required && !named && env.GITHUB_REPOSITORY_ID !== repositoryId)
+    return repositoryNames[1];
+  assert.ok(named, 'Unexpected Suite repository name');
+  assert.equal(env.GITHUB_REPOSITORY_ID, repositoryId, 'Unexpected Suite repository ID');
+  return env.GITHUB_REPOSITORY;
+}
 const registry = 'https://registry.npmjs.org/';
 const hash = (bytes, algorithm = 'sha256', encoding = 'hex') =>
   createHash(algorithm).update(bytes).digest(encoding);
@@ -20,7 +37,8 @@ function versionParts(version) {
   return numbers;
 }
 
-export function validate(pkg, tag) {
+export function validate(pkg, tag, repository = publicationRepository()) {
+  assert.ok(repositoryNames.includes(repository));
   versionParts(pkg.version);
   assert.equal(tag, 'npm-v' + pkg.version);
   assert.equal(pkg.name, name);
@@ -117,7 +135,7 @@ async function main() {
   const env = process.env;
   const mode = process.argv[2];
   assert.ok(['seal', 'recheck', 'consumer'].includes(mode));
-  assert.equal(env.GITHUB_REPOSITORY, repository);
+  publicationRepository(env, true);
   assert.match(env.GITHUB_SHA, /^[a-f0-9]{40}$/);
   const version = JSON.parse(readFileSync('package.json')).version;
   versionParts(version);

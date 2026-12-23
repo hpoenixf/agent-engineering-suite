@@ -2,12 +2,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const yaml = readFileSync(new URL('../.github/workflows/publish.yml', import.meta.url),'utf8');
-import {issuers,releaseEvent} from '../scripts/npm-release.mjs';
+import {issuers,releaseEvent,repositoryNames,repositoryId} from '../scripts/npm-release.mjs';
 const pairs = Object.entries(issuers).map(([id,login]) => `(github.actor_id == '${id}' && github.actor == '${login}')`);
 const exact = "github.ref_protected && github.actor == github.triggering_actor &&\n      (" + pairs.join(" ||\n       ") + ")";
 for (const stage of ['verify','publish']) test(stage+' checks protected ref and matching actor ID/name on original trigger',()=>{
   const job=yaml.split('\n  '+stage+':\n')[1].split('\n    runs-on:')[0];
   assert.equal(job.split(exact).length,2);
+  const allowed = '(' + repositoryNames.map(n => "github.repository == '" + n + "'").join(' || ') + ") && github.repository_id == '" + repositoryId + "'";
+  assert.ok(job.includes(allowed));
   if (stage==='verify') assert.ok(job.includes('github.event.created && !github.event.deleted && !github.event.forced'));
   else assert.ok(job.includes("github.ref == format('refs/tags/npm-v{0}'"));
 });

@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import test from 'node:test';
-import {eligible, validate, verifyPublic} from '../scripts/npm-release.mjs';
+import {eligible, validate, verifyPublic, publicationRepository} from '../scripts/npm-release.mjs';
 
 const pkg = {
   name: '@fundlix/suite', version: '0.3.0', publishConfig: {access: 'public'},
-  repository: {url: 'git+https://github.com/hpoenixf/agent-engineering-suite.git'},
+  repository: {url: 'git+https://github.com/' + publicationRepository() + '.git'},
   bin: {'agent-engineering-suite': 'bin/agent-engineering-suite.mjs'},
 };
 const response = (body, status = 200) => ({status, json: async () => body});
@@ -18,6 +18,26 @@ test('only the scoped stable tarball can be selected by its exact npm tag', () =
   for (const change of [{name:'suite'}, {version:'0.3.00'}, {repository:{url:'another'}},
     {private:true}, {scripts:{}}, {publishConfig:{access:'public',registry:'another'}}]) {
     assert.throws(() => validate({...pkg, ...change}, 'npm-v0.3.0'));
+  }
+});
+
+test('repository rename preserves the same ID and exact matching publication metadata', () => {
+  const names = ['hpoenixf/agent-engineering-suite', 'hpoenixf/fundlix-suite'];
+  assert.equal(publicationRepository({}), names[1]);
+  assert.throws(() => publicationRepository({}, true));
+  const fork = {GITHUB_REPOSITORY:'contributor/fundlix-suite',GITHUB_REPOSITORY_ID:'9'};
+  assert.equal(publicationRepository(fork), names[1]);
+  assert.throws(() => publicationRepository(fork,true));
+  assert.throws(() => publicationRepository({...fork,GITHUB_REPOSITORY:names[1]}));
+  assert.throws(() => publicationRepository({...fork,GITHUB_REPOSITORY_ID:'1436819866'}));
+  for (const name of names) {
+    const env = {GITHUB_REPOSITORY:name,GITHUB_REPOSITORY_ID:'1436819866'};
+    assert.equal(publicationRepository(env,true), name);
+    const manifest = {...pkg,repository:{url:'git+https://github.com/' + name + '.git'}};
+    validate(manifest,'npm-v0.3.0',name);
+    assert.throws(() => validate(manifest,'npm-v0.3.0',names.find(x=>x!==name)));
+    for (const bad of [{GITHUB_REPOSITORY_ID:'1'},{GITHUB_REPOSITORY:'someone/fundlix-suite'},
+      {GITHUB_REPOSITORY:'hpoenixf/other'}]) assert.throws(()=>publicationRepository({...env,...bad},true));
   }
 });
 
