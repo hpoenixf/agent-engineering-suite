@@ -4,9 +4,11 @@ import {dirname, join, resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {isDeepStrictEqual, parseArgs} from 'node:util';
 import {root, json, inventory} from './core.mjs';
+import {publicationRepository} from './npm-release.mjs';
 
 const {values} = parseArgs({options: {release: {type: 'boolean'}}});
 const release = values.release === true;
+const repository = publicationRepository();
 const pkg = json(join(root, 'package.json'));
 const catalog = json(join(root, 'catalog.json'));
 const buildReceipt = json(join(root, 'dist/build-receipt.json'));
@@ -57,9 +59,9 @@ try {
     description: 'Check engineering evidence and install only the project Skills you choose.', type: 'module',
     license: pkg.license, engines, bin: {[catalog.name]: 'bin/agent-engineering-suite.mjs'},
     files: Object.keys(inputs),
-    repository: {type: 'git', url: 'git+https://github.com/hpoenixf/agent-engineering-suite.git'},
-    homepage: 'https://github.com/hpoenixf/agent-engineering-suite#readme',
-    bugs: {url: 'https://github.com/hpoenixf/agent-engineering-suite/issues'},
+    repository: {type: 'git', url: 'git+https://github.com/' + repository + '.git'},
+    homepage: 'https://github.com/' + repository + '#readme',
+    bugs: {url: 'https://github.com/' + repository + '/issues'},
   };
   writeFileSync(join(stage, 'package.json'), JSON.stringify(manifest, null, 2) + '\n');
   const run = spawnSync(process.env.npm_node_execpath ?? process.execPath, [process.env.npm_execpath,'pack','--offline','--ignore-scripts','--cache',join(area, 'cache'),'--json'], {cwd: stage, encoding: 'utf8'});

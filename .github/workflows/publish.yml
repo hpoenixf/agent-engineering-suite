@@ -4,6 +4,9 @@ on:
     paths:
       - '.github/workflows/publish.yml'
       - 'scripts/npm-release.mjs'
+      - 'scripts/pack-preview.mjs'
+      - 'packaging/npm/installed.test.mjs'
+      - 'tests/npm-issuer-policy.test.mjs'
       - 'tests/npm-release.test.mjs'
       - 'package.json'
   push:
@@ -18,7 +21,7 @@ concurrency:
 jobs:
   verify:
     if: >-
-      github.repository == 'hpoenixf/agent-engineering-suite' && github.repository_id == '1436819866' &&
+      (github.repository == 'hpoenixf/agent-engineering-suite' || github.repository == 'hpoenixf/fundlix-suite') && github.repository_id == '1436819866' &&
       (github.event_name == 'pull_request' ||
       (github.ref_type == 'tag' && github.event.created && !github.event.deleted && !github.event.forced &&
       github.ref_protected && github.actor == github.triggering_actor &&
@@ -64,7 +67,7 @@ jobs:
   publish:
     needs: verify
     if: >-
-      github.event_name == 'push' && github.repository_id == '1436819866' &&
+      github.event_name == 'push' && (github.repository == 'hpoenixf/agent-engineering-suite' || github.repository == 'hpoenixf/fundlix-suite') && github.repository_id == '1436819866' &&
       github.ref_protected && github.actor == github.triggering_actor &&
       ((github.actor_id == '14359427' && github.actor == 'hpoenixf') ||
        (github.actor_id == '372586567' && github.actor == 'fundlix-package-release-hpoenixf[bot]')) &&

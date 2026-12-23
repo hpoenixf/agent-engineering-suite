@@ -4,6 +4,7 @@ import {cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSyn
 import path from 'node:path';
 import test from 'node:test';
 import {inventory, json, root} from '../../scripts/core.mjs';
+import {publicationRepository} from '../../scripts/npm-release.mjs';
 
 const npm = process.env.npm_execpath;
 // A parent node_modules/.bin/node can shadow the runtime that launched npm.
@@ -30,6 +31,10 @@ test('install the ' + mode + ' tarball in a fresh offline consumer', async t => 
   const manifest = json(path.join(installed, 'package.json'));
   assert.equal(manifest.private, release ? undefined : true);
   assert.equal(manifest.name, '@fundlix/suite');
+  const repository = publicationRepository();
+  assert.deepEqual(manifest.repository, {type: 'git', url: 'git+https://github.com/' + repository + '.git'});
+  assert.equal(manifest.homepage, 'https://github.com/' + repository + '#readme');
+  assert.deepEqual(manifest.bugs, {url: 'https://github.com/' + repository + '/issues'});
   assert.deepEqual(manifest.bin, {'agent-engineering-suite': 'bin/agent-engineering-suite.mjs'});
   assert.equal(manifest.publishConfig?.access, release ? 'public' : undefined);
   assert.equal(path.basename(tar), 'fundlix-suite-' + manifest.version + '.tgz');
