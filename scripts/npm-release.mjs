@@ -13,7 +13,7 @@ const hash = (bytes, algorithm = 'sha256', encoding = 'hex') =>
   createHash(algorithm).update(bytes).digest(encoding);
 const stable = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 
-function versionParts(version) {
+export function versionParts(version) {
   assert.ok(typeof version === 'string' && stable.test(version));
   const numbers = version.split('.').map(Number);
   assert.ok(numbers.every(Number.isSafeInteger));
@@ -31,7 +31,7 @@ export function validate(pkg, tag) {
   assert.deepEqual(pkg.bin, {'agent-engineering-suite': 'bin/agent-engineering-suite.mjs'});
 }
 
-async function metadata(version, request) {
+export async function metadata(version, request) {
   const response = await request(registry + '@fundlix%2fsuite/' + version,
     {redirect: 'error', signal: AbortSignal.timeout(15000)});
   const body = await response.json();

@@ -2,7 +2,7 @@
 
 A teammate clones a project that uses Spec Flow and History. Which Skills arrived intact? Which decision explains the last change? Run these commands at the project root with Node 22.x, 24.x or 26.11.1–26.x.
 
-接手项目时，先检查项目里已有的模块，再查当初的决定。只用 CLI 的项目无需安装任何 Skill。下例中的命令从 `@fundlix/suite@0.2.0` 开始提供，新项目建议固定本次复核的公开版本 `0.4.0`。
+接手项目时，先检查项目里已有的模块，再查当初的决定。只用 CLI 的项目无需安装任何 Skill。下例中的命令从 `@fundlix/suite@0.2.0` 开始提供。新项目用 `--save-exact` 固定安装时的公开版本；已有项目沿用自己的锁文件。
 
 ## 1. Inspect without writing / 先检查，不改文件
 
@@ -55,7 +55,7 @@ For a Node project that stores its selected Skills and receipt in Git, pin the C
 一次性配置如下。将依赖清单、锁文件、选中的 Skill 和 `.agents/skills/.agent-engineering-suite.json` 一起纳入版本管理。若团队不共享 Skill 文件，请在临时工作区里安装所需模块再检查，避免把检查失败误当成安装步骤。
 
 ```sh
-npm install --save-dev --save-exact @fundlix/suite@0.4.0
+npm install --save-dev --save-exact @fundlix/suite
 npx agent-engineering-suite init custom spec-flow,history --apply
 ```
 
