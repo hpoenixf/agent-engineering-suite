@@ -14,6 +14,7 @@ const labels = {
   maturity: 'Maturity assessment · 成熟度评估',
   roadmap: 'Roadmap · 研发路线图',
   workflow: 'Workflow and handoff · 流程与交接',
+  ops: 'Operations receipts · 运维回执',
 };
 const choices = modules.map(({id}, i) =>
   '  ' + (i + 1) + '  ' + id.padEnd(18) + (labels[id] ?? '')).join('\n');

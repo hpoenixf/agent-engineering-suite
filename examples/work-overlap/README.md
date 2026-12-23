@@ -15,7 +15,7 @@ node examples/work-overlap/example.mjs
 node --test examples/work-overlap/compare.test.mjs
 ```
 
-Expected result for [the fictional pair](example.mjs) / 两份虚构声明的预期结果
+Expected result for [the fictional pair](example.json) / 两份虚构声明的预期结果
 
 ```json
 {
@@ -34,7 +34,7 @@ A and B should agree who edits the store first. B can draft the export documenta
 
 Call `compareScopes(left, right)` from [compare.mjs](compare.mjs). Each record supplies a unique session ID in `writer`, the same canonical `repository` identifier, an exact 40-character lowercase Git commit in `base`, an explicit `confirmed: true` for current ownership and a nonempty `files` array. Set confirmed to false whenever ownership is uncertain. The caller verifies the revision and freshness. The example cannot detect an outdated declaration on its own.
 
-两份记录需要不同的会话标识、相同的仓库名和完整提交号、当前负责人确认以及非空的文件列表。若无法确认仍在认领，传入 `confirmed: false`。路径须为仓库相对文件名，使用正斜线分隔，仅支持 ASCII 字母、数字和 `._@+-`。不支持空格、中文路径、通配符、目录声明和路径别名。供演示用，暂未接入正式 CLI。
+两份记录需要不同的会话标识、相同的仓库名和完整提交号、当前负责人确认以及非空的文件列表。若无法确认仍在认领，传入 `confirmed: false`。路径须为仓库相对文件名，使用正斜线分隔，仅支持 ASCII 字母、数字和 `._@+-`。不支持空格、中文路径、通配符、目录声明和路径别名。供演示用，可通过 CLI 的 `work` 命令核对。
 
 | Status | Interpretation / 如何使用 |
 | --- | --- |

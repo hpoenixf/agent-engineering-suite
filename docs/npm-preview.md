@@ -52,7 +52,7 @@ See [project checks](project-checks.md) for `doctor`, History commands and a CI 
 
 ## What is downloaded / 包含内容
 
-One offline package includes the CLI and one copy of the ten Skill templates. Download size is shared across modes. The selection controls the files installed into the project and visible to the host. The CLI also supports `work`, `release`, `incident` and `recovery` with your own local JSON files. The [example data](../ROADMAP.md#checkout-examples) lives in the checkout.
+One offline package includes the CLI and one copy of the ten Skill templates. Download size is shared across modes. The selection controls the files installed into the project and visible to the host. The CLI also supports `work`, `release`, `incident` and `recovery` with your own local JSON files. Run any of those four commands with `--example` from the locally packed CLI to inspect its bundled fictional sample. Historical public records and the longer exercises remain in the [checkout](../ROADMAP.md#checkout-examples).
 
 三种模式下载同一个小包，所选模块决定实际写入项目的内容。只保留一套离线模板，不携带重复的插件包、构建目录、主机配置或凭据。已安装同名 Codex 插件时请避免重复安装。
 
