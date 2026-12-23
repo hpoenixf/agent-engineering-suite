@@ -1,24 +1,31 @@
 # Agent 工程工具箱（Agent Engineering Suite）
 
-[English](README.md)
+[English](README.md) · [路线图](ROADMAP.md) · [两张工单，同一个文件](docs/handoff.md) · [参与贡献](CONTRIBUTING.md) · [完整介绍](https://hpoenixf.com/fundlix-article/articles/agent-engineering-suite) · [English introduction](https://hpoenixf.com/fundlix-article/en/articles/agent-engineering-suite)
 
-[研发路线图](ROADMAP.md) · [两张工单，同一个文件](docs/handoff.md) · [参与贡献](CONTRIBUTING.md)
-
-[阅读完整介绍](https://hpoenixf.com/fundlix-article/articles/agent-engineering-suite) · [English introduction](https://hpoenixf.com/fundlix-article/en/articles/agent-engineering-suite)
-
-任务已经打勾，引用的证据文件真的在吗？**Agent 工程工具箱**给开发者和 AI 编程助手提供可以单独使用的工具。先跑一次检查，想用哪个模块再装哪个。
+**确认打勾的研发任务能找到对应证据，不把“文件存在”当成质量过关。**
 
 ## 不用 Key，先验一条任务
 
-使用 Node **22.x、24.x 或 26.11.1–26.x**，不必克隆仓库：
+在空目录运行。首次下载用 npm；示例不改项目文件，不用 Key、模型、数据库或插件。
 
 ```sh
-npx --yes @fundlix/suite@0.4.0 demo
+npx --yes --ignore-scripts @fundlix/suite@0.5.1 demo
 ```
 
-首次下载需要连接 npm。已有源码时，在仓库根目录运行 `node bin/agent-engineering-suite.mjs demo`，无需安装包。上方固定的是已核验的公开版 0.4.0；0.5.0 源码候选在正式发布前可通过[离线安装包](docs/npm-preview.md)体验。
+实际输出节选（合成任务）：
 
-这是原有的 `spec-flow` 检查器。它读取一条虚构的已完成任务、对应的观察记录和本地证据文件。输出 `"issues": []`、`"structuralOnly": true`，说明三者对得上；`"semanticQuality": "unverified"` 意味着它没有评判结果好不好。示例不改文件、不调用模型、不连数据库，也不安装插件。
+```text
+"issues": [],
+"structuralOnly": true,
+"semanticQuality": "unverified"
+```
+
+<details>
+<summary>Node 兼容范围和源码入口</summary>
+
+公开 npm 包 0.5.1 支持 Node 22.x、24.x 或 26.11.1–26.x；源码构建按仓库的 Node 要求。已有源码可在仓库根目录运行 `node bin/agent-engineering-suite.mjs demo`，无需安装；未发布的源码可用[离线安装包](docs/npm-preview.md)。示例用现有 `spec-flow` 核对一个已打勾的合成任务、观察记录和证据文件，没有评判工作结果。
+
+</details>
 
 ## 按需安装到项目
 
