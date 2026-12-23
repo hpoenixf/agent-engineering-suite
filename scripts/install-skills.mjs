@@ -155,6 +155,15 @@ function installNew(context, plans) {
   if (!existed) fs.mkdirSync(parent, {recursive: true});
   const staging = fs.mkdtempSync(path.join(existed ? target : parent, '.aes-install-'));
   const placed = [];
+  const nextReceipt = path.join(staging, path.basename(receiptPath));
+  let proposed, commitStarted = false, preserve = false;
+  function readRegular(file) {
+    noSymlink(file);
+    const st = fs.lstatSync(file, {throwIfNoEntry: false});
+    if (!st) return null;
+    if (!st.isFile() || st.nlink !== 1) throw localEdits('Unsafe install receipt');
+    return fs.readFileSync(file);
+  }
   try {
     for (const plan of plans) {
       const prepared = path.join(staging, plan.skill);
@@ -162,8 +171,8 @@ function installNew(context, plans) {
       checkManaged(prepared, plan);
       next.modules[plan.id] = {skill: plan.skill, version: catalog.version, files: plan.files};
     }
-    const nextReceipt = path.join(staging, path.basename(receiptPath));
-    write(nextReceipt, JSON.stringify(next, null, 2) + '\n');
+    proposed = Buffer.from(JSON.stringify(next, null, 2) + '\n');
+    write(nextReceipt, proposed);
 
     noSymlink(target);
     fs.mkdirSync(target, {recursive: true});
@@ -179,8 +188,24 @@ function installNew(context, plans) {
     rejectHardlink(receiptPath);
     const seen = fs.existsSync(receiptPath) ? fs.readFileSync(receiptPath) : null;
     if (!isDeepStrictEqual(seen, receiptBefore)) throw localEdits('Install receipt changed');
+    commitStarted = true;
     fs.renameSync(nextReceipt, receiptPath);
   } catch (error) {
+    if (commitStarted) {
+      let state = 'unknown';
+      try {
+        const live = readRegular(receiptPath);
+        const pending = readRegular(nextReceipt);
+        if (pending === null && live?.equals(proposed)) state = 'committed';
+        else if (pending?.equals(proposed) && isDeepStrictEqual(live, receiptBefore)) state = 'previous';
+      } catch { /* Unreadable or replaced receipts are not proof of a failed commit. */ }
+      if (state === 'committed') return 'Install committed; the receipt was verified after an I/O error.';
+      if (state !== 'previous') {
+        preserve = true;
+        throw Error(error.message + '; install receipt state unknown; preserved visible Skills and staging: ' +
+          staging + '. Inspect before retrying.', {cause: error});
+      }
+    }
     const preserved = [];
     for (const {plan, identity} of placed.reverse()) {
       // Do not undo user edits, unknown files, or a replacement directory.
@@ -205,7 +230,7 @@ function installNew(context, plans) {
     }
     throw error;
   } finally {
-    fs.rmSync(staging, {recursive: true, force: true});
+    if (!preserve) fs.rmSync(staging, {recursive: true, force: true});
   }
 }
 
@@ -246,7 +271,7 @@ export function manage(options) {
   if (apply && plans.length && inspectManagedRecovery(target).length)
     throw Error('Unresolved managed recovery directory; inspect with doctor --json before changing Skills.');
   if (apply && plans.length && action === 'install') {
-    installNew(context, plans);
+    recoveryWarning = installNew(context, plans);
   } else if (apply && plans.length) {
     recoveryWarning = applyManagedChanges(context, plans, action, {checkManaged, rejectHardlink});
   }

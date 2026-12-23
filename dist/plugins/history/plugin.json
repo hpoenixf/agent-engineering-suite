@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agent-engineering-suite-history",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Record reusable engineering decisions, condense daily development history, or summarize a topic's evolution with traceable evidence and protected manual notes.",
   "author": {
     "name": "hpoenixf"

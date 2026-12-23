@@ -107,3 +107,38 @@ test('skill and receipt renames stay below an existing target treated as a mount
   assert.deepEqual(fs.readdirSync(target).sort(), published.slice().sort());
   assert.equal(diagnose({...options, selection: selections}, selections).ok, true);
 });
+
+for (const expand of [false, true]) {
+  test('published receipt survives a lost rename acknowledgment: ' + (expand ? 'expand' : 'fresh'), t => {
+    const {options, target, receipt} = project(t);
+    if (expand) manage({...options, selection: ['spec-flow']});
+    const rename = fs.renameSync;
+    const mock = t.mock.method(fs, 'renameSync', (from, to) => {
+      rename(from, to);
+      if (to === receipt) throw Error('lost final acknowledgment');
+    });
+    const result = manage({...options, selection: selections});
+    assert.match(result.recoveryWarning, /committed.*verified/i);
+    mock.mock.restore();
+    const required = expand ? ['spec-flow', ...selections] : selections;
+    assert.equal(diagnose(options, required).ok, true);
+    assert.deepEqual(manage({...options, selection: selections}).unchanged, selections);
+    assert.deepEqual(fs.readdirSync(target).filter(n => n.startsWith('.aes-install-')), []);
+  });
+}
+
+test('an unrecognized live receipt after final rename is preserved, not rolled back', t => {
+  const {options, target, receipt} = project(t);
+  const rename = fs.renameSync;
+  let evidence;
+  t.mock.method(fs, 'renameSync', (from, to) => {
+    if (to !== receipt) return rename(from, to);
+    evidence = path.dirname(from);
+    fs.writeFileSync(receipt, 'independent content');
+    throw Error('ambiguous result');
+  });
+  assert.throws(() => manage({...options, selection: selections}), /unknown.*preserv/i);
+  assert.equal(fs.readFileSync(receipt, 'utf8'), 'independent content');
+  assert.ok(fs.existsSync(path.join(evidence, receiptName)));
+  for (const id of selections) assert.ok(fs.existsSync(path.join(target, 'aes-'+id, 'SKILL.md')));
+});
