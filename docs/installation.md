@@ -80,3 +80,8 @@ For `update` and `remove`, the installed Skills and their receipt are checked be
 `doctor --json` lists unresolved managed update/remove recovery directories and the byte-level receipt state: `previous-receipt-live` (the proposed receipt is still staged), `committed-cleanup-pending` (the proposed receipt matches the live receipt and is no longer staged), or `unknown`. These labels describe receipt evidence, not verified contents of the live Skills or backups. A listed directory remains an unresolved condition (exit 1). The tool does not restore, rerun, or delete it automatically, and applying new changes is refused until the residue has been inspected and resolved. Preserve the directory, compare the live Skills with the saved receipt and backups, and resolve the recovery explicitly.
 
 `doctor --json` 会列出尚未解决的更新或卸载恢复目录，并区分旧回执仍生效、提交完成但清理未完成、状态未知三类。它只比对回执字节，不代表 Skill 文件内容已验收。存在恢复目录时返回 1；不会自动删除、恢复或重试，检查并解决后再应用新的变更。
+
+
+If an initial or expanded install reports a lost acknowledgment when committing the receipt, the CLI checks the live and staged receipts before rolling back. A verified commit keeps the installed Skills; run `doctor --require <ids>` with the original target options. If the receipt state is unknown, keep both the printed staging path and visible Skills for manual comparison; do not delete or retry blindly.
+
+初次安装或追加模块时，最后写回回执即使报错，也不代表安装失败。CLI 会回读目标和暂存回执；已确认提交时保留模块，可用相同目标参数运行 `doctor --require <模块>`。状态不明时，先保留提示的暂存路径和已落盘模块，人工核对后再处理。

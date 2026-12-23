@@ -1,6 +1,6 @@
 {
   "name": "agent-engineering-suite-workflow",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Choose a useful next engineering workflow from installed suite modules, preserving independent module use and explicit evidence handoffs.",
   "author": {
     "name": "hpoenixf"
