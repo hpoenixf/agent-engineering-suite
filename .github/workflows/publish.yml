@@ -21,7 +21,9 @@ jobs:
       github.repository == 'hpoenixf/agent-engineering-suite' && github.repository_id == '1436819866' &&
       (github.event_name == 'pull_request' ||
       (github.ref_type == 'tag' && github.event.created && !github.event.deleted && !github.event.forced &&
-      github.actor_id == '14359427' && github.triggering_actor == 'hpoenixf'))
+      github.ref_protected && github.actor == github.triggering_actor &&
+      ((github.actor_id == '14359427' && github.actor == 'hpoenixf') ||
+       (github.actor_id == '372586567' && github.actor == 'fundlix-package-release-hpoenixf[bot]'))))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -63,7 +65,9 @@ jobs:
     needs: verify
     if: >-
       github.event_name == 'push' && github.repository_id == '1436819866' &&
-      github.actor_id == '14359427' && github.triggering_actor == 'hpoenixf' &&
+      github.ref_protected && github.actor == github.triggering_actor &&
+      ((github.actor_id == '14359427' && github.actor == 'hpoenixf') ||
+       (github.actor_id == '372586567' && github.actor == 'fundlix-package-release-hpoenixf[bot]')) &&
       github.ref == format('refs/tags/npm-v{0}', needs.verify.outputs.version) &&
       needs.verify.outputs.eligible == 'true'
     runs-on: ubuntu-latest
