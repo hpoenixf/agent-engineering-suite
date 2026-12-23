@@ -63,6 +63,7 @@ node bin/agent-engineering-suite.mjs recovery examples/ops/restart.json
 - [Incidents and recovery](examples/ops/README.md) · Identify the outstanding job and check whether its saved result is readable. 报告可读不代表可以重发。
 - [Contribution availability](examples/contribution-availability/README.md) · Check open PRs and comments even when no one is assigned. 未分配负责人时，仍需检查认领留言与已有 PR。
 - [Replay public contribution decisions](examples/public-maintainer-replay/README.md) · See one case where file overlap was not a conflict. 公开回放区分需协调和同文件不冲突。
+- [Experiment handoff candidate](examples/experiment-handoff/README.md) · Four offline checks of synthetic comparison packets; independent reader review is still pending. 合成对照材料复核练习，尚待独立读者复核，不等于评测或发布验收。
 - [Time to first human review](examples/review-wait/README.md) · Thanks to Ankit Pandit for [#25](https://github.com/hpoenixf/agent-engineering-suite/pull/25), addressing [#23](https://github.com/hpoenixf/agent-engineering-suite/issues/23). 首次人工评审等待时间示例单独列出未评审与无效记录。
 
 ## Open contributions / 开放认领

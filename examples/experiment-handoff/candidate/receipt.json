@@ -1,0 +1,31 @@
+{
+  "kind": "synthetic-offline-example",
+  "sourceRevision": "1111111111111111111111111111111111111111",
+  "revisionNote": "Illustrative identifier, not a real Git commit.",
+  "input": {
+    "path": "input.txt",
+    "sha256": "57401b4c2a04f3bcf177d1a7d86a302c38fb162c0ecc118d2fe27a0eec610016"
+  },
+  "environment": {
+    "runtime": "illustrative Node 26",
+    "network": "disabled"
+  },
+  "model": "synthetic-model",
+  "strategy": "tool-first",
+  "declaredVariable": "strategy",
+  "plannedBudgetUSD": 0,
+  "seed": 17,
+  "reproductionCommand": "Illustrative only: runner --input input.txt --seed 17",
+  "output": {
+    "path": "output.txt",
+    "sha256": "fd66ce03382ffa00714b374384bb1f49c9133ba0f91e1c32a5497defd0f05e43"
+  },
+  "notExecuted": [
+    "model invocation",
+    "runner command",
+    "business scoring"
+  ],
+  "review": {
+    "independentReader": "pending"
+  }
+}
