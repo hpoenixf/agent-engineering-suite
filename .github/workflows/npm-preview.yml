@@ -11,6 +11,8 @@ on:
       - 'tests/profiles.test.mjs'
       - 'tests/doctor.test.mjs'
       - 'tests/ops.test.mjs'
+      - 'tests/install-recovery.test.mjs'
+      - 'tests/update-remove-recovery.test.mjs'
       - 'examples/**'
       - 'lib/**'
       - 'catalog.json'
@@ -30,6 +32,8 @@ on:
       - 'tests/profiles.test.mjs'
       - 'tests/doctor.test.mjs'
       - 'tests/ops.test.mjs'
+      - 'tests/install-recovery.test.mjs'
+      - 'tests/update-remove-recovery.test.mjs'
       - 'examples/**'
       - 'lib/**'
       - 'catalog.json'
@@ -66,5 +70,8 @@ jobs:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
       - run: node --test tests/profiles.test.mjs tests/doctor.test.mjs tests/ops.test.mjs
+      - name: Managed Skill failure recovery
+        if: matrix.os == 'ubuntu-latest' && matrix.node == '26.15.1'
+        run: node --test tests/install-recovery.test.mjs tests/update-remove-recovery.test.mjs
       - run: npm run test:preview
       - run: npm run test:release

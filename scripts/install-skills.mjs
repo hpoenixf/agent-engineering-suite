@@ -3,6 +3,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {isDeepStrictEqual, parseArgs} from 'node:util';
 import {isMain, root, selected, files, inventory, json, write, rel, inside, noSymlink} from './core.mjs';
+import {applyManagedChanges, inspectManagedRecovery} from './managed-skill-transaction.mjs';
 
 function rejectHardlink(p) {
   const stat = fs.lstatSync(p, {throwIfNoEntry: false});
@@ -127,15 +128,16 @@ function inspectModule(context, {id, skill}, required) {
 
 export function diagnose(options, required = []) {
   const report = {ok: false, version: json(path.join(root, 'package.json')).version,
-    node: process.version, target: path.resolve(options.target), modules: []};
+    node: process.version, target: path.resolve(options.target), modules: [], recovery: []};
   try {
     if (required.length) selected(required);
+    report.recovery = inspectManagedRecovery(report.target);
     const context = installation(options);
     report.modules = context.modules.map(module => {
       const needed = required.includes(module.id);
       return {id: module.id, required: needed, ...inspectModule(context, module, needed)};
     });
-    report.ok = report.modules.every(m => ['installed', 'not-installed'].includes(m.status));
+    report.ok = !report.recovery.length && report.modules.every(m => ['installed', 'not-installed'].includes(m.status));
   } catch (error) {
     report.error = error.message;
   }
@@ -211,7 +213,7 @@ export function manage(options) {
   const {selection = 'all', action = 'install', apply = false, keepExisting = false} = options;
   if (!['install', 'update', 'remove'].includes(action)) throw Error('Unknown action');
   const context = installation(options);
-  const {target, catalog, modules, receiptPath, prior, sourceRoot} = context;
+  const {target, modules, prior, sourceRoot} = context;
 
   // Check every selected module before writing any of them, including when expanding a starter install.
   const plans = [], unchanged = [];
@@ -240,30 +242,17 @@ export function manage(options) {
     }
     plans.push({id, skill, source, dest, files: hashes});
   }
+  let recoveryWarning;
+  if (apply && plans.length && inspectManagedRecovery(target).length)
+    throw Error('Unresolved managed recovery directory; inspect with doctor --json before changing Skills.');
   if (apply && plans.length && action === 'install') {
     installNew(context, plans);
   } else if (apply && plans.length) {
-    fs.mkdirSync(target, {recursive: true});
-    for (const plan of plans) {
-      if (action === 'remove') {
-        fs.rmSync(plan.dest, {recursive: true});
-        delete prior.modules[plan.id];
-      } else {
-        for (const file of files(plan.source)) write(path.join(plan.dest, rel(plan.source, file)), fs.readFileSync(file));
-        if (action === 'update') {
-          for (const name of Object.keys(prior.modules[plan.id].files)) {
-            if (!Object.hasOwn(plan.files, name)) fs.unlinkSync(path.join(plan.dest, name));
-          }
-        }
-        prior.modules[plan.id] = {skill: plan.skill, version: catalog.version, files: plan.files};
-      }
-    }
-    noSymlink(receiptPath);
-    rejectHardlink(receiptPath);
-    write(receiptPath, JSON.stringify(prior, null, 2) + '\n');
+    recoveryWarning = applyManagedChanges(context, plans, action, {checkManaged, rejectHardlink});
   }
   return {
     dryRun: !apply, action, selection, target, modules: plans.map(p => p.id), unchanged,
+    ...(recoveryWarning ? {recoveryWarning} : {}),
     note: 'No host configuration or credentials changed. Use --plugin-cache for a custom host cache.',
   };
 }
