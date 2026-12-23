@@ -1,24 +1,31 @@
 # Agent Engineering Suite
 
-[简体中文](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [Roadmap](ROADMAP.md) · [Two writers, one file](docs/handoff.md) · [Contribute](CONTRIBUTING.md) · [Complete introduction](https://hpoenixf.com/fundlix-article/en/articles/agent-engineering-suite) · [中文介绍](https://hpoenixf.com/fundlix-article/articles/agent-engineering-suite)
 
-[Roadmap](ROADMAP.md) · [Two writers, one file](docs/handoff.md) · [First contributions](CONTRIBUTING.md)
-
-[Read the complete introduction](https://hpoenixf.com/fundlix-article/en/articles/agent-engineering-suite) · [中文介绍](https://hpoenixf.com/fundlix-article/articles/agent-engineering-suite)
-
-A task is marked done. Does the cited evidence file exist? **Agent Engineering Suite** gives people and coding agents standalone tools for questions like this. Start with one read-only check; add a Skill or plugin only if you need it.
+**Check that a completed engineering task links to actual evidence, without mistaking file existence for quality.**
 
 ## Try one check without a key or an account
 
-With Node **22.x, 24.x or 26.11.1–26.x**, run the published demo without cloning the repository:
+Run in an empty directory. Download needs npm; the demo does not change project files or need a key, model, database, or plugin.
 
 ```sh
-npx --yes @fundlix/suite@0.4.0 demo
+npx --yes --ignore-scripts @fundlix/suite@0.5.1 demo
 ```
 
-The first download needs npm registry access. From a checkout, `node bin/agent-engineering-suite.mjs demo` runs the same check without installing the package. The pinned 0.4.0 command is the verified public package; to try the newer 0.5.0 source candidate before publication, use the [offline archive](docs/npm-preview.md).
+Excerpt from the actual synthetic-task output:
 
-This runs the actual `spec-flow` linter against a fictional checked-off task, an observation and its local artifact. Look for `"issues": []` and `"structuralOnly": true`. `"semanticQuality": "unverified"` is intentional: a file exists, but the check does not establish that the work is good. No model call, database, file change or plugin installation.
+```text
+"issues": [],
+"structuralOnly": true,
+"semanticQuality": "unverified"
+```
+
+<details>
+<summary>Supported Node.js versions and source setup</summary>
+
+The released 0.5.1 npm package supports Node 22.x, 24.x and 26.11.1–26.x; source builds follow the repository requirements. From a checkout, `node bin/agent-engineering-suite.mjs demo` runs the same check without an install. For an unpublished checkout, use the [offline archive](docs/npm-preview.md). The existing `spec-flow` linter checks a fictional completed task, an observation and its local artifact. It does not assess the work itself.
+
+</details>
 
 ## Install Skills in one project
 
