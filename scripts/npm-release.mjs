@@ -16,9 +16,12 @@ export const repositoryNames = Object.freeze([
   'hpoenixf/fundlix-suite',
 ]);
 export function publicationRepository(env = process.env, required = false) {
-  if (!required && env.GITHUB_REPOSITORY === undefined && env.GITHUB_REPOSITORY_ID === undefined)
+  const named = repositoryNames.includes(env.GITHUB_REPOSITORY);
+  // Contributor forks may exercise the offline pack/consumer lane. A
+  // publishing invocation (or a half-match to upstream) must still prove both.
+  if (!required && !named && env.GITHUB_REPOSITORY_ID !== repositoryId)
     return repositoryNames[1];
-  assert.ok(repositoryNames.includes(env.GITHUB_REPOSITORY), 'Unexpected Suite repository name');
+  assert.ok(named, 'Unexpected Suite repository name');
   assert.equal(env.GITHUB_REPOSITORY_ID, repositoryId, 'Unexpected Suite repository ID');
   return env.GITHUB_REPOSITORY;
 }

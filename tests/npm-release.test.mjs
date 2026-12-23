@@ -25,6 +25,11 @@ test('repository rename preserves the same ID and exact matching publication met
   const names = ['hpoenixf/agent-engineering-suite', 'hpoenixf/fundlix-suite'];
   assert.equal(publicationRepository({}), names[1]);
   assert.throws(() => publicationRepository({}, true));
+  const fork = {GITHUB_REPOSITORY:'contributor/fundlix-suite',GITHUB_REPOSITORY_ID:'9'};
+  assert.equal(publicationRepository(fork), names[1]);
+  assert.throws(() => publicationRepository(fork,true));
+  assert.throws(() => publicationRepository({...fork,GITHUB_REPOSITORY:names[1]}));
+  assert.throws(() => publicationRepository({...fork,GITHUB_REPOSITORY_ID:'1436819866'}));
   for (const name of names) {
     const env = {GITHUB_REPOSITORY:name,GITHUB_REPOSITORY_ID:'1436819866'};
     assert.equal(publicationRepository(env,true), name);
