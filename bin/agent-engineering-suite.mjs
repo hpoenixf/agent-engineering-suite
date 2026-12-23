@@ -10,7 +10,7 @@ const commands = new Map([
 const work = new URL('../examples/work-overlap/compare.mjs', import.meta.url);
 const release = new URL('../examples/release-evidence/review.mjs', import.meta.url);
 if (existsSync(work)) commands.set('work', {
-  summary: 'Compare two declared scopes from a JSON pair.',
+  summary: 'Worked example: compare two declared scopes from a JSON pair.',
   example: '../examples/work-overlap/example.json',
   async run(pair) {
     if (!Array.isArray(pair) || pair.length !== 2) throw Error('Expected two scope declarations');
@@ -18,7 +18,7 @@ if (existsSync(work)) commands.set('work', {
   }
 });
 if (existsSync(release)) commands.set('release', {
-  summary: 'Check release evidence and process observations.',
+  summary: 'Worked example: check release evidence and process observations.',
   example: '../examples/release-evidence/example.json',
   async run(data) { return (await import(release)).review(data); }
 });
@@ -48,6 +48,7 @@ if (command === '--version' && !args.length) {
     console.log('agent-engineering-suite doctor [--require <ids>] [--json]\n  Inspect project Skills without writing. Optional Skills may be absent.');
     console.log('agent-engineering-suite ops --help\n  Review saved operation events or draft an Issue title offline.');
     console.log('agent-engineering-suite history --help\n  Initialize, search, validate or protect engineering history.');
+    console.log('\nOptional offline reports and worked examples:');
     for (const [name, entry] of commands) {
       console.log('agent-engineering-suite ' + name + ' <local.json | --example>\n  ' + entry.summary);
     }
