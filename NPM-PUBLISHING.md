@@ -17,3 +17,9 @@ Use GitHub rulesets to restrict creation of `npm-v*.*.*` tags to the owner and p
 5. The consumer checks the registry integrity, latest, provenance metadata and public tarball digest. It installs that download in an empty project and exercises the Ops CLI. A missing receipt or a failed consumer job does not establish that upload failed.
 
 If npm rejects the publisher identity, correct the package binding and rerun the failed job on the original tag. Check npm first. Existing versions skip the upload and go through public verification. When only the consumer fails, rerun that job.
+
+## Keep the plugin install command current
+
+After the existing Fundlix package-version check has merged its anonymous, cold-installed npm snapshot, run `node scripts/sync-plugin-docs.mjs` in a clean Suite checkout. Open or refresh one normal docs PR if it changes files; do nothing if the pins already match. The script reads the canonical main snapshot, rechecks npm latest and the matching Suite Git tag, and edits only the three installation commands. A new tag or an unpublished main commit alone never changes them. No push permission is added to the publisher.
+
+When the same monitor already obtained those reads via its official connectors, pipe that run’s public responses into `node scripts/sync-plugin-docs.mjs --public-reads-stdin` instead of fetching them again. The input maps each exact request URL to `{"status":200,"body":…}`: the Fundlix main snapshot, npm latest and the Suite tag catalog (only the snapshot is needed for a no-op). Do not reuse a saved snapshot as a fresh registry read; if any required source is unavailable, leave the docs as they are.

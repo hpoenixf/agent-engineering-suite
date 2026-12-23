@@ -85,17 +85,17 @@ For single-Issue deployments, `ops plan deploy production v1.2.3` drafts the tit
 
 ## Install a Codex plugin
 
-The pinned remote Git route below was verified on Linux with Codex CLI **0.163.0**. This is an observed version, not a universal or minimum-version guarantee.
+Use the published Git tag below. Choose the full plugin for all bundled Skills, including `ops`, or install one module on its own.
 
 ```sh
-codex plugin marketplace add https://github.com/hpoenixf/agent-engineering-suite.git --ref 3b515de2f30e25b1e0757243f3ce4d1be19b00b0
+codex plugin marketplace add https://github.com/hpoenixf/agent-engineering-suite.git --ref npm-v0.5.1
 # Choose one module:
 codex plugin add agent-engineering-suite-history@agent-engineering-suite
 # OR the complete suite (do not install both):
 codex plugin add agent-engineering-suite@agent-engineering-suite
 ```
 
-[Single-module/full standalone Skill installation and local builds](docs/installation.md) · [Remote installation evidence](docs/verification/native-remote-install.json)
+[Single-module/full standalone Skill installation and local builds](docs/installation.md) · [Historical 0.1.0 remote install receipt](docs/verification/native-remote-install.json)
 
 ## Build and inspect
 

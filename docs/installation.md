@@ -44,17 +44,17 @@ The installer conservatively rejects known plugin-cache overlaps; supply `--plug
 
 ## Codex plugin
 
-The repository root includes `.agents/plugins/marketplace.json`, pointing to checked-in generated `dist/plugins/*` packages. The build also includes an independently usable marketplace inside `dist/`. The following remote Git route was tested on Linux with Codex CLI **0.163.0**, pinned to `3b515de2f30e25b1e0757243f3ce4d1be19b00b0`. That version is observed, not a minimum-version or universal compatibility promise:
+The repository root includes `.agents/plugins/marketplace.json`, pointing to checked-in generated `dist/plugins/*` packages. The build also includes an independently usable marketplace inside `dist/`. Select a published release tag (`npm-v<version>`), not the old commit in the historical installation receipt. The full plugin includes `ops`; the 0.1.0 plugin in the historical receipt does not.
 
 ```sh
-codex plugin marketplace add https://github.com/hpoenixf/agent-engineering-suite.git --ref 3b515de2f30e25b1e0757243f3ce4d1be19b00b0
+codex plugin marketplace add https://github.com/hpoenixf/agent-engineering-suite.git --ref npm-v0.5.1
 # Choose one module:
 codex plugin add agent-engineering-suite-history@agent-engineering-suite
 # OR the complete suite (do not install both):
 codex plugin add agent-engineering-suite@agent-engineering-suite
 ```
 
-The native clone HEAD matched that exact revision. Both the history-only and full plugin were separately installed, listed, byte-compared with the checkout and canonical build, then removed. See the [sanitized receipt](verification/native-remote-install.json). This does not claim public Plugins Directory approval or successful model execution.
+The [post-release sync](../NPM-PUBLISHING.md#keep-the-plugin-install-command-current) updates the example only after the published package is checked. To reproduce a team setup, keep its exact tag. The [historical remote install receipt](verification/native-remote-install.json) covers only 0.1.0 on Linux with Codex CLI 0.163.0. It is not a test of later remote installs or model execution.
 
 Alternatively, build/inspect a local checkout and add its marketplace root:
 
@@ -67,7 +67,7 @@ codex plugin add agent-engineering-suite@agent-engineering-suite
 
 Use Codex's own plugin remove before replacing overlapping plugin forms; never manually edit/delete its cache. Preserve local edits before changing installations. CLI availability varies; consult `codex plugin --help` and the host's Plugins Directory. No install is implied by building a ZIP or passing our validator.
 
-The generated `dist/` packages are intentionally versioned for Git marketplace distribution; do not hand-edit them. The builder protects changed output and regenerates deterministic artifacts from source skills. Both the local root route and the pinned remote Git route above are verified. A later revision needs its own qualification; this receipt does not automatically cover future commits. Public directory submission is separate and not automatic.
+The generated `dist/` packages are intentionally versioned for Git marketplace distribution; do not hand-edit them. The builder protects changed output and regenerates deterministic artifacts from source skills. The 0.5.1 full plugin was installed and listed as enabled from the local marketplace on Linux. Local installation does not verify remote Git transport. Public directory submission is separate and not automatic.
 
 ## Local integrity boundary
 
