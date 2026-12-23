@@ -13,10 +13,10 @@ A task is marked done. Does the cited evidence file exist? **Agent Engineering S
 With Node **22.x, 24.x or 26.11.1–26.x**, run the published demo without cloning the repository:
 
 ```sh
-npx --yes @fundlix/suite@0.2.0 demo
+npx --yes @fundlix/suite@0.4.0 demo
 ```
 
-The first download needs npm registry access. From a checkout, `node bin/agent-engineering-suite.mjs demo` runs the same check without installing the package.
+The first download needs npm registry access. From a checkout, `node bin/agent-engineering-suite.mjs demo` runs the same check without installing the package. The pinned 0.4.0 command is the verified public package; to try the newer 0.5.0 source candidate before publication, use the [offline archive](docs/npm-preview.md).
 
 This runs the actual `spec-flow` linter against a fictional checked-off task, an observation and its local artifact. Look for `"issues": []` and `"structuralOnly": true`. `"semanticQuality": "unverified"` is intentional: a file exists, but the check does not establish that the work is good. No model call, database, file change or plugin installation.
 
