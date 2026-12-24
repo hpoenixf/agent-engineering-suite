@@ -27,3 +27,15 @@ test('another standalone discovery scope collision is rejected',()=>{const t=tar
 
 
 test('root marketplace receipt is checked before any receipt read',t=>{const prior=path.join(root,'dist/build-receipt.json');const originalLstat=fs.lstatSync,originalRead=fs.readFileSync;let reads=0;t.mock.method(fs,'lstatSync',function(p,...args){if(String(p)===prior)return {isSymbolicLink:()=>true};return originalLstat.call(fs,p,...args);});t.mock.method(fs,'readFileSync',function(p,...args){if(String(p)===prior)reads++;return originalRead.call(fs,p,...args);});assert.throws(()=>build(),/Symlink refused/);assert.equal(reads,0);});
+
+test('Fundlix display name preserves the established marketplace and plugin identifiers',()=>{
+  const marketplace=json(path.join(out,'.agents/plugins/marketplace.json'));
+  assert.equal(marketplace.interface.displayName,'Fundlix Suite');
+  assert.equal(marketplace.name,'agent-engineering-suite');
+  assert.deepEqual(marketplace.plugins.map(p=>p.name).sort(),[
+    'agent-engineering-suite','agent-engineering-suite-architecture','agent-engineering-suite-code-review',
+    'agent-engineering-suite-docs-maintenance','agent-engineering-suite-grilling','agent-engineering-suite-history',
+    'agent-engineering-suite-maturity','agent-engineering-suite-ops','agent-engineering-suite-roadmap',
+    'agent-engineering-suite-spec-flow','agent-engineering-suite-workflow'
+  ].sort());
+});

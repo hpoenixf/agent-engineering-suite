@@ -1,6 +1,6 @@
-# Agent Engineering Suite · Roadmap / 研发路线图
+# Fundlix Suite · Roadmap / 研发路线图
 
-[Discussion and tasks / 任务看板](https://github.com/hpoenixf/agent-engineering-suite/issues/3) · [Handoff exercise / 交接练习](docs/handoff.md) · [Contribute / 参与](CONTRIBUTING.md)
+[Discussion and tasks / 任务看板](https://github.com/hpoenixf/fundlix-suite/issues/3) · [Handoff exercise / 交接练习](docs/handoff.md) · [Contribute / 参与](CONTRIBUTING.md)
 
 **Can a second developer continue the work without the first session's chat log?** Start with one local check, identify the active writer, then reconstruct the decision from the artifacts. Each module must still work independently.
 
@@ -16,9 +16,9 @@ Observed 2026-12-19 UTC at [3641b11](https://github.com/hpoenixf/agent-engineeri
 
 | ID · scope / 范围 | State · review owner / 验收角色 | Dependency and next step / 依赖与下一步 |
 |---|---|---|
-| [BL-101 · Local installation / 本地安装](https://github.com/hpoenixf/agent-engineering-suite/pull/2) | verified · package maintainer / 打包维护者 | The local preview passed the six-version matrix in #2. 六个 Node 版本通过本地包安装检查，完整构建保留原环境要求。 |
-| [BL-102 · Shared files / 多人写入](https://github.com/hpoenixf/agent-engineering-suite/issues/4) | verified · workflow maintainer / 工作流维护者 | Review [the scope comparison](https://github.com/hpoenixf/agent-engineering-suite/pull/24) alongside the [exercise](docs/handoff.md). 源码 CLI 已提供 work 命令，仍需人工确认认领是否有效。 |
-| [BL-103 · Reviewed retry / 失败后复核](https://github.com/hpoenixf/agent-engineering-suite/issues/5) | verified · Spec Flow and History maintainers / 证据与历史维护者 | Review the [retained retry evidence](https://github.com/hpoenixf/agent-engineering-suite/pull/26). 核对两次失败与重试后的复核决定。 |
+| [BL-101 · Local installation / 本地安装](https://github.com/hpoenixf/fundlix-suite/pull/2) | verified · package maintainer / 打包维护者 | The local preview passed the six-version matrix in #2. 六个 Node 版本通过本地包安装检查，完整构建保留原环境要求。 |
+| [BL-102 · Shared files / 多人写入](https://github.com/hpoenixf/fundlix-suite/issues/4) | verified · workflow maintainer / 工作流维护者 | Review [the scope comparison](https://github.com/hpoenixf/fundlix-suite/pull/24) alongside the [exercise](docs/handoff.md). 源码 CLI 已提供 work 命令，仍需人工确认认领是否有效。 |
+| [BL-103 · Reviewed retry / 失败后复核](https://github.com/hpoenixf/fundlix-suite/issues/5) | verified · Spec Flow and History maintainers / 证据与历史维护者 | Review the [retained retry evidence](https://github.com/hpoenixf/fundlix-suite/pull/26). 核对两次失败与重试后的复核决定。 |
 
 BL-102 and BL-103 can start independently of BL-101 and of each other. 两个案例互不阻塞，也不用等 npm 发布。
 
@@ -36,14 +36,14 @@ These are planning targets. BL-104 through BL-108 have offline examples on main.
 
 | Target / 目标 | Priority | Scope / 范围 | First observation / 从哪里开始 |
 |---|---|---|---|
-| v0.3 | P0 | [BL-104 · Release evidence / 发布依据](https://github.com/hpoenixf/agent-engineering-suite/issues/10) | Reconcile candidate and artifact. 识别用错版本的预发记录。 |
-| v0.4 | P0 | [BL-105 · Runtime inventory / 运行版本](https://github.com/hpoenixf/agent-engineering-suite/issues/11) | Compare each service against BL-104. 单独核对 Web、Worker、定时服务。 |
-| v0.5 | P1 | [BL-106 · Incident triage / 故障跟进](https://github.com/hpoenixf/agent-engineering-suite/issues/12) | Link a failed job to its fix and recheck. 修复上线后仍要复核原问题。 |
-| v0.5 | P1 | [BL-107 · Recovery / 恢复判断](https://github.com/hpoenixf/agent-engineering-suite/issues/13) | Separate reading a report from retrying delivery. 结果未知时先查投递记录。 |
-| v0.5 | P1 | [BL-108 · Contributor coordination / 社区协作](https://github.com/hpoenixf/agent-engineering-suite/issues/14) | Reconcile claims and active PRs. 识别未分配但已有人接手的事项。 |
-| Later | P2 | [BL-109 · Engineering review / 研发复盘](https://github.com/hpoenixf/agent-engineering-suite/issues/15) | Explain one delay from recorded events. 用实际记录区分等待与返工。 |
-| v1.0 | P1 | [BL-110 · Portability / 可复用性](https://github.com/hpoenixf/agent-engineering-suite/issues/16) | Document adoption by two projects outside Fundlix. 记录两个外部项目的使用限制和改进。 |
-| Research / 研究 | P1 | [BL-111 · Experiment handoff / 实验交接](https://github.com/hpoenixf/agent-engineering-suite/issues/50) | Candidate. Check a synthetic paired experiment for reproducibility without running its commands. 先核对输入、环境和变量，缺少独立复核时保留待验证状态。 |
+| v0.3 | P0 | [BL-104 · Release evidence / 发布依据](https://github.com/hpoenixf/fundlix-suite/issues/10) | Reconcile candidate and artifact. 识别用错版本的预发记录。 |
+| v0.4 | P0 | [BL-105 · Runtime inventory / 运行版本](https://github.com/hpoenixf/fundlix-suite/issues/11) | Compare each service against BL-104. 单独核对 Web、Worker、定时服务。 |
+| v0.5 | P1 | [BL-106 · Incident triage / 故障跟进](https://github.com/hpoenixf/fundlix-suite/issues/12) | Link a failed job to its fix and recheck. 修复上线后仍要复核原问题。 |
+| v0.5 | P1 | [BL-107 · Recovery / 恢复判断](https://github.com/hpoenixf/fundlix-suite/issues/13) | Separate reading a report from retrying delivery. 结果未知时先查投递记录。 |
+| v0.5 | P1 | [BL-108 · Contributor coordination / 社区协作](https://github.com/hpoenixf/fundlix-suite/issues/14) | Reconcile claims and active PRs. 识别未分配但已有人接手的事项。 |
+| Later | P2 | [BL-109 · Engineering review / 研发复盘](https://github.com/hpoenixf/fundlix-suite/issues/15) | Explain one delay from recorded events. 用实际记录区分等待与返工。 |
+| v1.0 | P1 | [BL-110 · Portability / 可复用性](https://github.com/hpoenixf/fundlix-suite/issues/16) | Document adoption by two projects outside Fundlix. 记录两个外部项目的使用限制和改进。 |
+| Research / 研究 | P1 | [BL-111 · Experiment handoff / 实验交接](https://github.com/hpoenixf/fundlix-suite/issues/50) | Candidate. Check a synthetic paired experiment for reproducibility without running its commands. 先核对输入、环境和变量，缺少独立复核时保留待验证状态。 |
 
 <a id="checkout-examples"></a>
 
@@ -64,11 +64,11 @@ node bin/agent-engineering-suite.mjs recovery examples/ops/restart.json
 - [Contribution availability](examples/contribution-availability/README.md) · Check open PRs and comments even when no one is assigned. 未分配负责人时，仍需检查认领留言与已有 PR。
 - [Replay public contribution decisions](examples/public-maintainer-replay/README.md) · See one case where file overlap was not a conflict. 公开回放区分需协调和同文件不冲突。
 - [Experiment handoff candidate](examples/experiment-handoff/README.md) · Four offline checks of synthetic comparison packets; independent reader review is still pending. 合成对照材料复核练习，尚待独立读者复核，不等于评测或发布验收。
-- [Time to first human review](examples/review-wait/README.md) · Thanks to Ankit Pandit for [#25](https://github.com/hpoenixf/agent-engineering-suite/pull/25), addressing [#23](https://github.com/hpoenixf/agent-engineering-suite/issues/23). 首次人工评审等待时间示例单独列出未评审与无效记录。
+- [Time to first human review](examples/review-wait/README.md) · Thanks to Ankit Pandit for [#25](https://github.com/hpoenixf/fundlix-suite/pull/25), addressing [#23](https://github.com/hpoenixf/fundlix-suite/issues/23). 首次人工评审等待时间示例单独列出未评审与无效记录。
 
 ## Open contributions / 开放认领
 
-[Browse available issues](https://github.com/hpoenixf/agent-engineering-suite/issues?q=is%3Aopen%20is%3Aissue%20label%3A%22good%20first%20issue%22) · [Pick a task by difficulty](https://github.com/hpoenixf/agent-engineering-suite/issues/3) · [How to claim](CONTRIBUTING.md)
+[Browse available issues](https://github.com/hpoenixf/fundlix-suite/issues?q=is%3Aopen%20is%3Aissue%20label%3A%22good%20first%20issue%22) · [Pick a task by difficulty](https://github.com/hpoenixf/fundlix-suite/issues/3) · [How to claim](CONTRIBUTING.md)
 
 Choose an explanation, a review exercise or an independent tool. Check comments and open PRs before editing. 三类任务均可独立完成。先查看留言和现有 PR，注明基线与拟改文件。核心接口由维护者协调，社区练习不阻塞发版。
 

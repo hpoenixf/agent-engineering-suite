@@ -1,6 +1,6 @@
 # Can a second reader inspect this experiment? / 第二位读者能复核这次实验吗？
 
-This is a synthetic candidate exercise for [#50](https://github.com/hpoenixf/agent-engineering-suite/issues/50), not a model evaluation or a release gate. Both packages are fictional; the revision, model, runtime and reproduction command are illustrative. The text files and their hashes are real.
+This is a synthetic candidate exercise for [#50](https://github.com/hpoenixf/fundlix-suite/issues/50), not a model evaluation or a release gate. Both packages are fictional; the revision, model, runtime and reproduction command are illustrative. The text files and their hashes are real.
 
 这是交接材料的离线练习，不验证模型能力，也不决定发版。两个包的任务、修订号、模型及执行命令都是虚构示例；输入、输出文件和对应摘要可以实际复核。
 

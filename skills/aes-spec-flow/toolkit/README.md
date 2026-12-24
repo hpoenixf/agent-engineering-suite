@@ -11,8 +11,8 @@ Zero runtime dependencies. Requires Node **26.11.1–26.x**; tests and CI use th
 ## Try it offline
 
 ```sh
-git clone https://github.com/hpoenixf/agent-engineering-suite.git
-cd agent-engineering-suite/skills/aes-spec-flow/toolkit
+git clone https://github.com/hpoenixf/fundlix-suite.git
+cd fundlix-suite/skills/aes-spec-flow/toolkit
 node bin/spec-evidence.mjs lint --root examples --changes-dir changes --change example --stage apply
 node bin/spec-evidence.mjs verify --root examples --changes-dir changes --change example
 node bin/spec-evidence.mjs verify --root examples --changes-dir changes --change example --check
@@ -24,7 +24,7 @@ The example is fictional. Its observation and completion records illustrate the 
 ## Install into another project
 
 ```sh
-npm install --save-dev /path/to/agent-engineering-suite/skills/aes-spec-flow/toolkit
+npm install --save-dev /path/to/fundlix-suite/skills/aes-spec-flow/toolkit
 npx --no-install spec-evidence lint --change my-change --stage apply
 npx --no-install spec-evidence verify --change my-change
 ```

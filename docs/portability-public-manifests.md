@@ -83,4 +83,4 @@ Maintainer run on 2026-12-22 UTC with published Suite 0.4.0, Node 24.24.0, Linux
 
 The friction was choosing the path for the intended package. Fastify needed no deeper path; Vite did. A structural check can establish that the referenced file exists, not that it describes the package you meant. Keep the separate identity check if you reuse this on a monorepo. This run provides reproducible project-layout evidence, not upstream adoption, model behavior, or an independent reader's verification.
 
-维护者复跑：Fastify 根目录就是目标文件；Vite 必须写 `packages/vite/package.json`。把证据路径故意改成 Vite 根 manifest 后，结构仍通过，但独立身份校验拒绝。这不表示结构检查承诺过业务语义，也不表示两家团队采用了 Suite。真实外部试用仍按 [#16](https://github.com/hpoenixf/agent-engineering-suite/issues/16) 分开收集。
+维护者复跑：Fastify 根目录就是目标文件；Vite 必须写 `packages/vite/package.json`。把证据路径故意改成 Vite 根 manifest 后，结构仍通过，但独立身份校验拒绝。这不表示结构检查承诺过业务语义，也不表示两家团队采用了 Suite。真实外部试用仍按 [#16](https://github.com/hpoenixf/fundlix-suite/issues/16) 分开收集。

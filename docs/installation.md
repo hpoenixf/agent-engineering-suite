@@ -44,22 +44,22 @@ The installer conservatively rejects known plugin-cache overlaps; supply `--plug
 
 ## Codex plugin
 
-The repository root includes `.agents/plugins/marketplace.json`, pointing to checked-in generated `dist/plugins/*` packages. The build also includes an independently usable marketplace inside `dist/`. The following remote Git route was tested on Linux with Codex CLI **0.163.0**, pinned to `3b515de2f30e25b1e0757243f3ce4d1be19b00b0`. That version is observed, not a minimum-version or universal compatibility promise:
+The repository root includes `.agents/plugins/marketplace.json`, pointing to checked-in generated `dist/plugins/*` packages. The build also includes an independently usable marketplace inside `dist/`. Select a published release tag (`npm-v<version>`). The full 0.5.1 plugin includes `ops`; the marketplace and plugin identifiers are intentionally unchanged.
 
 ```sh
-codex plugin marketplace add https://github.com/hpoenixf/agent-engineering-suite.git --ref 3b515de2f30e25b1e0757243f3ce4d1be19b00b0
+codex plugin marketplace add https://github.com/hpoenixf/fundlix-suite.git --ref npm-v0.5.1
 # Choose one module:
 codex plugin add agent-engineering-suite-history@agent-engineering-suite
 # OR the complete suite (do not install both):
 codex plugin add agent-engineering-suite@agent-engineering-suite
 ```
 
-The native clone HEAD matched that exact revision. Both the history-only and full plugin were separately installed, listed, byte-compared with the checkout and canonical build, then removed. See the [sanitized receipt](verification/native-remote-install.json). This does not claim public Plugins Directory approval or successful model execution.
+The [0.5.1 receipt](verification/native-remote-install-0.5.1.json) records a fresh installation at the renamed repository URL on Linux with Codex CLI 0.172.0-alpha.2. The history-only and full plugins were individually installed, listed as enabled, byte-compared against the exact tag and removed. The same tag was checked at the [former URL](verification/native-remote-install-0.5.1-before-rename.json); the [0.1.0 receipt](verification/native-remote-install.json) is retained as a separate historical observation. None verifies model execution, other hosts, or later releases. To reproduce a team setup, keep its exact published tag.
 
 Alternatively, build/inspect a local checkout and add its marketplace root:
 
 ```sh
-codex plugin marketplace add /absolute/path/to/agent-engineering-suite
+codex plugin marketplace add /absolute/path/to/fundlix-suite
 codex plugin add agent-engineering-suite-history@agent-engineering-suite
 # OR the complete suite (not both):
 codex plugin add agent-engineering-suite@agent-engineering-suite
@@ -67,7 +67,7 @@ codex plugin add agent-engineering-suite@agent-engineering-suite
 
 Use Codex's own plugin remove before replacing overlapping plugin forms; never manually edit/delete its cache. Preserve local edits before changing installations. CLI availability varies; consult `codex plugin --help` and the host's Plugins Directory. No install is implied by building a ZIP or passing our validator.
 
-The generated `dist/` packages are intentionally versioned for Git marketplace distribution; do not hand-edit them. The builder protects changed output and regenerates deterministic artifacts from source skills. Both the local root route and the pinned remote Git route above are verified. A later revision needs its own qualification; this receipt does not automatically cover future commits. Public directory submission is separate and not automatic.
+The generated `dist/` packages are intentionally versioned for Git marketplace distribution; do not hand-edit them. The builder protects changed output and regenerates deterministic artifacts from source skills. The published 0.5.1 full plugin contains the current ten modules. Local bundle validation and qualification of a remote URL are separate checks; see the applicable receipt above. Public directory submission is separate and not automatic.
 
 ## Local integrity boundary
 

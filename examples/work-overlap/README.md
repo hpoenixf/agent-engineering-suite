@@ -1,6 +1,6 @@
 # Compare two declared write scopes / 两个会话会改到同一文件吗？
 
-[Proposal #4](https://github.com/hpoenixf/agent-engineering-suite/issues/4) · [Roadmap #3](https://github.com/hpoenixf/agent-engineering-suite/issues/3)
+[Proposal #4](https://github.com/hpoenixf/fundlix-suite/issues/4) · [Roadmap #3](https://github.com/hpoenixf/fundlix-suite/issues/3)
 
 A developer is preserving a report date. Another is adding export. Both plan to edit `src/store.mts`. The example compares their declarations in memory and suggests which files to discuss. It never opens a declared path.
 

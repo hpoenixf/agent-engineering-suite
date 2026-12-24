@@ -35,4 +35,4 @@ A lands revision r2 with a renamed field. Check the new diff before resuming. Ke
 - Next owner and recovery point / 接手人和恢复点
 ```
 
-Keep private logs local. Link sanitized evidence only. Use [#4](https://github.com/hpoenixf/agent-engineering-suite/issues/4) to discuss scope checks and [#5](https://github.com/hpoenixf/agent-engineering-suite/issues/5) for the retry record. 仅分享脱敏证据。以上是手工交接练习，不会修改任务状态。
+Keep private logs local. Link sanitized evidence only. Use [#4](https://github.com/hpoenixf/fundlix-suite/issues/4) to discuss scope checks and [#5](https://github.com/hpoenixf/fundlix-suite/issues/5) for the retry record. 仅分享脱敏证据。以上是手工交接练习，不会修改任务状态。
