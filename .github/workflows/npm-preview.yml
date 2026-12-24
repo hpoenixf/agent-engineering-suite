@@ -57,7 +57,7 @@ jobs:
         os: [ubuntu-latest]
         node: ['22.0.0', '22.23.2', '24.0.0', '24.24.0', '26.11.1', '26.15.1']
         include:
-          - os: macos-latest
+          - os: macos-26
             node: '26.11.1'
           - os: windows-latest
             node: '26.11.1'
