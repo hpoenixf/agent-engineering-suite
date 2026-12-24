@@ -28,11 +28,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/hpoenixf/agent-engineering-suite.git",
+    "url": "https://github.com/hpoenixf/fundlix-suite.git",
     "directory": "skills/aes-spec-flow/toolkit"
   },
   "bugs": {
-    "url": "https://github.com/hpoenixf/agent-engineering-suite/issues"
+    "url": "https://github.com/hpoenixf/fundlix-suite/issues"
   },
-  "homepage": "https://github.com/hpoenixf/agent-engineering-suite/tree/main/skills/aes-spec-flow/toolkit#readme"
+  "homepage": "https://github.com/hpoenixf/fundlix-suite/tree/main/skills/aes-spec-flow/toolkit#readme"
 }

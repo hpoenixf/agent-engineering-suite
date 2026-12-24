@@ -1,8 +1,10 @@
-# Agent Engineering Suite
+# Fundlix Suite
 
 [简体中文](README.zh-CN.md) · [Roadmap](ROADMAP.md) · [Two writers, one file](docs/handoff.md) · [Contribute](CONTRIBUTING.md) · [Complete introduction](https://hpoenixf.com/fundlix-article/en/articles/agent-engineering-suite) · [中文介绍](https://hpoenixf.com/fundlix-article/articles/agent-engineering-suite)
 
 **Check that a completed engineering task links to actual evidence, without mistaking file existence for quality.**
+
+Formerly Agent Engineering Suite. The npm package `@fundlix/suite`, existing CLI, Skill and plugin identifiers, and managed install receipts stay the same.
 
 ## Try one check without a key or an account
 
@@ -85,17 +87,17 @@ For single-Issue deployments, `ops plan deploy production v1.2.3` drafts the tit
 
 ## Install a Codex plugin
 
-The pinned remote Git route below was verified on Linux with Codex CLI **0.163.0**. This is an observed version, not a universal or minimum-version guarantee.
+Use the published Git tag below. Choose the complete plugin for all ten Skills (including `ops`), or install one module on its own. The 0.5.1 tag at this Git URL was verified on Linux with Codex CLI 0.172.0-alpha.2; other hosts and releases need their own check.
 
 ```sh
-codex plugin marketplace add https://github.com/hpoenixf/agent-engineering-suite.git --ref 3b515de2f30e25b1e0757243f3ce4d1be19b00b0
+codex plugin marketplace add https://github.com/hpoenixf/fundlix-suite.git --ref npm-v0.5.1
 # Choose one module:
 codex plugin add agent-engineering-suite-history@agent-engineering-suite
 # OR the complete suite (do not install both):
 codex plugin add agent-engineering-suite@agent-engineering-suite
 ```
 
-[Single-module/full standalone Skill installation and local builds](docs/installation.md) · [Remote installation evidence](docs/verification/native-remote-install.json)
+[Single-module/full standalone Skill installation and local builds](docs/installation.md) · [0.5.1 remote install receipt](docs/verification/native-remote-install-0.5.1.json) · [Historical 0.1.0 receipt](docs/verification/native-remote-install.json)
 
 ## Build and inspect
 

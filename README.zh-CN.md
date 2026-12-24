@@ -1,8 +1,10 @@
-# Agent 工程工具箱（Agent Engineering Suite）
+# Fundlix Suite · 工程工具箱
 
 [English](README.md) · [路线图](ROADMAP.md) · [两张工单，同一个文件](docs/handoff.md) · [参与贡献](CONTRIBUTING.md) · [完整介绍](https://hpoenixf.com/fundlix-article/articles/agent-engineering-suite) · [English introduction](https://hpoenixf.com/fundlix-article/en/articles/agent-engineering-suite)
 
 **确认打勾的研发任务能找到对应证据，不把“文件存在”当成质量过关。**
+
+原 Agent Engineering Suite。npm 包 `@fundlix/suite`、现有 CLI、Skill、插件标识和项目安装回执保持不变。
 
 ## 不用 Key，先验一条任务
 
@@ -85,17 +87,17 @@ npx @fundlix/suite history search --query "重试"
 
 ## 安装 Codex 插件
 
-以下固定版本的远端 Git 安装路径已在 Linux、Codex CLI **0.163.0** 实测。这是已观测版本，不代表最低版本或所有平台兼容。
+下面的 Git 标签对应已发布版本。完整插件包含十个 Skill（含运维模块 `ops`），也可单独安装一个模块。0.5.1 已在这个 Git 地址、Linux 与 Codex CLI 0.172.0-alpha.2 下完成实测，其他宿主或版本需单独复核。
 
 ```sh
-codex plugin marketplace add https://github.com/hpoenixf/agent-engineering-suite.git --ref 3b515de2f30e25b1e0757243f3ce4d1be19b00b0
+codex plugin marketplace add https://github.com/hpoenixf/fundlix-suite.git --ref npm-v0.5.1
 # 单模块：
 codex plugin add agent-engineering-suite-history@agent-engineering-suite
 # 或整套（二选一，不要重复安装）：
 codex plugin add agent-engineering-suite@agent-engineering-suite
 ```
 
-[单模块／整套独立 Skill 安装与本地构建](docs/installation.md) · [远端安装回执](docs/verification/native-remote-install.json)
+[单模块／整套独立 Skill 安装与本地构建](docs/installation.md) · [0.5.1 远端安装回执](docs/verification/native-remote-install-0.5.1.json) · [0.1.0 历史回执](docs/verification/native-remote-install.json)
 
 另见[安装方式](docs/installation.md)、[兼容与验证边界](docs/compatibility.md)和[来源记录](docs/provenance.md)。Node 26.11.1 下运行 `node scripts/build.mjs`、`node scripts/validate.mjs` 与 `node --test tests/*.test.mjs`。无需安装 npm 运行依赖。
 

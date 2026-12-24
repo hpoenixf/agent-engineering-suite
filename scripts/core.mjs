@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 export const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+export const displayName='Fundlix Suite';
 export const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 export const json=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 export function files(dir){let out=[];for(const e of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name,'en'))){const p=path.join(dir,e.name);if(e.isSymbolicLink())throw Error(`Symlink forbidden: ${p}`);if(e.isDirectory())out.push(...files(p));else if(e.isFile())out.push(p);else throw Error(`Not a regular file: ${p}`);}return out;}

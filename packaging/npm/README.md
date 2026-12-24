@@ -1,4 +1,4 @@
-# Agent Engineering Suite · Agent 工程工具箱
+# Fundlix Suite · 工程工具箱
 
 Run a check or add a few Skills to one project. Requires Node 22.x, 24.x or 26.11.1–26.x. No runtime npm dependencies, install hooks, API keys or model calls.
 
@@ -35,11 +35,11 @@ npx @fundlix/suite evidence lint --change my-change --stage apply
 
 Update and remove also preview until you add `--apply`. The demo and linter check structural evidence only. A missing artifact causes exit 1. Use `--help` for the offline work, release, incident and recovery checks.
 
-[Source and installation](https://github.com/hpoenixf/agent-engineering-suite) · [Evidence format](https://github.com/hpoenixf/agent-engineering-suite/blob/main/skills/aes-spec-flow/toolkit/docs/evidence-format.md) · MIT with included notices.
+[Source and installation](https://github.com/hpoenixf/fundlix-suite) · [Evidence format](https://github.com/hpoenixf/fundlix-suite/blob/main/skills/aes-spec-flow/toolkit/docs/evidence-format.md) · MIT with included notices.
 
 ## Four more offline examples · 四个无需密钥的案例
 
-These `--example` options are available starting with 0.5.0. Before the new version is published, use the [offline checkout tarball](https://github.com/hpoenixf/agent-engineering-suite/blob/main/docs/npm-preview.md). / 这四个参数自 0.5.0 起提供，新版本正式发布前可使用源码仓库的离线包。
+These `--example` options are available starting with 0.5.0. Before the new version is published, use the [offline checkout tarball](https://github.com/hpoenixf/fundlix-suite/blob/main/docs/npm-preview.md). / 这四个参数自 0.5.0 起提供，新版本正式发布前可使用源码仓库的离线包。
 
 ```sh
 npx @fundlix/suite work --example
@@ -66,7 +66,7 @@ npx @fundlix/suite history validate
 
 `history init` 在项目中补齐 `docs/history` 的初始页面，保留已有文件。搜索返回匹配行的路径、行号和摘录，不会把待审核的候选记录当成正式结论。History 命令可独立使用，无需启用任何 Skill。
 
-[First project and CI checks / 项目接入示例](https://github.com/hpoenixf/agent-engineering-suite/blob/main/docs/project-checks.md)
+[First project and CI checks / 项目接入示例](https://github.com/hpoenixf/fundlix-suite/blob/main/docs/project-checks.md)
 
 ## Operations receipts · 运维回执
 

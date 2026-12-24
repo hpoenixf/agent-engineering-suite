@@ -1,6 +1,6 @@
 # Contributing · 给人和 AI 的小任务入口
 
-[Roadmap / 路线图](ROADMAP.md) · [First issues / 新人任务](https://github.com/hpoenixf/agent-engineering-suite/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Handoff / 交接单](docs/handoff.md)
+[Roadmap / 路线图](ROADMAP.md) · [First issues / 新人任务](https://github.com/hpoenixf/fundlix-suite/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Handoff / 交接单](docs/handoff.md)
 
 For an open, unassigned `good first issue`, reply with just `claim`. Start when Assignees shows your username; you can hold one open starter in this repository. The first eligible request processed wins; an old claim comment does not reserve the issue. Check the assignee, latest comments and related PRs. Comment with your base revision and intended paths. If a path overlaps, coordinate with the current writer before editing it. When handing back work, record the last revision, remaining checks and paths you are releasing. Other tasks still require coordination with maintainers.
 
@@ -8,9 +8,9 @@ For an open, unassigned `good first issue`, reply with just `claim`. Start when 
 
 ## Open your PR from a fork / 从自己的 fork 提 PR
 
-1. [Fork this repository](https://github.com/hpoenixf/agent-engineering-suite/fork) to your own GitHub account. Sync an existing fork instead of making a new one. / [Fork 本仓库](https://github.com/hpoenixf/agent-engineering-suite/fork) 到自己的账号；已有 fork 就同步，不必重建。
+1. [Fork this repository](https://github.com/hpoenixf/fundlix-suite/fork) to your own GitHub account. Sync an existing fork instead of making a new one. / [Fork 本仓库](https://github.com/hpoenixf/fundlix-suite/fork) 到自己的账号；已有 fork 就同步，不必重建。
 2. Create a branch in your fork and run the checks requested by the issue or this guide. / 在自己的 fork 开分支，按题目或本指南完成自测。
-3. [Open a PR across forks](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork): base is `hpoenixf/agent-engineering-suite:main`; compare is your fork branch. Link the issue and include your test results. / base 选上游 `hpoenixf/agent-engineering-suite:main`，compare 选你自己的分支，并关联 Issue、贴上测试结果。
+3. [Open a PR across forks](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork): base is `hpoenixf/fundlix-suite:main`; compare is your fork branch. Link the issue and include your test results. / base 选上游 `hpoenixf/fundlix-suite:main`，compare 选你自己的分支，并关联 Issue、贴上测试结果。
 
 External code contributions normally use a fork; write access to this repository is not required. Reporting or reviewing does not require a fork. After merge, decide whether to keep yours. / 外部代码贡献默认走 fork，不需要原仓写权限。反馈或评审无需 fork；合并后是否保留由作者决定。
 

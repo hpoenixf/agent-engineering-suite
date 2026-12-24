@@ -1,6 +1,6 @@
 import {createInterface} from 'node:readline/promises';
 import {parseArgs} from 'node:util';
-import {selected} from '../scripts/core.mjs';
+import {selected, displayName} from '../scripts/core.mjs';
 import {diagnose, manage} from '../scripts/install-skills.mjs';
 
 const {modules} = selected('all');
@@ -64,7 +64,7 @@ async function choose(args, options) {
   const rl = createInterface({input: process.stdin, output});
   try {
     if (!args.length) {
-      const answer = (await rl.question('Agent Engineering Suite\n' + modes + '\nChoose / 选择 [1] ')).trim();
+      const answer = (await rl.question(displayName + '\n' + modes + '\nChoose / 选择 [1] ')).trim();
       args.push(['starter', 'custom', 'full'][Number(answer || '1') - 1] ?? answer);
     }
     if (args[0] === 'custom') {

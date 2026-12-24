@@ -9,7 +9,7 @@
 ## 接入现有项目
 
 ```sh
-npm install --save-dev /path/to/agent-engineering-suite/skills/aes-spec-flow/toolkit
+npm install --save-dev /path/to/fundlix-suite/skills/aes-spec-flow/toolkit
 npx --no-install spec-evidence lint --change my-change --stage apply
 npx --no-install spec-evidence verify --change my-change
 npx --no-install spec-evidence verify --change my-change --check
