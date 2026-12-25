@@ -1,6 +1,6 @@
 # Agent Engineering Suite
 
-[简体中文](README.zh-CN.md) · [Roadmap](ROADMAP.md) · [Two writers, one file](docs/handoff.md) · [Contribute](CONTRIBUTING.md) · [Complete introduction](https://hpoenixf.com/fundlix-article/en/articles/agent-engineering-suite) · [中文介绍](https://hpoenixf.com/fundlix-article/articles/agent-engineering-suite)
+[简体中文](README.zh-CN.md) · [Developer docs](https://fundlix.net/developers/suite/) · [Roadmap](ROADMAP.md) · [Two writers, one file](docs/handoff.md) · [Contribute](CONTRIBUTING.md) · [Complete introduction](https://hpoenixf.com/fundlix-article/en/articles/agent-engineering-suite) · [中文介绍](https://hpoenixf.com/fundlix-article/articles/agent-engineering-suite)
 
 **Check that a completed engineering task links to actual evidence, without mistaking file existence for quality.**
 

@@ -1,6 +1,6 @@
 # Agent 工程工具箱（Agent Engineering Suite）
 
-[English](README.md) · [路线图](ROADMAP.md) · [两张工单，同一个文件](docs/handoff.md) · [参与贡献](CONTRIBUTING.md) · [完整介绍](https://hpoenixf.com/fundlix-article/articles/agent-engineering-suite) · [English introduction](https://hpoenixf.com/fundlix-article/en/articles/agent-engineering-suite)
+[English](README.md) · [开发者文档](https://fundlix.net/zh-CN/developers/suite/) · [路线图](ROADMAP.md) · [两张工单，同一个文件](docs/handoff.md) · [参与贡献](CONTRIBUTING.md) · [完整介绍](https://hpoenixf.com/fundlix-article/articles/agent-engineering-suite) · [English introduction](https://hpoenixf.com/fundlix-article/en/articles/agent-engineering-suite)
 
 **确认打勾的研发任务能找到对应证据，不把“文件存在”当成质量过关。**
 
